@@ -78,6 +78,8 @@ CREATE TABLE `inputs` (
   `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
   `order` int(11) unsigned NOT NULL DEFAULT '0',
   `type` enum('dvb','udp','file','http') NOT NULL DEFAULT 'dvb',
+  `loop` enum('true','false') NOT NULL DEFAULT 'false',
+  `lock` varchar(500) NOT NULL DEFAULT '',
   `interface` varchar(50) NOT NULL DEFAULT '',
   `address` varchar(50) NOT NULL DEFAULT '',
   `port` int(11) unsigned NOT NULL DEFAULT '1234',
@@ -113,6 +115,13 @@ CREATE TABLE `map` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `mpts` (
+  `mpts_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`mpts_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `newcamd` (
   `newcamd_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL DEFAULT '',
@@ -123,6 +132,23 @@ CREATE TABLE `newcamd` (
   `pass` varchar(50) NOT NULL DEFAULT '',
   `key` varchar(50) NOT NULL DEFAULT '0102030405060708091011121314',
   PRIMARY KEY (`newcamd_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `outputs` (
+  `output_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `type` enum('udp','file','http') NOT NULL DEFAULT 'udp',
+  `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
+  `ttl` int(11) unsigned NOT NULL DEFAULT '0',
+  `rtp` enum('true','false') NOT NULL DEFAULT 'false',
+  `sync` enum('true','false') NOT NULL DEFAULT 'false',
+  `m2ts` enum('true','false') NOT NULL DEFAULT 'false',
+  `local-address` varchar(50) NOT NULL DEFAULT '',
+  `local-port` int(11) NOT NULL DEFAULT '0',
+  `uri` varchar(200) NOT NULL DEFAULT '',
+  `biss` varchar(16) NOT NULL DEFAULT '',
+  PRIMARY KEY (`output_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
