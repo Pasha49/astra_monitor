@@ -1,0 +1,137 @@
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `astra_instance` (
+  `astra_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `control_server_addr` varchar(200) NOT NULL DEFAULT '',
+  `control_server_port` int(11) unsigned NOT NULL DEFAULT '0',
+  `event_request` varchar(200) NOT NULL DEFAULT '',
+  `event_request_interval` int(11) unsigned NOT NULL DEFAULT '30',
+  PRIMARY KEY (`astra_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `channel` (
+  `channel_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `astra_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `name` varchar(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`channel_id`),
+  KEY `channel_astra_fk` (`astra_id`),
+  CONSTRAINT `channel_astra_fk` FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `config` (
+  `value_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `astra_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `name` varchar(50) NOT NULL DEFAULT '',
+  `value` varchar(200) NOT NULL DEFAULT '',
+  PRIMARY KEY (`value_id`),
+  KEY `config_astra_fk` (`astra_id`),
+  CONSTRAINT `config_astra_fk` FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `dvb_input` (
+  `dvb_input_id` int(11) NOT NULL AUTO_INCREMENT,
+  `type` enum('S','S2','T','T2','C') NOT NULL DEFAULT 'S',
+  `adapter` int(11) unsigned NOT NULL DEFAULT '0',
+  `device` int(11) unsigned NOT NULL DEFAULT '0',
+  `mac` varchar(17) NOT NULL DEFAULT '',
+  `budget` enum('true','false') NOT NULL DEFAULT 'false',
+  `modulation` enum('NONE','QPSK','QAM16','QAM32','QAM64','QAM128','QAM256','AUTO','VSB8','VSB16','PSK8','APSK16','APSK32','DQPSK','QPSK','QAM16','QAM32','QAM64','QAM128','QAM256','AUTO','VSB8','VSB16','PSK8','APSK16','APSK32','DQPSK') DEFAULT NULL,
+  `fec` enum('NONE','1/2','2/3','3/4','4/5','5/6','6/7','7/8','8/9','AUTO','3/5','9/10') DEFAULT NULL,
+  `frequency` int(11) unsigned NOT NULL DEFAULT '0',
+  `polarization` enum('V','H','R','L') NOT NULL DEFAULT 'V' COMMENT 'S/S2',
+  `symbolrate` int(11) unsigned NOT NULL DEFAULT '27500' COMMENT 'S/S2',
+  `lof1` int(11) unsigned NOT NULL DEFAULT '10750' COMMENT 'S/S2',
+  `lof2` int(11) unsigned NOT NULL DEFAULT '10750' COMMENT 'S/S2',
+  `slof` int(11) unsigned NOT NULL DEFAULT '10750' COMMENT 'S/S2',
+  `lnb_sharing` enum('true','false') NOT NULL DEFAULT 'false' COMMENT 'S/S2',
+  `diseqc` int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'S/S2',
+  `tone` enum('true','false') NOT NULL DEFAULT 'false' COMMENT 'S/S2',
+  `rolloff` enum('35','20','25','AUTO') DEFAULT NULL COMMENT 'S2',
+  `bandwidth` enum('8mhz','7mhz','6mhz','AUTO') DEFAULT NULL COMMENT 'T/T2',
+  `guardinterval` enum('1/32','1/16','1/8','1/4','AUTO') DEFAULT NULL COMMENT 'T/T2',
+  `transmitmode` enum('2K','8K','AUTO','4K') DEFAULT NULL COMMENT 'T/T2',
+  `hierarchy` enum('NONE','1','2','4','AUTO') DEFAULT NULL COMMENT 'T/T2',
+  PRIMARY KEY (`dvb_input_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `filter` (
+  `filter_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `pid` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`filter_id`),
+  KEY `filter_channel_fk` (`channel_id`),
+  CONSTRAINT `filter_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inputs` (
+  `input_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `order` int(11) unsigned NOT NULL DEFAULT '0',
+  `type` enum('dvb','udp','file','http') NOT NULL DEFAULT 'dvb',
+  `interface` varchar(50) NOT NULL DEFAULT '',
+  `address` varchar(50) NOT NULL DEFAULT '',
+  `port` int(11) unsigned NOT NULL DEFAULT '1234',
+  `dvb_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `path` varchar(512) NOT NULL DEFAULT '',
+  `pnr` int(11) unsigned NOT NULL DEFAULT '0',
+  `set_pnr` int(11) unsigned NOT NULL DEFAULT '0',
+  `biss` varchar(16) NOT NULL DEFAULT '',
+  `cam` enum('newcamd','biss','hardware') DEFAULT NULL,
+  `newcamd_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `onair` enum('true','false') NOT NULL DEFAULT 'false',
+  `bitrate` int(11) unsigned NOT NULL DEFAULT '0',
+  `scrambled` enum('true','false') NOT NULL DEFAULT 'false',
+  `cc_error` int(11) unsigned NOT NULL DEFAULT '0',
+  `pes_error` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`input_id`),
+  KEY `channel_newcamd_fk` (`channel_id`),
+  CONSTRAINT `channel_input_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `channel_newcamd_fk` FOREIGN KEY (`channel_id`) REFERENCES `newcamd` (`newcamd_id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `map` (
+  `map_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `input_pid` varchar(50) NOT NULL DEFAULT '',
+  `output_pid` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`map_id`),
+  KEY `cmap_channel_fk` (`channel_id`),
+  CONSTRAINT `cmap_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `newcamd` (
+  `newcamd_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL DEFAULT '',
+  `host` varchar(50) NOT NULL DEFAULT '',
+  `port` int(11) unsigned NOT NULL DEFAULT '0',
+  `timeout` int(11) unsigned NOT NULL DEFAULT '10',
+  `user` varchar(50) NOT NULL DEFAULT '',
+  `pass` varchar(50) NOT NULL DEFAULT '',
+  `key` varchar(50) NOT NULL DEFAULT '0102030405060708091011121314',
+  PRIMARY KEY (`newcamd_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `users` (
+  `user_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `user` varchar(50) NOT NULL DEFAULT '',
+  `password` varchar(100) NOT NULL DEFAULT '',
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `user_password` (`user`,`password`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;
+/*!40101 SET character_set_client = @saved_cs_client */;
