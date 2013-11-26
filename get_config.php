@@ -118,7 +118,8 @@
                                     where astra_id='".intval($data['astra_id'])."'");
     
     $io_request = new db_query();
-    
+    $filter_request = new db_query();
+
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {
         $channel=$cfg_data;
@@ -126,6 +127,7 @@
         $io_request->result("select * from input
                                       where channel_id=".$cfg_data['id'].
                                       ' order by priority');
+        //INPUT
         $separator = '#';
         while(is_array($input_cfg=$io_request->fetch_assoc()))
         {
@@ -160,6 +162,11 @@
                         $input = $input.$separator.'renew='.$input_cfg['renew'];
                         $separator = '&';
                     }
+                    if ($input_cfg['socket_size'])
+                    {
+                        $input = $input.$separator.'socket_size='.$input_cfg['socket_size'];
+                        $separator = '&';
+                    }
                     $input = 'udp://'.$input;
                     break;
                 case 'http':
@@ -168,7 +175,7 @@
                     {
                         $input = $input_cfg['login'].':'.$input_cfg['password'].'@'.$input;
                     }
-                    if( $input_cfg['path'][0]=='/' ) unset ($input_cfg['path'][0]);
+                    if( $input_cfg['path'][0]=='/' ) $input_cfg['path'] = substr($input_cfg['path'],1);
                     $input = 'http://'.$input.'/'.$input_cfg['path'];
                     break;
             }
@@ -191,8 +198,79 @@
                 }
             }
 
+            $filter_request->result("select * from filter where input_id=".$input_cfg['input_id']);
+            $filter='';
+            while (is_array($filter_cfg=$filter_request->fetch_assoc()))
+            {
+                $filter[]=$filter_cfg['pid'];
+            }
+            if (is_array($filter))
+            {
+               $filter = implode(',',$filter);
+               $input=$input.$separator.'filter='.$filter;
+            }
+            $input=$input.$separator.'id='.$input_cfg['input_id'];
+            
             $channel['input'] = $input;
         }
+        
+        //OUTPUT
+        $io_request->result("select * from output
+                                      where channel_id=".$cfg_data['id']);
+        //INPUT
+        $separator = '#';
+        while(is_array($output_cfg=$io_request->fetch_assoc()))
+        {
+            switch ($output_cfg['type'])
+            {
+                case 'udp':
+                    $output = $output_cfg['address'].':'.$output_cfg['port'];
+                    if ($output_cfg['interface'])
+                    {
+                        $output = $output_cfg['interface'].'@'.$output;
+                    }
+                    if ($output_cfg['rtp'] == 'true')
+                    {
+                        $output = $output.$separator.'rtp';
+                        $separator = '&';
+                    }
+                    if ($output_cfg['socket_size'])
+                    {
+                        $output = $output.$separator.'socket_size='.$output_cfg['socket_size'];
+                        $separator = '&';
+                    }
+                    $output = 'udp://'.$output;
+                    break;
+                case 'file':
+                    if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1);
+                    $output = 'file://'.$output_cfg['path'];
+                    if ($output_cfg['m2ts'] == 'true')
+                    {
+                        $output = $output.$separator.'m2ts';
+                        $separator = '&';
+                    }
+                    break;
+                case 'http:':
+                    $output = $output_cfg['address'].':'.$output_cfg['port'];
+                    if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
+                    $output = 'http://'.$output.'/'.$output_cfg['path'];
+                    break;
+            }
+            
+            if($output_cfg['sync'] == 'true') {
+                $output = $output.$separator.'sync';
+            }
+            $channel['output'] = $output;
+        }
+        
+        $io_request->result("select * from map
+                                      where channel_id=".$cfg_data['id']);
+        $map='';
+        while(is_array($map_cfg = $io_request->fetch_assoc()))
+        {
+            $map[$map_cfg['input_pid']] = $map_cfg['output_pid'];
+        }
+        if (is_array($map)) $channel['map'] = $map;
         
         $config['make_channel'][] = $channel;        
         
