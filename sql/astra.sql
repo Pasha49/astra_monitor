@@ -86,6 +86,7 @@ CREATE TABLE `input` (
   `interface` varchar(50) NOT NULL DEFAULT '',
   `address` varchar(50) NOT NULL DEFAULT '',
   `port` int(11) unsigned NOT NULL DEFAULT '1234',
+  `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
   `renew` int(11) unsigned NOT NULL DEFAULT '0',
   `dvb_input_id` int(11) unsigned NOT NULL DEFAULT '0',
   `path` varchar(512) NOT NULL DEFAULT '',
@@ -144,17 +145,21 @@ CREATE TABLE `newcamd` (
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `output` (
   `output_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
   `type` enum('udp','file','http') NOT NULL DEFAULT 'udp',
+  `interface` varchar(50) NOT NULL DEFAULT '',
+  `address` varchar(50) NOT NULL DEFAULT '',
+  `port` int(11) unsigned NOT NULL DEFAULT '1234',
   `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
   `ttl` int(11) unsigned NOT NULL DEFAULT '0',
   `rtp` enum('true','false') NOT NULL DEFAULT 'false',
   `sync` enum('true','false') NOT NULL DEFAULT 'false',
+  `path` varchar(512) NOT NULL DEFAULT '',
   `m2ts` enum('true','false') NOT NULL DEFAULT 'false',
-  `local-address` varchar(50) NOT NULL DEFAULT '',
-  `local-port` int(11) NOT NULL DEFAULT '0',
-  `uri` varchar(200) NOT NULL DEFAULT '',
   `biss` varchar(16) NOT NULL DEFAULT '',
-  PRIMARY KEY (`output_id`)
+  PRIMARY KEY (`output_id`),
+  KEY `output_channel_fk` (`channel_id`),
+  CONSTRAINT `output_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
