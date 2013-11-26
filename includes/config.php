@@ -1,11 +1,11 @@
 <?php
 	define('SQL_HOST','iptv.server.my');
-	define('SQL_DB','tv_monitor');
+	define('SQL_DB','astra');
 	define('SQL_USER','tv_monitor_user');
 	define('SQL_PASSWORD','tv_monitor_password');
 
     //
-    define('LANG','en');
+    define('LANG','ru');
 	//Рсккомментируйте и впишите сервер, если хотите получать уведомления.
     //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
     define('XMPPPASS','iptvpass'); // пароль

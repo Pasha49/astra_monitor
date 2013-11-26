@@ -15,6 +15,8 @@ CREATE TABLE `channel` (
   `channel_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `astra_id` int(11) unsigned NOT NULL DEFAULT '0',
   `name` varchar(50) NOT NULL DEFAULT '',
+  `enable` enum('true','false') NOT NULL DEFAULT 'true',
+  `event` enum('true','false') NOT NULL DEFAULT 'true',
   PRIMARY KEY (`channel_id`),
   KEY `channel_astra_fk` (`astra_id`),
   CONSTRAINT `channel_astra_fk` FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON UPDATE CASCADE
@@ -37,6 +39,7 @@ CREATE TABLE `config` (
 CREATE TABLE `dvb_input` (
   `dvb_input_id` int(11) NOT NULL AUTO_INCREMENT,
   `type` enum('S','S2','T','T2','C') NOT NULL DEFAULT 'S',
+  `name` varchar(50) NOT NULL DEFAULT '',
   `adapter` int(11) unsigned NOT NULL DEFAULT '0',
   `device` int(11) unsigned NOT NULL DEFAULT '0',
   `mac` varchar(17) NOT NULL DEFAULT '',
@@ -64,27 +67,30 @@ CREATE TABLE `dvb_input` (
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `filter` (
   `filter_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `input_id` int(11) unsigned NOT NULL DEFAULT '0',
   `pid` int(11) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`filter_id`),
-  KEY `filter_channel_fk` (`channel_id`),
-  CONSTRAINT `filter_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `filter_input_fk` (`input_id`),
+  CONSTRAINT `filter_input_fk` FOREIGN KEY (`input_id`) REFERENCES `input` (`input_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `inputs` (
+CREATE TABLE `input` (
   `input_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `channel_id` int(11) unsigned NOT NULL DEFAULT '0',
-  `order` int(11) unsigned NOT NULL DEFAULT '0',
+  `priority` int(11) unsigned NOT NULL DEFAULT '0',
   `type` enum('dvb','udp','file','http') NOT NULL DEFAULT 'dvb',
   `loop` enum('true','false') NOT NULL DEFAULT 'false',
   `lock` varchar(500) NOT NULL DEFAULT '',
   `interface` varchar(50) NOT NULL DEFAULT '',
   `address` varchar(50) NOT NULL DEFAULT '',
   `port` int(11) unsigned NOT NULL DEFAULT '1234',
-  `dvb_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `renew` int(11) unsigned NOT NULL DEFAULT '0',
+  `dvb_input_id` int(11) unsigned NOT NULL DEFAULT '0',
   `path` varchar(512) NOT NULL DEFAULT '',
+  `login` varchar(50) NOT NULL DEFAULT '',
+  `password` varchar(50) NOT NULL DEFAULT '',
   `pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `set_pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `biss` varchar(16) NOT NULL DEFAULT '',
@@ -97,8 +103,7 @@ CREATE TABLE `inputs` (
   `pes_error` int(11) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`input_id`),
   KEY `channel_newcamd_fk` (`channel_id`),
-  CONSTRAINT `channel_input_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `channel_newcamd_fk` FOREIGN KEY (`channel_id`) REFERENCES `newcamd` (`newcamd_id`) ON UPDATE CASCADE
+  CONSTRAINT `channel_input_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -131,12 +136,13 @@ CREATE TABLE `newcamd` (
   `user` varchar(50) NOT NULL DEFAULT '',
   `pass` varchar(50) NOT NULL DEFAULT '',
   `key` varchar(50) NOT NULL DEFAULT '0102030405060708091011121314',
+  `disable_emm` enum('true','false') NOT NULL DEFAULT 'false',
   PRIMARY KEY (`newcamd_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `outputs` (
+CREATE TABLE `output` (
   `output_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `type` enum('udp','file','http') NOT NULL DEFAULT 'udp',
   `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
