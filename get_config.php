@@ -258,7 +258,7 @@
                     break;
             }
             
-            if($output_cfg['biss'] && $output_cfg['cam'] == 'biss') {
+            if($output_cfg['biss']) {
                 $output = $output.$separator.'biss='.$output_cfg['biss'];
             }
                 
