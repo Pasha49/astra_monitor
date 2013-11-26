@@ -170,6 +170,7 @@
                     $input = 'udp://'.$input;
                     break;
                 case 'http':
+                    #http://login:password@host:port/uri
                     $input = $input_cfg['address'].':'.$input_cfg['port'];
                     if ($input_cfg['login'] && $input_cfg['password'])
                     {
@@ -217,7 +218,7 @@
         //OUTPUT
         $io_request->result("select * from output
                                       where channel_id=".$cfg_data['id']);
-        //INPUT
+
         $separator = '#';
         while(is_array($output_cfg=$io_request->fetch_assoc()))
         {
@@ -257,6 +258,10 @@
                     break;
             }
             
+            if($output_cfg['biss'] && $output_cfg['cam'] == 'biss') {
+                $output = $output.$separator.'biss='.$output_cfg['biss'];
+            }
+                
             if($output_cfg['sync'] == 'true') {
                 $output = $output.$separator.'sync';
             }
