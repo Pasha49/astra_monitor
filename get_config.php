@@ -1,0 +1,204 @@
+<?php
+    require_once("includes/config.php");
+    require_once("includes/utils.php");
+    require_once("includes/mysql.php");
+
+    $config_request = new db_query();
+    
+    $cfg_data=$config_request->assoc_array("select * from astra_instance
+                                                     where astra_id='".intval($data['astra_id'])."'");
+
+    if(!$cfg_data['control_server_addr'])
+    {
+        $cfg_data['control_server_addr'] = '0.0.0.0';
+    }
+
+    if($cfg_data['control_server_port'])
+    {
+        $config['control_server'] = 'http://'.$cfg_data['control_server_addr'].':'.$cfg_data['control_server_port'];
+    }
+
+    if($cfg_data['event_request'])
+    {
+        $config['event_request'] = $cfg_data['event_request'];
+    } 
+
+    if($cfg_data['event_request_interval'])
+    {
+        $config['event_request_interval'] = $cfg_data['event_request_interval'];
+    }
+
+    
+    $config_request->result("select * from config
+                                      where astra_id='".intval($data['astra_id'])."'");
+    while(is_array($cfg_data=$config_request->fetch_assoc()))
+    {
+        $config[$cfg_data['name']] = $cfg_data['value'];
+    }
+    
+    //echo json_encode($config, JSON_PRETTY_PRINT | JSON_FORCE_OBJECT);
+    
+    $config_request->result("select dvb_input.* from channel
+                                    left join input using(channel_id)
+                                    left join dvb_input using(dvb_input_id)
+                                    where input.type='dvb' and astra_id='".intval($data['astra_id'])."'");
+    
+    while(is_array($cfg_data=$config_request->fetch_assoc()))
+    {
+            unset($dvb);
+            $dvb['id'] = 'dvb_'.$cfg_data['dvb_input_id'];
+            $dvb['adapter'] = $cfg_data['adapter'];
+            if ($cfg_data['device']) $dvb['device'] = $cfg_data['device'];
+            if ($cfg_data['mac']) $dvb['mac'] = $cfg_data['mac'];
+            if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = $cfg_data['budget'];
+            if ($cfg_data['modulation'] ) $dvb['modulation'] = $cfg_data['modulation'];
+            if ($cfg_data['fec'] ) $dvb['fec'] = $cfg_data['fec'];
+            switch ($cfg_data['type'])
+            {
+                case 'S':
+                    $dvb['tp'] = $cfg_data['frequency'].':'.$cfg_data['polarization'].':'.$cfg_data['symbolrate'];
+                    $dvb['lnb'] = $cfg_data['lof1'].':'.$cfg_data['lof2'].':'.$cfg_data['slof'];
+                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = 'true';
+                    if($cfg_data['tone'] == 'true') $dvb['tone'] = 'true';
+                    if($cfg_data['diseqc'] ) $dvb['diseqc'] = $cfg_data['diseqc'];
+                    break;
+                case 'S2':
+                    $dvb['tp'] = $cfg_data['frequency'].':'.$cfg_data['polarization'].':'.$cfg_data['symbolrate'];
+                    $dvb['lnb'] = $cfg_data['lof1'].':'.$cfg_data['lof2'].':'.$cfg_data['slof'];
+                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = 'true';
+                    if($cfg_data['tone'] == 'true') $dvb['tone'] = 'true';
+                    if($cfg_data['diseqc'] ) $dvb['diseqc'] = $cfg_data['diseqc'];
+                    if($cfg_data['rolloff'] ) $dvb['rolloff'] = $cfg_data['rolloff'];
+                    break;
+                case 'T':
+                    $dvb['frequency'] = $cfg_data['frequency'];
+                    if($cfg_data['bandwidth'] ) $dvb['bandwidth'] = $cfg_data['bandwidth'];
+                    if($cfg_data['guardinterval'] ) $dvb['guardinterval'] = $cfg_data['guardinterval'];
+                    if($cfg_data['transmitmode'] ) $dvb['transmitmode'] = $cfg_data['transmitmode'];
+                    if($cfg_data['hierarchy'] ) $dvb['hierarchy'] = $cfg_data['hierarchy'];
+                    break;
+                case 'T2':
+                    $dvb['frequency'] = $cfg_data['frequency'];
+                    if($cfg_data['bandwidth'] ) $dvb['bandwidth'] = $cfg_data['bandwidth'];
+                    if($cfg_data['guardinterval'] ) $dvb['guardinterval'] = $cfg_data['guardinterval'];
+                    if($cfg_data['transmitmode'] ) $dvb['transmitmode'] = $cfg_data['transmitmode'];
+                    if($cfg_data['hierarchy'] ) $dvb['hierarchy'] = $cfg_data['hierarchy'];
+                    break;
+                case 'C':
+                     $dvb['frequency'] = $cfg_data['frequency'];
+                     $dvb['symbolrate'] = $cfg_data['symbolrate'];
+                    break;
+                default:
+                    break;
+            }
+            $config['dvb_tune'][]=$dvb;
+    }
+    
+     $config_request->result("select newcamd.* from channel
+                                     left join input using(channel_id)
+                                     left join newcamd using(newcamd_id)
+                                     where input.cam='newcamd' and astra_id='".intval($data['astra_id'])."'");
+    
+    while(is_array($cfg_data=$config_request->fetch_assoc()))
+    {
+            unset($cam);
+            $cam['id'] = 'cam_'.$cfg_data['newcamd_id'];
+            $cam['name'] = $cfg_data['name'];
+            $cam['host'] = $cfg_data['host'];
+            $cam['port'] = $cfg_data['port'];
+            $cam['user'] = $cfg_data['user'];
+            $cam['pass'] = $cfg_data['pass'];
+            if ($cfg_data['timeout']) $cam['timeout'] = $cfg_data['timeout'];
+            if ($cfg_data['disable_emm'] == 'true') $cam['disable_emm'] = $cfg_data['disable_emm'];
+
+            $config['newcamd'][]=$cam;
+    }
+    
+    $config_request->result("select channel_id as id, name, event, enable from channel
+                                    where astra_id='".intval($data['astra_id'])."'");
+    
+    $io_request = new db_query();
+    
+    while(is_array($cfg_data=$config_request->fetch_assoc()))
+    {
+        $channel=$cfg_data;
+        
+        $io_request->result("select * from input
+                                      where channel_id=".$cfg_data['id'].
+                                      ' order by priority');
+        $separator = '#';
+        while(is_array($input_cfg=$io_request->fetch_assoc()))
+        {
+            switch ($input_cfg['type'])
+            {
+                case 'dvb':
+                    $input = 'dvb://dvb_'.$input_cfg['dvb_input_id'];
+                    break;
+                case 'file':
+                #file://path
+                    $input="file://".$input_cfg['path'];
+                    if ($input_cfg['loop'] == 'true')
+                    {
+                        $input = $input.$separator.'lock';
+                        $separator = '&';
+                    }
+                    if ($input_cfg['lock'])
+                    {
+                        $input = $input.$separator.'lock='.$input_cfg['lock'];
+                        $separator = '&';
+                    }
+                    break;
+                case 'udp':
+                #udp://interface@address:port
+                    $input = $input_cfg['address'].':'.$input_cfg['port'];
+                    if ($input_cfg['interface'])
+                    {
+                        $input = $input_cfg['interface'].'@'.$input;
+                    }
+                    if ($input_cfg['renew'])
+                    {
+                        $input = $input.$separator.'renew='.$input_cfg['renew'];
+                        $separator = '&';
+                    }
+                    $input = 'udp://'.$input;
+                    break;
+                case 'http':
+                    $input = $input_cfg['address'].':'.$input_cfg['port'];
+                    if ($input_cfg['login'] && $input_cfg['password'])
+                    {
+                        $input = $input_cfg['login'].':'.$input_cfg['password'].'@'.$input;
+                    }
+                    if( $input_cfg['path'][0]=='/' ) unset ($input_cfg['path'][0]);
+                    $input = 'http://'.$input.'/'.$input_cfg['path'];
+                    break;
+            }
+            $input = $input.$separator.'pnr='.$input_cfg['pnr'];
+            $separator = '&';
+            if($input_cfg['set_pnr']){
+                $input = $input.$separator.'set_pnr='.$input_cfg['set_pnr'];
+            }
+            if($input_cfg['biss'] && $input_cfg['cam'] == 'biss') {
+                $input = $input.$separator.'biss='.$input_cfg['biss'];
+            }
+            if($input_cfg['cam'] == 'hardware') {
+                $input = $input.$separator.'cam';
+            }
+            if($input_cfg['newcamd_id'] && $input_cfg['cam'] == 'newcamd' ) {
+                $input = $input.$separator.'cam=cam_'.$input_cfg['newcamd_id'];
+                if ($input_cfg['cas_data'])
+                {
+                    $input = $input.$separator.'cas_data='.$input_cfg['cas_data'];
+                }
+            }
+
+            $channel['input'] = $input;
+        }
+        
+        $config['make_channel'][] = $channel;        
+        
+    }
+    //echo array_to_json($config);
+    echo json_encode($config, JSON_PRETTY_PRINT | JSON_NUMERIC_CHECK | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+?>
+
