@@ -1,4 +1,11 @@
 <?php
+  
+  $lang['ru']['Yes']='Да';
+  $lang['en']['Yes']='Yes';
+
+  $lang['ru']['No']='Нет';
+  $lang['en']['No']='No';
+  
   $lang['ru']['Connected']='Работает';
   $lang['en']['Connected']='Connected';
 

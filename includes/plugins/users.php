@@ -15,14 +15,6 @@
               $num++;  
               $user['num'] = $num;
               
-              //$user['user'] = str_replace("udp://","udp://@" ,$user['user']);
-              if ($num%2) {
-                  $user['bgcolor'] = '#FCFCFC';
-              }else{
-                  $user['bgcolor'] = '';
-              }
-              
-
               htmlspecialchars_array($user);
               
               $users['list'] .= template_parse('users/user.html',$user);
@@ -49,5 +41,20 @@
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);
           exit;
   }
+  
+  function plugin_users_edit_user() {
+          global $data;
+          if(intval($data['user_id']))         
+          {
+              $query = new db_query();
+              $query->result("update users set user = '".mysql_escape_string($data['user'])."',
+                                               password = '".mysql_escape_string($data['password'])."'
+                                               where user_id=".intval($data['user_id']));
+          }
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);
+          exit;
+  }
+  
+  
   
 ?>

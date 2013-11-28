@@ -1,21 +1,61 @@
-<table width="100%" border="0" cellspacing="0" cellpadding="4">
-  <tr>
-    <td height="20" colspan="10" style="border-top: 1px solid black; font-size: 20px" align="center">Информация о DVB картах</td>
-  </tr>
-  <tr>
-    <td height="30" style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Источник исходящего потока"><strong>Сервер</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Источник входящего потока на сервер"><strong>Поток</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Номер адаптера на сервере"><strong>Адаптер</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" align="center"><strong>Сигнал</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" align="center" title="Отношение сигнал/шум. Основной показатель качества сигнала, чем выше, тем лучше"><strong>Сигнал/Шум</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Величина потока данных"><strong>&nbsp;&nbsp;&nbsp;Битрейт</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Некорректные блоки"><strong>UNC</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Битовые ошибки в потоке"><strong>BER</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" title="Время последнего получения данных по каналу"><strong>Обновлено</strong></td>
-    <td style="border-bottom: 1px solid black; border-top: 1px solid black;" >&nbsp;</td>
-  </tr>
+<table width="100%" border="0" cellspacing="0" id="adapters" >
+  <thead>
+    <th height="30" >ID</th>
+    <th >Название</th>
+    <th >Тип</th>
+    <th >Адаптер</th>
+    <th >Устройство</th>
+    <th >&nbsp;</th>
+  </thead>
  {list}
-  <tr>
-    <td colspan="9">&nbsp;</td>
-   </tr>
 </table>
+
+<script type='text/javascript'>
+	
+	$(document).ready(function() {
+    	$('#adapters').dataTable( {
+				"bPaginate": false,
+				"bLengthChange": false,
+				"bFilter": true,
+				"bSort": true,
+				"bInfo": false,
+				"bAutoWidth": false,
+		        "bJQueryUI": true,
+				"oLanguage": {
+                	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
+            	},
+				"sDom": '<"H"<"#adapters_header"lfr>lfr>t<"F"ip><"clear">',
+				"aoColumnDefs": [
+					  { "sWidth": "25px", "aTargets": [ 0 ] },
+					  { "sWidth": "80px", "aTargets": [ 5 ] },
+					  { 'bSortable': false, 'aTargets': [ 5 ] }
+				],
+				"fnInitComplete": function(oSettings, json) {
+					$("#adapters_header").html('DVB-Адаптеры');
+				}
+			});
+		} );
+		
+		$("#adapter-edit-form").dialog(
+		{
+			autoOpen: false,
+			height: 230,
+			width: 300,
+			modal: true,
+			open: function () {
+				$("#adapter-edit-form #action").val("edit_adapter");
+    		},
+			buttons: {
+				"Изменить": function()
+				{
+					$(this).dialog("close");
+					$("#adapter-edit-form-f").submit();
+				},
+				"Отмена": function()
+				{
+					$(this).dialog("close");
+				}
+			},
+		});
+
+</script>

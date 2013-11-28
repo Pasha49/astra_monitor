@@ -4,6 +4,17 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>IPTV</title>
 
+<link rel="stylesheet" href="scripts/jquery/themes/base/jquery-ui.css" type="text/css" media="all" />
+<link rel="stylesheet" href="scripts/jquery/ui/jquery.ui.menubar.css" type="text/css" media="all" />
+<link rel="stylesheet" href="scripts/jquery/datatables/css/jquery.dataTables_themeroller.css" type="text/css" media="all" />
+<script src="scripts/jquery/jquery-1.10.2.js" type="text/javascript"></script> 
+<script src="scripts/jquery/jquery.timers.js" type="text/javascript"></script> 
+<script src="scripts/jquery/ui/jquery-ui.js" type="text/javascript"></script> 
+<script src="scripts/jquery/ui/jquery.ui.menubar.js" type="text/javascript"></script> 
+<script src="scripts/jquery/datatables/js/jquery.dataTables.js" type="text/javascript"></script>
+<script src="scripts/jquery/ip.sort.js" type="text/javascript"></script>
+<script src="scripts/jquery/jquery.form.js" type="text/javascript"></script>
+<script src="scripts/jquery/jquery.searchabledropdown-1.0.8.src.js" type="text/javascript"></script>
 
 <style type="text/css">
 body{
@@ -27,6 +38,56 @@ a:hover {
 	color: black;
 	font-weight: bold;
 }
+
+
+hr {
+	padding: 0px;
+	margin: 0px;
+	border: none; /* Убираем границу для браузера Firefox */
+ 	color: #999999; /* Цвет линии для браузера Internet Explorer */
+	background-color: #999999; /* Цвет линии для браузера Firefox и Opera */
+ 	height: 1px; /* Толщина линии */
+}
+
+thead {
+	font-weight: bold;
+}
+
+div#camservers_header{
+    float: left;
+	font-weight: bold;
+	right: -20%;
+	position: relative;
+}
+
+div#users_header{
+    float: left;
+	font-weight: bold;
+	right: -20%;
+	position: relative;
+}
+
+div#adapters_header{
+    float: left;
+	font-weight: bold;
+	right: -20%;
+	position: relative;
+}
+
+div.clear{
+	min-width: 800px;
+	min-height: 10px;
+	float:left;
+}
+
+div#camserver-edit-form label, div#camserver-edit-form input { display:block; }
+div#camserver-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
+div#camserver-edit-form fieldset { padding:0; border:0; }
+
+div#user-edit-form label, div#user-edit-form input { display:block; }
+div#user-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
+div#user-edit-form fieldset { padding:0; border:0; }
+
 </style>
 
 

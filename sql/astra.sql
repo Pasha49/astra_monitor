@@ -17,6 +17,7 @@ CREATE TABLE `channel` (
   `name` varchar(50) NOT NULL DEFAULT '',
   `enable` enum('true','false') NOT NULL DEFAULT 'true',
   `event` enum('true','false') NOT NULL DEFAULT 'true',
+  `current_input_id` int(11) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`channel_id`),
   KEY `channel_astra_fk` (`astra_id`),
   CONSTRAINT `channel_astra_fk` FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON UPDATE CASCADE
@@ -117,6 +118,18 @@ CREATE TABLE `map` (
   PRIMARY KEY (`map_id`),
   KEY `cmap_channel_fk` (`channel_id`),
   CONSTRAINT `cmap_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `mixaudio` (
+  `mixaudio_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `input_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `pid` int(11) unsigned NOT NULL DEFAULT '0',
+  `mode` varchar(2) NOT NULL DEFAULT '',
+  PRIMARY KEY (`mixaudio_id`),
+  KEY `mixaudio_input_fk` (`input_id`),
+  CONSTRAINT `mixaudio_input_fk` FOREIGN KEY (`input_id`) REFERENCES `input` (`input_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;

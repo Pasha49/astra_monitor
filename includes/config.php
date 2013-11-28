@@ -47,7 +47,7 @@
           
           foreach ($_REQUEST as $key => $val)
           {
-              $data[$key] = trim(stripslashes($val));
+              $data[$key] = rtrim(stripslashes($val));
           }
           $data['remote_ip'] = $_SERVER["REMOTE_ADDR"];
     }

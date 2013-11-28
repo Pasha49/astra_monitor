@@ -1,53 +1,73 @@
 <?php
-  function plugin_users_main() {
-          global $data;
+  function plugin_camservers_main() {
+          global $data, $lang;
           
           $query = new db_query();
-          $query->result("select * from users order by user");
+          $query->result("select * from newcamd");
           
           $num = 0;
           
-          $users = Array();
-          $users['list'] = '';
+          $camservers = Array();
+          $camservers['list'] = '';
           
-          while (is_array($user = $query->fetch_assoc()))
+          while (is_array($server = $query->fetch_assoc()))
           {
               $num++;  
-              $user['num'] = $num;
+              $server['num'] = $num;
+ 
+              $server['disable_emm_text'] = $server['disable_emm']=='false'?$lang[LANG]['Yes']:$lang[LANG]['No'];
+              htmlspecialchars_array($server);
               
-              //$user['user'] = str_replace("udp://","udp://@" ,$user['user']);
-              if ($num%2) {
-                  $user['bgcolor'] = '#FCFCFC';
-              }else{
-                  $user['bgcolor'] = '';
-              }
-              
-
-              htmlspecialchars_array($user);
-              
-              $users['list'] .= template_parse('users/user.html',$user);
+              $camservers['list'] .= template_parse('camservers/server.html',$server);
           }
           
-          $data['page'] = template_parse('users/users_list.html',$users);
+          $data['page'] = template_parse('camservers/servers_list.html',$camservers);
   }
   
-  function plugin_users_delete_user() {
+  function plugin_camservers_delete_server() {
           global $data;
           
           $query = new db_query();
-          $query->result("delete from users where user_id=".intval($data['user_id']));
-          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);
+          $query->result("delete from newcamd where newcamd_id=".intval($data['newcamd_id']));
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=camservers',true, 303);
           exit;
   }
   
-  function plugin_users_add_user() {
+  function plugin_camservers_add_server() {
           global $data;
           
           $query = new db_query();
-          $query->result("insert into users set user = '".mysql_escape_string($data['user'])."',
-                                                password = '".mysql_escape_string($data['password'])."'");
-          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);
+          $query->result("insert into newcamd set name = '".mysql_escape_string($data['name'])."', 
+                                                 host = '".mysql_escape_string($data['host'])."',
+                                                 port = '".mysql_escape_string($data['port'])."',
+                                                 user = '".mysql_escape_string($data['user'])."',
+                                                 pass = '".mysql_escape_string($data['pass'])."',
+                                                 timeout = '".mysql_escape_string($data['timeout'])."',
+                                                 `key` = '".mysql_escape_string($data['key'])."',
+                                                 disable_emm = '".mysql_escape_string($data['disable_emm'])."'");
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=camservers',true, 303);
           exit;
   }
+  
+  function plugin_camservers_edit_server() {
+          global $data;
+          
+          $query = new db_query();
+          if (intval($data['newcamd_id']))
+          {
+              $query->result("update newcamd set name = '".mysql_escape_string($data['name'])."', 
+                                                     host = '".mysql_escape_string($data['host'])."',
+                                                     port = '".mysql_escape_string($data['port'])."',
+                                                     user = '".mysql_escape_string($data['user'])."',
+                                                     pass = '".mysql_escape_string($data['pass'])."',
+                                                     timeout = '".mysql_escape_string($data['timeout'])."',
+                                                     `key` = '".mysql_escape_string($data['key'])."',
+                                                     disable_emm = '".mysql_escape_string($data['disable_emm'])."'
+                                                     where newcamd_id=".intval($data['newcamd_id']));
+          }
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=camservers',true, 303);
+          exit;
+  }
+  
   
 ?>
