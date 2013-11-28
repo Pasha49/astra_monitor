@@ -2,6 +2,7 @@
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `astra_instance` (
   `astra_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL DEFAULT '',
   `control_server_addr` varchar(200) NOT NULL DEFAULT '',
   `control_server_port` int(11) unsigned NOT NULL DEFAULT '0',
   `event_request` varchar(200) NOT NULL DEFAULT '',

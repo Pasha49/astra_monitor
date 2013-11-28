@@ -21,6 +21,7 @@ function template_parse($template_file,&$data)
 	$data['date_now']=date("d/m/Y");
 	$data['time_now']=date("H:i:s");
 	$data['script_www_root']=SCRIPT_WEBDIR;
+    
 	$template=file_get_contents(SCRIPT_DIR."/templates/".LANG."/".$template_file);
     
     foreach ($data as $key => $val)
