@@ -125,12 +125,12 @@ CREATE TABLE `map` (
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `mixaudio` (
   `mixaudio_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `input_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `output_id` int(11) unsigned NOT NULL DEFAULT '0',
   `pid` int(11) unsigned NOT NULL DEFAULT '0',
   `mode` varchar(2) NOT NULL DEFAULT '',
   PRIMARY KEY (`mixaudio_id`),
-  KEY `mixaudio_input_fk` (`input_id`),
-  CONSTRAINT `mixaudio_input_fk` FOREIGN KEY (`input_id`) REFERENCES `input` (`input_id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `mixaudio_output_fk` (`output_id`),
+  CONSTRAINT `mixaudio_output_fk` FOREIGN KEY (`output_id`) REFERENCES `output` (`output_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;

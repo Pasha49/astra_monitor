@@ -119,6 +119,7 @@
     
     $io_request = new db_query();
     $filter_request = new db_query();
+    $mixaudio_request = new db_query();
 
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {
@@ -256,6 +257,19 @@
                     if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
                     $output = 'http://'.$output.'/'.$output_cfg['path'];
                     break;
+            }
+            
+            
+            $mixaudio_request->result("select * from mixaudio where output_id=".$input_cfg['output_id']);
+            $mixaudio='';
+            while (is_array($mixaudio_cfg=$mixaudio_request->fetch_assoc()))
+            {
+                $mixaudio[]='mixaudio='.$mixaudio_cfg['pid'].'/'.$mixaudio_cfg['mode'];
+            }
+            if (is_array($mixaudio))
+            {
+               $mixaudio = implode('&',$mixaudio);
+               $output=$output.$separator.$mixaudio;
             }
             
             if($output_cfg['biss']) {
