@@ -49,6 +49,7 @@
             $dvb['id'] = 'dvb_'.$cfg_data['dvb_input_id'];
             $dvb['adapter'] = $cfg_data['adapter'];
             if ($cfg_data['device']) $dvb['device'] = $cfg_data['device'];
+            $dvb['type'] = $cfg_data['type'];
             if ($cfg_data['mac']) $dvb['mac'] = $cfg_data['mac'];
             if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = $cfg_data['budget'];
             if ($cfg_data['modulation'] ) $dvb['modulation'] = $cfg_data['modulation'];
@@ -108,6 +109,7 @@
             $cam['port'] = $cfg_data['port'];
             $cam['user'] = $cfg_data['user'];
             $cam['pass'] = $cfg_data['pass'];
+            $cam['key'] = $cfg_data['key'];
             if ($cfg_data['timeout']) $cam['timeout'] = $cfg_data['timeout'];
             if ($cfg_data['disable_emm'] == 'true') $cam['disable_emm'] = $cfg_data['disable_emm'];
 
@@ -213,7 +215,7 @@
             }
             $input=$input.$separator.'id='.$input_cfg['input_id'];
             
-            $channel['input'] = $input;
+            $channel['input'][] = $input;
         }
         
         //OUTPUT
@@ -279,7 +281,7 @@
             }
             
             
-            $mixaudio_request->result("select * from mixaudio where output_id=".$input_cfg['output_id']);
+            $mixaudio_request->result("select * from mixaudio where output_id='".$output_cfg['output_id']."'");
             $mixaudio='';
             while (is_array($mixaudio_cfg=$mixaudio_request->fetch_assoc()))
             {
@@ -298,7 +300,7 @@
             if($output_cfg['sync'] == 'true') {
                 $output = $output.$separator.'sync';
             }
-            $channel['output'] = $output;
+            $channel['output'][] = $output;
         }
         
         $io_request->result("select * from map
@@ -306,7 +308,7 @@
         $map='';
         while(is_array($map_cfg = $io_request->fetch_assoc()))
         {
-            $map[$map_cfg['input_pid']] = $map_cfg['output_pid'];
+            $map[] = $map_cfg['input_pid'].' = '.$map_cfg['output_pid'];
         }
         if (is_array($map)) $channel['map'] = $map;
         
@@ -314,7 +316,7 @@
         
     }
     //echo array_to_json($config);
-    echo json_encode($config, JSON_PRETTY_PRINT | JSON_NUMERIC_CHECK | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    echo json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
 ?>
 
