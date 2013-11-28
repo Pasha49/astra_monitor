@@ -254,6 +254,25 @@
                     break;
                 case 'http:':
                     $output = $output_cfg['address'].':'.$output_cfg['port'];
+                    
+                    if ($output_cfg['buffer_size'])
+                    {
+                        $output = $output.$separator.'buffer_size='.$output_cfg['buffer_size'];
+                        $separator = '&';
+                    }
+                    
+                    if ($output_cfg['buffer_fill'])
+                    {
+                        $output = $output.$separator.'buffer_fill='.$output_cfg['buffer_fill'];
+                        $separator = '&';
+                    }
+                    
+                    if ($output_cfg['buffer_prefill'])
+                    {
+                        $output = $output.$separator.'buffer_prefill='.$output_cfg['buffer_prefill'];
+                        $separator = '&';
+                    }
+                    
                     if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
                     $output = 'http://'.$output.'/'.$output_cfg['path'];
                     break;
