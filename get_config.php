@@ -246,7 +246,6 @@
                     $output = 'udp://'.$output;
                     break;
                 case 'file':
-                    if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1);
                     $output = 'file://'.$output_cfg['path'];
                     if ($output_cfg['m2ts'] == 'true')
                     {
