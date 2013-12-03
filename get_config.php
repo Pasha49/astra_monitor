@@ -41,7 +41,8 @@
     $config_request->result("select dvb_input.* from channel
                                     left join input using(channel_id)
                                     left join dvb_input using(dvb_input_id)
-                                    where input.type='dvb' and astra_id='".intval($data['astra_id'])."'");
+                                    where input.type='dvb' and astra_id='".intval($data['astra_id'])."'
+                                    group by dvb_input_id");
     
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {

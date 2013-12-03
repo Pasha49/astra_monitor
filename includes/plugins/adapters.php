@@ -4,7 +4,7 @@
           
           $query = new db_query();
           $query->result("select dvb_input.*, input_id
-                                 from dvb_input left join input on dvb_input.dvb_input_id = input.dvb_input_id and input.type='dvb'");
+                                 from dvb_input left join input on dvb_input.dvb_input_id = input.dvb_input_id and input.type='dvb' group by dvb_input_id");
           
           $num = 0;
           
