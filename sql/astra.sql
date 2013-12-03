@@ -80,7 +80,7 @@ DROP TABLE IF EXISTS `dvb_input`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `dvb_input` (
   `dvb_input_id` int(11) NOT NULL AUTO_INCREMENT,
-  `type` enum('S','S2','T','T2','C') NOT NULL DEFAULT 'S',
+  `type` enum('S','S2','T','T2','C','ASI') NOT NULL DEFAULT 'S',
   `name` varchar(50) NOT NULL DEFAULT '',
   `adapter` int(11) unsigned NOT NULL DEFAULT '0',
   `device` int(11) unsigned NOT NULL DEFAULT '0',
@@ -120,6 +120,37 @@ CREATE TABLE `filter` (
   PRIMARY KEY (`filter_id`),
   KEY `filter_input_fk` (`input_id`),
   CONSTRAINT `filter_input_fk` FOREIGN KEY (`input_id`) REFERENCES `input` (`input_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `filter_template`
+--
+
+DROP TABLE IF EXISTS `filter_template`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `filter_template` (
+  `filter_template_id` int(11) unsigned NOT NULL,
+  `name` varchar(50) NOT NULL DEFAULT '',
+  UNIQUE KEY `filter_template_id` (`filter_template_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `filter_template_data`
+--
+
+DROP TABLE IF EXISTS `filter_template_data`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `filter_template_data` (
+  `filter_template_data_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `filter_template_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `pid` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`filter_template_data_id`),
+  KEY `filter_templ_data_fk` (`filter_template_id`),
+  CONSTRAINT `filter_tmpl_data_fk` FOREIGN KEY (`filter_template_id`) REFERENCES `filter_template` (`filter_template_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -179,6 +210,38 @@ CREATE TABLE `map` (
   PRIMARY KEY (`map_id`),
   KEY `cmap_channel_fk` (`channel_id`),
   CONSTRAINT `cmap_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `map_template`
+--
+
+DROP TABLE IF EXISTS `map_template`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `map_template` (
+  `map_template_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`map_template_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `map_template_data`
+--
+
+DROP TABLE IF EXISTS `map_template_data`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `map_template_data` (
+  `map_template_data_id` int(11) NOT NULL AUTO_INCREMENT,
+  `map_template_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `input_pid` varchar(50) NOT NULL DEFAULT '',
+  `output_pid` int(11) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`map_template_data_id`),
+  KEY `map_templ_data_fk` (`map_template_id`),
+  CONSTRAINT `map_templ_data_fk` FOREIGN KEY (`map_template_id`) REFERENCES `map_template` (`map_template_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -293,4 +356,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-02 17:26:38
+-- Dump completed on 2013-12-03 15:53:30

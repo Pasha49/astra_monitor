@@ -4,7 +4,8 @@
           global $data, $lang;
           
           $query = new db_query();
-          $query->result("select channel.`name` as channel_name, enable, event, input.*, dvb_input.*,  output.output_id  from channel
+          $query->result("select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, input.*, dvb_input.*,  output.output_id  from channel
+                                left join astra_instance using(astra_id)
                                 left join output using(channel_id)
                                 left join input on (channel.channel_id = input.channel_id and onair='true')
                                 left join dvb_input using(dvb_input_id)");

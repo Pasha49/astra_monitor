@@ -89,6 +89,8 @@
                      $dvb['frequency'] = $cfg_data['frequency'];
                      $dvb['symbolrate'] = $cfg_data['symbolrate'];
                     break;
+                case 'ASI':
+                    break;
                 default:
                     break;
             }

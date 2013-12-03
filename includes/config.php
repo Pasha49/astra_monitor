@@ -1,8 +1,8 @@
 <?php
 	define('SQL_HOST','iptv.server.my');
 	define('SQL_DB','astra');
-	define('SQL_USER','tv_monitor_user');
-	define('SQL_PASSWORD','tv_monitor_password');
+	define('SQL_USER','asc_user');
+	define('SQL_PASSWORD','asc_password');
 
     //
     define('LANG','ru');
