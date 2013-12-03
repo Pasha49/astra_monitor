@@ -4,7 +4,9 @@
           global $data, $lang;
           
           $query = new db_query();
-          $query->result("select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, input.*, dvb_input.*,  output.output_id  from channel
+          $query->result("select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, input.*, dvb_input.*,  output.output_id,
+                                TIME_TO_SEC(timediff(now(),last_update)) as last_update_period
+                                from channel
                                 left join astra_instance using(astra_id)
                                 left join output using(channel_id)
                                 left join input on (channel.channel_id = input.channel_id and onair='true')
@@ -22,8 +24,6 @@
                   
                   if ($channel['bitrate'] < 100 ){
                       $channel['bitrate_bgcolor'] = '#FDD';
-                  }else{
-                      $channel['bitrate_bgcolor'] = $channel['bgcolor'];
                   }
                   $channel['bitrate'] = intval($channel['bitrate'])." kBit";
 
@@ -32,7 +32,6 @@
                   {
                       $channel['onair_title'] = $lang[LANG]['Connected'];
                       $channel['onair_image'] = 'connect.png';
-                      $channel['onair_bgcolor'] = $channel['bgcolor'];
                   }else{
                       $channel['onair_image'] = 'disconnect.png';
                       $channel['onair_bgcolor'] = 'yellow';
@@ -54,32 +53,23 @@
                   }else{
                       $channel['scrambled_title'] = $lang[LANG]['Unscrambled'];
                       $channel['scrambled_image'] = 'lock_unlock.png';
-                      $channel['scrambled_bgcolor'] = $channel['bgcolor'];
                   }
                   
                   if ($channel['last_update_period'] > 30*60 )
                   {
                       $channel['last_update_bgcolor'] = 'red';
-                  }else{
-                      $channel['last_update_bgcolor'] = $channel['bgcolor'];
-                  }
-                  
+                  }                  
                   
                   if ($channel['cc_error'] > 5 )
                   {
                       $channel['cc_error_bgcolor'] = '#C4DEFF';
-                  }else{
-                      $channel['cc_error_bgcolor'] = $channel['bgcolor'];
-                  }
-                  
+                  }                  
                   
                   if ($channel['pes_error'] > 5 )
                   {
                       $channel['pes_error_bgcolor'] = '#C4DEFF';
-                  }else{
-                      $channel['pes_error_bgcolor'] = $channel['bgcolor'];
                   }
-                  
+                                    
                   htmlspecialchars_array($channel);
                   $channel['output'] = make_output_url($channel['output_id']);
                   $channel['input'] = make_input_url($channel['input_id']);
@@ -96,9 +86,12 @@
   
   function plugin_channels_delete_channel() {
           global $data;
-          
+
           $query = new db_query();
-          if (intval($data['channel_id'])) $query->result("delete from channels where channel_id=".intval($data['channel_id']));
+          if (intval($data['channel_id']))
+          {
+              $query->result("delete from channel where channel_id=".intval($data['channel_id']));
+          } 
           header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
           exit;
   }

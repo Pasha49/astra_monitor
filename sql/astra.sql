@@ -61,7 +61,7 @@ DROP TABLE IF EXISTS `config`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `config` (
-  `value_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `value_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `astra_id` int(11) unsigned NOT NULL DEFAULT '0',
   `name` varchar(50) NOT NULL DEFAULT '',
   `value` varchar(200) NOT NULL DEFAULT '',
@@ -356,4 +356,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-03 18:14:35
+-- Dump completed on 2013-12-03 20:41:46

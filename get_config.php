@@ -221,7 +221,16 @@
             $channel['input'][] = $input;
         }
         
-        //OUTPUT
+        $io_request->result("select * from map
+                                      where channel_id=".$cfg_data['id']);
+        $map='';
+        while(is_array($map_cfg = $io_request->fetch_assoc()))
+        {
+            $map[] = $map_cfg['input_pid'].'='.$map_cfg['output_pid'];
+        }
+        if (is_array($map)) $channel['map'] = $map;
+        
+                //OUTPUT
         $io_request->result("select * from output
                                       where channel_id=".$cfg_data['id']);
 
@@ -304,15 +313,6 @@
             }
             $channel['output'][] = $output;
         }
-        
-        $io_request->result("select * from map
-                                      where channel_id=".$cfg_data['id']);
-        $map='';
-        while(is_array($map_cfg = $io_request->fetch_assoc()))
-        {
-            $map[] = $map_cfg['input_pid'].' = '.$map_cfg['output_pid'];
-        }
-        if (is_array($map)) $channel['map'] = $map;
         
         $config['make_channel'][] = $channel;        
         
