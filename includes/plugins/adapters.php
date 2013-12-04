@@ -48,6 +48,8 @@
           $data['lnb_sharing']=isset($data['lnb_sharing'])?'true':'false';
           $data['tone']=isset($data['tone'])?'true':'false';
           $data['budget']=isset($data['budget'])?'true':'false';
+          $data['no_sdt']=isset($data['no_sdt'])?'true':'false';
+          $data['no_eit']=isset($data['no_eit'])?'true':'false';
           
           switch ($data['type']) {
               case 'S':
@@ -57,6 +59,8 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".mysql_escape_string($data['mac'])."',
                                        budget = '".mysql_escape_string($data['budget'])."',
+                                       no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                       no_eit = '".mysql_escape_string($data['no_eit'])."',
                                        modulation = '".mysql_escape_string($data['modulation'])."',
                                        fec = '".mysql_escape_string($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -86,6 +90,8 @@
                                        slof = '".intval($data['slof'])."',
                                        lnb_sharing = '".mysql_escape_string($data['lnb_sharing'])."',
                                        tone = '".mysql_escape_string($data['tone'])."',
+                                       no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                       no_eit = '".mysql_escape_string($data['no_eit'])."',
                                        diseqc = '".intval($data['diseqc'])."',
                                        rolloff = '".mysql_escape_string($data['rolloff'])."'");
                 break;
@@ -96,6 +102,8 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".mysql_escape_string($data['mac'])."',
                                        budget = '".mysql_escape_string($data['budget'])."',
+                                       no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                       no_eit = '".mysql_escape_string($data['no_eit'])."',
                                        modulation = '".mysql_escape_string($data['modulation'])."',
                                        fec = '".mysql_escape_string($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -111,6 +119,8 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".mysql_escape_string($data['mac'])."',
                                        budget = '".mysql_escape_string($data['budget'])."',
+                                       no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                       no_eit = '".mysql_escape_string($data['no_eit'])."',
                                        modulation = '".mysql_escape_string($data['modulation'])."',
                                        fec = '".mysql_escape_string($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -127,6 +137,8 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".mysql_escape_string($data['mac'])."',
                                        budget = '".mysql_escape_string($data['budget'])."',
+                                       no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                       no_eit = '".mysql_escape_string($data['no_eit'])."',
                                        modulation = '".mysql_escape_string($data['modulation'])."',
                                        fec = '".mysql_escape_string($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -138,7 +150,9 @@
                                       type = 'ASI',
                                       adapter = '".intval($data['adapter'])."',
                                       device = '".intval($data['device']).",
-                                      budget = '".mysql_escape_string($data['budget'])."'");
+                                      budget = '".mysql_escape_string($data['budget'])."',
+                                      no_sdt = '".mysql_escape_string($data['no_sdt'])."',
+                                      no_eit = '".mysql_escape_string($data['no_eit'])."'");
                 
                 break;
           }

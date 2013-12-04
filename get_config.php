@@ -130,7 +130,8 @@
     {
         $channel=$cfg_data;
         
-        $io_request->result("select * from input
+        $io_request->result("select input.*, dvb_input.no_sdt, dvb_input.no_eit
+                                      from input left join dvb_input using(dvb_input_id)
                                       where channel_id=".$cfg_data['id'].
                                       ' order by priority');
         //INPUT
@@ -141,6 +142,16 @@
             {
                 case 'dvb':
                     $input = 'dvb://dvb_'.$input_cfg['dvb_input_id'];
+                    if ($input_cfg['no_sdt'] == 'true')
+                    {
+                        $input = $input.$separator.'no_sdt';
+                        $separator = '&';
+                    }
+                    if ($input_cfg['no_eit'] == 'true')
+                    {
+                        $input = $input.$separator.'no_eit';
+                        $separator = '&';
+                    }
                     break;
                 case 'file':
                 #file://path

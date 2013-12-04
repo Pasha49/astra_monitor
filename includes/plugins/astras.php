@@ -16,9 +16,9 @@
               $astra['num'] = $num;
               
               htmlspecialchars_array($astra);              
-              $webdir = pathinfo($_SERVER[REQUEST_URI]);
+              $webdir = pathinfo($_SERVER['REQUEST_URI']);
               
-              $astras['monitor_link'] = "http://".$_SERVER[HTTP_HOST].$webdir['dirname']."/monitor.php";
+              $astras['monitor_link'] = "http://".$_SERVER['HTTP_HOST'].$webdir['dirname']."/monitor.php";
               $astras['list'] .= template_parse('astras/astra.html',$astra);
           }
           

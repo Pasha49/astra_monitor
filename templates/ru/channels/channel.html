@@ -1,19 +1,19 @@
 
 <tr >
-  <td style="background-color: {bgcolor}; ">{num}</td>
-  <td style="background-color: {bgcolor};">{channel_name}</td>
-  <td style="background-color: {bgcolor};">{astra_name}</td>
-  <td style="background-color: {bgcolor};">{input}</td>
-  <td style="background-color: {bgcolor};">{output}</td>
+  <td style=" ">{num}</td>
+  <td style=""><strong>{channel_name}</strong></td>
+  <td style="">{astra_name} (<strong>{astra_id}</strong>)</td>
+  <td style=""><strong>{input}</strong></td>
+  <td style=""><strong>{output}</strong></td>
   <td style="background-color: {onair_bgcolor};" align="center"><img title="{onair_title}" src="images/icons/{onair_image}" /></td>
   <td style="background-color: {scrambled_bgcolor};" align="center"><img title="{scrambled_title}" src="images/icons/{scrambled_image}" /></td>
-  <td style="background-color: {bitrate_bgcolor};">&nbsp;&nbsp;{bitrate}</td>
-  <td style="background-color: {cc_error_bgcolor};">&nbsp;&nbsp;{cc_error}</td>
-  <td style="background-color: {pes_error_bgcolor};">&nbsp;&nbsp;{pes_error}</td>
-  <td style="background-color: {last_update_bgcolor};">&nbsp;&nbsp;&nbsp;{last_update}</td>
-  <td style="background-color: {bgcolor}; ">
+  <td style="background-color: {bitrate_bgcolor};">{bitrate}</td>
+  <td style="background-color: {cc_error_bgcolor};">{cc_error}</td>
+  <td style="background-color: {pes_error_bgcolor};">{pes_error}</td>
+  <td style="background-color: {last_update_bgcolor};">{last_update}</td>
+  <td style=" ">
     <a href='#' onclick="_open( '{php_self}?plugin=channels&action=play_channel&channel_id={channel_id}&output_id={output_id}', 420 , 370 ); return false;"><img title="Воспроизвести в отдельном окне" src="images/icons/control_play.png"></a>
-   	<a href="{php_self}?plugin=channels&action=delete_channel&channel_id={channel_id}&decrypt_id={decrypt_id}"><img title="Удалить канал" src="images/icons/cross.png"></a>
+   	<a onclick="return confirm('Удалить канал?')"  href="{php_self}?plugin=channels&action=delete_channel&channel_id={channel_id}"><img title="Удалить канал" src="images/icons/cross.png"></a>
     </td>
     
 </tr>

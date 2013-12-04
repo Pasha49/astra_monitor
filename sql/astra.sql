@@ -102,6 +102,8 @@ CREATE TABLE `dvb_input` (
   `guardinterval` enum('1/32','1/16','1/8','1/4','AUTO') DEFAULT NULL COMMENT 'T/T2',
   `transmitmode` enum('2K','8K','AUTO','4K') DEFAULT NULL COMMENT 'T/T2',
   `hierarchy` enum('NONE','1','2','4','AUTO') DEFAULT NULL COMMENT 'T/T2',
+  `no_sdt` enum('true','false') NOT NULL DEFAULT 'false',
+  `no_eit` enum('true','false') NOT NULL DEFAULT 'false',
   PRIMARY KEY (`dvb_input_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -356,4 +358,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-03 20:41:46
+-- Dump completed on 2013-12-04 11:48:51

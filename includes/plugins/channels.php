@@ -4,7 +4,7 @@
           global $data, $lang;
           
           $query = new db_query();
-          $query->result("select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, input.*, dvb_input.*,  output.output_id,
+          $query->result("select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, astra_id, input.*, dvb_input.*,  output.output_id,
                                 TIME_TO_SEC(timediff(now(),last_update)) as last_update_period
                                 from channel
                                 left join astra_instance using(astra_id)
