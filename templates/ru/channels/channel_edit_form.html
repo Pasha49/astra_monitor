@@ -1,0 +1,220 @@
+<form id='channel_edit_form' method="post" action="{php_self}">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: white" >
+    <tr>
+      <td colspan="2" ><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-tl ui-corner-tr ui-helper-clearfix" style="height: 28px; padding-top: 6px; padding-left: 250px;" >Редактирование канала</div></td>
+    </tr>
+    <tr>
+      <td width="10%" style="padding: 4px; border-left: 1px solid #aaaaaa">Название:</td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input name="name" id="name" value="{name}" maxlength="50"></td>
+    </tr>
+    <tr>
+      <td style="padding: 4px; border-left: 1px solid #aaaaaa">Astra:</td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa">{astra_select}</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px; border-left: 1px solid #aaaaaa">Включен:</td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="enable" id="enable" {enable_checked}></td>
+    </tr>
+    <tr>
+      <td style="padding: 4px; border-left: 1px solid #aaaaaa">Мониторинг:</td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="event" id="event" {event_checked}></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa""><input type="submit" value="Сохранить" ></td>
+    </tr>
+    <tr>
+      <td colspan="2"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Входы</strong></td>
+    </tr>
+    <tr>
+      <td colspan="2"  style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <thead id="input_list_header">
+          <th>Приоритет</th>
+            <th>Адрес</th>
+            <th>&nbsp;</th>
+            </thead>
+        </table></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <thead id="output_list_header">
+          <th>Адрес</th>
+            <th>&nbsp;</th>
+            </thead>
+        </table></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Преобразования PID</strong></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <thead id="map_list_header">
+          <th>Входной PID</th>
+            <th>Выходной PID</th>
+            <th>&nbsp;</th>
+            </thead>
+        </table></td>
+    </tr>
+    <tr>
+      <td colspan="2"><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-bl ui-corner-br ui-helper-clearfix" style="height: 10px;"></div></td>
+    </tr>
+  </table>
+</form>
+<script type="text/javascript">
+	
+	function delete_input(input_id)
+	{
+		if (confirm("Удалить вход?")) {
+			$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'delete_input', input_id : input_id },
+				async: true,
+				success: function(html){  
+					refresh_inputs();
+				}  
+			});
+		}else{
+			
+		}
+	}
+
+	function delete_output(output_id)
+	{
+		if (confirm("Удалить выход?")) {
+			$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'delete_output', output_id : output_id },
+				async: true,
+				success: function(html){  
+					refresh_outputs();
+				}  
+			});	
+		} else {
+		
+		}
+	}
+	
+	function delete_map(map_id)
+	{
+		if (confirm("Удалить преобразование?")) {
+			$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'delete_map', map_id : map_id },
+				async: true,
+				success: function(html){  
+					refresh_maps();
+				}  
+			});	
+		} else {
+		
+		}
+	}
+	
+	function delete_filter(filter_id)
+	{
+		if (confirm("Удалить фильтр?")) {
+			$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'delete_filter', filter_id : filter_id },
+				async: true,
+				success: function(html){  
+					refresh_filters();
+				}  
+			});	
+		} else {
+		
+		}
+	}
+	
+	function refresh_inputs()
+	{
+		$.ajax({
+		  	url: "{php_self}",
+			type: "POST",
+			data: { plugin : "channels", action : 'get_inputs', channel_id : "{channel_id}" },
+			async: true,
+			success: function(html){  
+       			 $("#input_list_header").find("tr:gt(0)").remove();
+				 $("#input_list_header").after(html);  
+			}  
+		});	
+	
+	}
+	
+	function refresh_outputs()
+	{
+		$.ajax({
+		  	url: "{php_self}",
+			type: "POST",
+			data: { plugin : "channels", action : 'get_outputs', channel_id : "{channel_id}"  },
+			async: true,
+			success: function(html){
+       			 $("#output_list_header").find("tr:gt(0)").remove();  
+       			 $("#output_list_header").after(html);  
+			}  
+		});	
+	}
+	
+	function refresh_maps()
+	{
+		$.ajax({
+		  	url: "{php_self}",
+			type: "POST",
+			data: { plugin : "channels", action : 'get_maps', channel_id : "{channel_id}"  },
+			async: true,
+			success: function(html){
+       			 $("#map_list_header").find("tr:gt(0)").remove();  
+       			 $("#map_list_header").after(html);  
+			}  
+		});	
+	}
+	
+	function refresh_filters()
+	{
+		$.ajax({
+		  	url: "{php_self}",
+			type: "POST",
+			data: { plugin : "channels", action : 'get_filters', channel_id : "{input_id}"  },
+			async: true,
+			success: function(html){
+       			 $("#filter_list_header").find("tr:gt(0)").remove();  
+       			 $("#filter_list_header").after(html);  
+			}  
+		});	
+	}
+	
+	
+	$(document).ready(function() {
+		refresh_inputs();
+		refresh_outputs();
+		refresh_maps();
+		
+		$("#channel-edit-form").dialog(
+		{
+			autoOpen: false,
+			height: 400,
+			width: 300,
+			modal: true,
+			open: function () {
+				$("#channel-edit-form #action").val("edit_channel");
+    		},
+			buttons: {
+				"Изменить": function()
+				{
+					$(this).dialog("close");
+					$("#channel-edit-form-f").submit();
+				},
+				"Отмена": function()
+				{
+					$(this).dialog("close");
+				}
+			},
+		});
+	})
+</script> 

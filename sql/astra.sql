@@ -177,6 +177,7 @@ CREATE TABLE `input` (
   `renew` int(11) unsigned NOT NULL DEFAULT '0',
   `dvb_input_id` int(11) unsigned NOT NULL DEFAULT '0',
   `path` varchar(512) NOT NULL DEFAULT '',
+  `buffer_size` int(11) unsigned NOT NULL DEFAULT '0',
   `login` varchar(50) NOT NULL DEFAULT '',
   `password` varchar(50) NOT NULL DEFAULT '',
   `pnr` int(11) unsigned NOT NULL DEFAULT '0',
@@ -358,4 +359,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-04 11:48:51
+-- Dump completed on 2013-12-05 19:00:57

@@ -1,4 +1,6 @@
 <?php
+    
+
 
   function plugin_channels_main() {
           global $data, $lang;
@@ -71,8 +73,8 @@
                   }
                                     
                   htmlspecialchars_array($channel);
-                  $channel['output'] = make_output_url($channel['output_id']);
-                  $channel['input'] = make_input_url($channel['input_id']);
+                  $channel['output'] = make_output_url_short($channel['output_id']);
+                  $channel['input'] = make_input_url_short($channel['input_id']);
                                     
                   $channels['list'] .= template_parse('channels/channel.html',$channel);
           }
@@ -96,6 +98,142 @@
           exit;
   }
   
+  function plugin_channels_edit_channel() {
+          global $data;
+
+          if (intval($data['channel_id']))
+          {
+                $query = new db_query();
+                $channel = $query->assoc_array("select * from channel
+                                                         where channel_id=".intval($data['channel_id']));
+                htmlspecialchars_array($channel);
+                
+                $astra_select = new web_select();
+                $astra_select->name='astra_id';
+                $astra_select->title_column='name';
+                $astra_select->value_column='astra_id';
+                $astra_select->selected=$channel['astra_id'];
+                
+                $channel['enable_checked'] = $channel['enable'] == 'true'?'checked':'';
+                $channel['event_checked'] = $channel['event'] == 'true'?'checked':'';
+                
+
+                $query->result("select * from astra_instance order by name");
+                $channel['astra_select'] = $astra_select->get_from_sql($query);
+          
+                $data['page'] = template_parse('channels/channel_edit_form.html',$channel);
+          
+          }else{
+              header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
+          }
+  }
+ 
+ function plugin_channels_get_inputs() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['channel_id']))
+          {
+               $query->result("select * from input
+                                    where channel_id=".intval($data['channel_id']).' order by priority');
+                
+               while(is_array($input = $query->fetch_assoc())) 
+               {
+                   $input['url'] = make_input_url($input['input_id']);
+                   htmlspecialchars_array($input);
+                   echo template_parse("channels/input_line.html", $input);
+               }
+                     
+          }
+          exit;
+          
+ }
+ 
+ function plugin_channels_delete_input() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['input_id']))
+          {
+               $query->result("delete from input
+                                    where input_id=".intval($data['input_id']));
+          }
+          exit;
+          
+ }
+ 
+ 
+ function plugin_channels_get_outputs() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['channel_id']))
+          {
+               $query->result("select * from output
+                                        where channel_id=".intval($data['channel_id']));
+                
+               while(is_array($output = $query->fetch_assoc())) 
+               {
+                   $output['url'] = make_output_url($output['output_id']);
+                   htmlspecialchars_array($output);
+                   echo template_parse("channels/output_line.html", $output);
+               }
+                     
+          }
+          exit;
+          
+ }
+ 
+ function plugin_channels_delete_output() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['output_id']))
+          {
+               $query->result("delete from output
+                                     where output_id=".intval($data['output_id']));
+          }
+          exit;
+ }
+ 
+ 
+ function plugin_channels_get_maps() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['channel_id']))
+          {
+               $query->result("select * from map
+                                        where channel_id=".intval($data['channel_id']));
+                
+               while(is_array($map = $query->fetch_assoc())) 
+               {
+                   htmlspecialchars_array($map);
+                   echo template_parse("channels/map_line.html", $map);
+               }
+          }
+          exit;
+ }
+ 
+ function plugin_channels_get_filters() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['channel_id']))
+          {
+               $query->result("select * from filter
+                                        where channel_id=".intval($data['channel_id']));
+                
+               while(is_array($filter = $query->fetch_assoc())) 
+               {
+                   htmlspecialchars_array($filter);
+                   echo template_parse("channels/filter_line.html", $filter);
+               }
+          }
+          exit;
+ }
+ 
+  
   function plugin_channels_play_channel() {
           global $data;
           
@@ -106,9 +244,9 @@
           {
               //http://x.x.x.x:4050/udp/224.0.90.183:1234
               $host = defined('UDPXY_HOSTONSERVER')?$channel["server"]:UDPXY_HOST;
-              $channel['output'] =  make_output_url(intval($data['output_id']));
+              $channel['output'] =  make_output_url_short(intval($data['output_id']));
           }else{
-              $channel['output'] =  make_output_url(intval($data['output_id']));
+              $channel['output'] =  make_output_url_short(intval($data['output_id']));
           }
 
           echo template_parse("channels/player.html", $channel);
@@ -116,68 +254,6 @@
   }
   
   
-function make_input_url($input_id)
-{
-            
-    $query = new db_query();
-    $input_cfg = $query->assoc_array("select input.*, dvb_input.name from input
-                                                 left join dvb_input using(dvb_input_id)
-                                                 where input_id=".$input_id);
-      
-    switch ($input_cfg['type'])
-    {
-        case 'dvb':
-            $input = 'dvb://dvb_'.$input_cfg['dvb_input_id']." (".$input_cfg['name'].")";
-            break;
-        case 'file':
-        #file://path
-            $input="file://".$input_cfg['path'];
-            break;
-        case 'udp':
-        #udp://interface@address:port
-            $input = 'udp://@'.$input_cfg['address'].':'.$input_cfg['port'];
-            break;
-        case 'http':
-            #http://login:password@host:port/uri
-            $input = $input_cfg['address'].':'.$input_cfg['port'];
-            if( $input_cfg['path'][0]=='/' ) $input_cfg['path'] = substr($input_cfg['path'],1);
-            $input = 'http://'.$input.'/'.$input_cfg['path'];
-            break;
-    }
-    return $input;
-}
-
-function make_output_url($output_id){
-      
-      $query = new db_query();
-      $output_cfg = $query->assoc_array("select * from output
-                                                  where output_id=".$output_id);
-      
-      switch ($output_cfg['type'])
-            {
-                case 'udp':
-                    $output = $output_cfg['address'].':'.$output_cfg['port'];
-
-                    if ($output_cfg['rtp'] == 'true')
-                    {
-                        $output = 'rtp://@'.$output;    
-                        $separator = '&';
-                    }else{
-                        $output = 'udp://@'.$output;    
-                        $separator = '&';
-                    }
-                    break;
-                case 'file':
-                    $output = 'file://'.$output_cfg['path'];
-                    break;
-                case 'http:':
-                    $output = $output_cfg['address'].':'.$output_cfg['port'];
-                    if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
-                    $output = 'http://'.$output.'/'.$output_cfg['path'];
-                    break;
-            }
-            return $output;
-  }
   
   
 ?>
