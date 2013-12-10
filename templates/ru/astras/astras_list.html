@@ -1,39 +1,36 @@
 <table width="100%" border="0" cellspacing="0" id="astras">
   <thead>
-    <th >#</th>
-    <th>Название</th>
-    <th>ID</th>
-    <th>&nbsp;</th>
+    <tr>
+      <th >#</th>
+      <th>Название</th>
+      <th>ID</th>
+      <th>&nbsp;</th>
+    </tr>
   </thead>
- {list}
+  {list}
 </table>
-
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td align="center">
-    <input type="button" onclick="add_astra_dialog()" value="Добавить эrземпляр"/>
-    </td>
+    <td align="center"><input type="button" onclick="add_astra_dialog()" value="Добавить эrземпляр"/></td>
   </tr>
 </table>
-
 <div id="astra-edit-form" title="Экземпляр astra">
- <form action="{php_self}" id="astra-edit-form-f" >
-      	<label for='astra'>Название:</label>
-        <input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-		<label for='control_server_addr'>Адрес управления:</label>
-        <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-		<label for='control_server_port'>Порт управления:</label>
-        <input name='control_server_port' id='control_server_port' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-		<label for='event_request'>URL мониторинга:</label>
-        <input name='event_request' id='event_request' type="text" maxlength="200" class="text ui-widget-content ui-corner-all">
-		<label for='event_request_interval'>Интервал мониторинга:</label>
-        <input name='event_request_interval' id='event_request_interval' type="text" maxlength="10" class="text ui-widget-content ui-corner-all">
-        <input type="hidden" name='plugin' id='plugin' value="astras">
-        <input type="hidden" name='action' id='action' value="add_astra">
-        <input type="hidden" name='astra_id' id='astra_id' value="">
+  <form action="{php_self}" id="astra-edit-form-f" >
+    <label for='astra'>Название:</label>
+    <input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <label for='control_server_addr'>Адрес управления:</label>
+    <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <label for='control_server_port'>Порт управления:</label>
+    <input name='control_server_port' id='control_server_port' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <label for='event_request'>URL мониторинга:</label>
+    <input name='event_request' id='event_request' type="text" maxlength="200" class="text ui-widget-content ui-corner-all">
+    <label for='event_request_interval'>Интервал мониторинга:</label>
+    <input name='event_request_interval' id='event_request_interval' type="text" maxlength="10" class="text ui-widget-content ui-corner-all">
+    <input type="hidden" name='plugin' id='plugin' value="astras">
+    <input type="hidden" name='action' id='action' value="add_astra">
+    <input type="hidden" name='astra_id' id='astra_id' value="">
   </form>
 </div>
-      
 <script type='text/javascript'>
 	$(document).ready(function() {
     	$('#astras').dataTable( {
@@ -102,4 +99,4 @@
 				$("#astra-edit-form #action").val("add_astra");
 		}
 		
-</script>       
+</script> 

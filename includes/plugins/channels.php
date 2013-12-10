@@ -117,9 +117,17 @@
                 $channel['enable_checked'] = $channel['enable'] == 'true'?'checked':'';
                 $channel['event_checked'] = $channel['event'] == 'true'?'checked':'';
                 
+                
+               $map_template_select = new web_select();
+               $map_template_select->name='map_template_id';
+               $map_template_select->title_column='name';
+               $map_template_select->value_column='map_template_id';
+                
 
                 $query->result("select * from astra_instance order by name");
                 $channel['astra_select'] = $astra_select->get_from_sql($query);
+                $query->result("select * from map_template order by name");
+                $channel['map_template_select'] = $map_template_select->get_from_sql($query);
           
                 $data['page'] = template_parse('channels/channel_edit_form.html',$channel);
           
@@ -127,7 +135,7 @@
               header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
           }
   }
- 
+  
  function plugin_channels_get_inputs() {
           global $data;
           $query = new db_query();
@@ -214,6 +222,44 @@
           }
           exit;
  }
+ 
+ function plugin_channels_delete_map() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['map_id']))
+          {
+               $query->result("delete from map
+                                      where map_id=".intval($data['map_id']));
+          }
+          exit;
+ }
+ 
+ function plugin_channels_delete_all_maps() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['channel_id']))
+          {
+               $query->result("delete from map
+                                      where channel_id=".intval($data['channel_id']));
+          }
+          exit;
+ }
+ 
+ function plugin_channels_add_map_template()
+{
+       global $data;
+       $query = new db_query();
+       if (intval($data['channel_id']) && intval($data['map_template_id']))
+       { 
+             $query->result("insert into map select 0,".intval($data['channel_id']).', input_pid, output_pid
+                                    from map_template_data
+                                    where map_template_id='.intval($data['map_template_id']));
+               
+       }
+       exit;
+}
  
  function plugin_channels_get_filters() {
           global $data;

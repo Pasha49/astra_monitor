@@ -192,6 +192,11 @@ function make_output_url_short($output_id){
                     $output = $output.$separator.'rtp';
                     $separator = '&';
                 }
+                if ($output_cfg['ttl'])
+                {
+                    $output = $output.$separator.'ttl='.$output_cfg['ttl'];
+                    $separator = '&';
+                }
                 if ($output_cfg['socket_size'])
                 {
                     $output = $output.$separator.'socket_size='.$output_cfg['socket_size'];

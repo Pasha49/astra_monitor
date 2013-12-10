@@ -1,68 +1,167 @@
 <form id='channel_edit_form' method="post" action="{php_self}">
   <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: white" >
     <tr>
-      <td colspan="2" ><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-tl ui-corner-tr ui-helper-clearfix" style="height: 28px; padding-top: 6px; padding-left: 250px;" >Редактирование канала</div></td>
+      <td colspan="3" ><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-tl ui-corner-tr ui-helper-clearfix" style="height: 28px; padding-top: 6px; padding-left: 250px;" >Редактирование канала</div></td>
     </tr>
     <tr>
       <td width="10%" style="padding: 4px; border-left: 1px solid #aaaaaa">Название:</td>
-      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input name="name" id="name" value="{name}" maxlength="50"></td>
+      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa"><input name="name" id="name" value="{name}" maxlength="50"></td>
     </tr>
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa">Astra:</td>
-      <td style="padding: 4px; border-right: 1px solid #aaaaaa">{astra_select}</td>
+      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa">{astra_select}</td>
     </tr>
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa">Включен:</td>
-      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="enable" id="enable" {enable_checked}></td>
+      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="enable" id="enable" {enable_checked}></td>
     </tr>
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa">Мониторинг:</td>
-      <td style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="event" id="event" {event_checked}></td>
+      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa"><input type="checkbox" name="event" id="event" {event_checked}></td>
     </tr>
     <tr>
-      <td colspan="2" align="center"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa""><input type="submit" value="Сохранить" ></td>
+      <td colspan="3" align="center"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><input type="submit" value="Сохранить" ></td>
     </tr>
     <tr>
-      <td colspan="2"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Входы</strong></td>
+      <td colspan="3"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Входы</strong></td>
     </tr>
     <tr>
-      <td colspan="2"  style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <td colspan="3"  style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="input_list">
           <thead id="input_list_header">
-          <th>Приоритет</th>
-            <th>Адрес</th>
-            <th>&nbsp;</th>
-            </thead>
+            <tr>
+              <th>Приоритет</th>
+              <th>Адрес</th>
+              <th>&nbsp;</th>
+            </tr>
+          </thead>
         </table></td>
     </tr>
     <tr>
-      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
+      <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
     </tr>
     <tr>
-      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="output_list">
           <thead id="output_list_header">
-          <th>Адрес</th>
-            <th>&nbsp;</th>
-            </thead>
+            <tr>
+              <th>Адрес</th>
+              <th>&nbsp;</th>
+            </tr>
+          </thead>
         </table></td>
     </tr>
     <tr>
-      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Преобразования PID</strong></td>
+      <td height="28" width="55%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Преобразования PID</strong></td>
+      <td width="45%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Удалить все" onClick="delete_all_maps()">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        Вставить из шаблона {map_template_select}
+        <input type="button" value=" >> " onClick="add_map_template()"></td>
     </tr>
     <tr>
-      <td colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="map_list">
           <thead id="map_list_header">
-          <th>Входной PID</th>
-            <th>Выходной PID</th>
-            <th>&nbsp;</th>
-            </thead>
+            <tr>
+              <th>Входной PID</th>
+              <th>Выходной PID</th>
+              <th>&nbsp;</th>
+            </tr>
+          </thead>
         </table></td>
     </tr>
     <tr>
-      <td colspan="2"><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-bl ui-corner-br ui-helper-clearfix" style="height: 10px;"></div></td>
+      <td colspan="3"><div class="fg-toolbar ui-toolbar ui-widget-header ui-corner-bl ui-corner-br ui-helper-clearfix" style="height: 10px;"></div></td>
     </tr>
   </table>
 </form>
+
+<div id="map-edit-form" title="Преобразование PID">
+  <form action="{php_self}" id="map-edit-form-f" >
+    <label for='input_pid'>Входящий PID:</label>
+    <input name='input_pid' id='input_pid' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <label for='output_pid'>Исходящий PID:</label>
+    <input name='output_pid' id='output_pid' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <input type="hidden" name='plugin' id='plugin' value="channel">
+    <input type="hidden" name='action' id='action' value="edit_map">
+    <input type="hidden" name='map_id' id='map_id' value="">
+  </form>
+</div>
+
+
 <script type="text/javascript">
+		
+
+		$("#map-edit-form").dialog(
+		{
+			autoOpen: false,
+			height: 400,
+			width: 300,
+			modal: true,
+			open: function () {
+				$("#map-edit-form #action").val("edit_map");
+    		},
+			buttons: {
+				"Изменить": function()
+				{
+					$(this).dialog("close");
+					$("#map-edit-form-f").submit();
+				},
+				"Отмена": function()
+				{
+					$(this).dialog("close");
+				}
+			},
+		});
+
+		function edit_map_dialog()
+		{		
+				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
+				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$("#map-edit-form").dialog( "open" );
+				$("#map-edit-form #action").val("edit_map");
+		}
+		
+		function add_map_dialog()
+		{
+				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
+				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
+				$("#map-edit-form #input_pid").val("");
+				$("#map-edit-form #output_pid").val("");
+				$("#map-edit-form").dialog( "open" );
+				$("#map-edit-form #action").val("add_map");
+		}
+
+	
+	function add_map_template(){
+		if (confirm("Добавить приобразования из шаблона?")) {
+			$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'add_map_template', channel_id : "{channel_id}", map_template_id : $('#map_template_id').val() },
+				async: true,
+				success: function(html){  
+					refresh_maps();
+				}  
+			});
+		}else{
+			
+		}
+	}
+	
+	function delete_all_maps(){
+	
+	if (confirm("Удалить все преобразования?")) {
+		$.ajax({
+				url: "{php_self}",
+				type: "POST",
+				data: { plugin : "channels", action : 'delete_all_maps', channel_id : "{channel_id}" },
+				async: true,
+				success: function(html){  
+					refresh_maps();
+				}  
+			});
+		}else{
+			
+		}
+	}
 	
 	function delete_input(input_id)
 	{
@@ -70,7 +169,7 @@
 			$.ajax({
 				url: "{php_self}",
 				type: "POST",
-				data: { plugin : "channels", action : 'delete_input', input_id : input_id },
+				data: { plugin : "channels", action : 'delete_input', channel_id : "{channel_id}" , input_id : input_id },
 				async: true,
 				success: function(html){  
 					refresh_inputs();
@@ -87,7 +186,7 @@
 			$.ajax({
 				url: "{php_self}",
 				type: "POST",
-				data: { plugin : "channels", action : 'delete_output', output_id : output_id },
+				data: { plugin : "channels", action : 'delete_output', channel_id : "{channel_id}" , output_id : output_id },
 				async: true,
 				success: function(html){  
 					refresh_outputs();
@@ -104,7 +203,7 @@
 			$.ajax({
 				url: "{php_self}",
 				type: "POST",
-				data: { plugin : "channels", action : 'delete_map', map_id : map_id },
+				data: { plugin : "channels", action : 'delete_map', channel_id : "{channel_id}" , map_id : map_id },
 				async: true,
 				success: function(html){  
 					refresh_maps();
@@ -115,13 +214,13 @@
 		}
 	}
 	
-	function delete_filter(filter_id)
+	function delete_filter(filter_id, input_id)
 	{
 		if (confirm("Удалить фильтр?")) {
 			$.ajax({
 				url: "{php_self}",
 				type: "POST",
-				data: { plugin : "channels", action : 'delete_filter', filter_id : filter_id },
+				data: { plugin : "channels", action : 'delete_filter', input_id : input_id , filter_id : filter_id },
 				async: true,
 				success: function(html){  
 					refresh_filters();
@@ -140,7 +239,7 @@
 			data: { plugin : "channels", action : 'get_inputs', channel_id : "{channel_id}" },
 			async: true,
 			success: function(html){  
-       			 $("#input_list_header").find("tr:gt(0)").remove();
+       			 $("#input_list").find("tr:gt(0)").remove();
 				 $("#input_list_header").after(html);  
 			}  
 		});	
@@ -155,7 +254,7 @@
 			data: { plugin : "channels", action : 'get_outputs', channel_id : "{channel_id}"  },
 			async: true,
 			success: function(html){
-       			 $("#output_list_header").find("tr:gt(0)").remove();  
+       			 $("#output_list").find("tr:gt(0)").remove();  
        			 $("#output_list_header").after(html);  
 			}  
 		});	
@@ -169,7 +268,7 @@
 			data: { plugin : "channels", action : 'get_maps', channel_id : "{channel_id}"  },
 			async: true,
 			success: function(html){
-       			 $("#map_list_header").find("tr:gt(0)").remove();  
+       			 $("#map_list").find("tr:gt(0)").remove();  
        			 $("#map_list_header").after(html);  
 			}  
 		});	
@@ -183,7 +282,7 @@
 			data: { plugin : "channels", action : 'get_filters', channel_id : "{input_id}"  },
 			async: true,
 			success: function(html){
-       			 $("#filter_list_header").find("tr:gt(0)").remove();  
+       			 $("#filter_list").find("tr:gt(0)").remove();  
        			 $("#filter_list_header").after(html);  
 			}  
 		});	
