@@ -211,7 +211,7 @@ CREATE TABLE `map` (
   `input_pid` varchar(50) NOT NULL DEFAULT '',
   `output_pid` int(11) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`map_id`),
-  KEY `cmap_channel_fk` (`channel_id`),
+  UNIQUE KEY `channel_output` (`channel_id`,`output_pid`),
   CONSTRAINT `cmap_channel_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -359,4 +359,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-10 20:51:52
+-- Dump completed on 2013-12-12 16:40:27

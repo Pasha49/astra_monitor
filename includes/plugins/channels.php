@@ -247,6 +247,31 @@
           exit;
  }
  
+ function plugin_channels_edit_map() {
+          global $data;
+          $query = new db_query();
+          
+          if (intval($data['map_id']))
+          {
+               $query->result("update map set input_pid='".mysql_escape_string($data['input_pid'])."',
+                                      output_pid='".intval($data['output_pid'])."'
+                                      where map_id=".intval($data['map_id']));
+          }
+          exit;
+ }
+ 
+ function plugin_channels_add_map() {
+          global $data;
+          $query = new db_query();
+          if (intval($data['channel_id']))
+          {
+                $query->result("insert into map set input_pid='".mysql_escape_string($data['input_pid'])."',
+                                       output_pid='".intval($data['output_pid'])."',
+                                       channel_id=".intval($data['channel_id']));
+          }
+          exit;
+ }
+ 
  function plugin_channels_add_map_template()
 {
        global $data;
@@ -260,6 +285,36 @@
        }
        exit;
 }
+ 
+ function plugin_channels_get_output_params() {
+          global $data;
+          
+          $query = new db_query();
+          //$ret='alert('.intval($data['output_id']).');';
+          
+          $output = $query->assoc_array("select * from output where output_id=".intval($data['output_id']));
+          
+          if(is_array($output))
+          {
+              foreach($output as $key => $value )
+              {
+                  if($value=='true' || $value=='false')
+                  {
+                      if ($value == 'true') {
+                          $ret.="\$('#output-edit-form #".$key."').attr('checked', 'checked');\n";    
+                      }else{
+                          $ret.="\$('#output-edit-form #".$key."').removeAttr('checked');\n";    
+                      }
+                  }else{
+                      $ret.="\$('#output-edit-form #".$key."').val('".$value."');\n";    
+                  }
+                  //$ret.='alert("'.$key.'");';
+              }
+          }
+          echo $ret;
+          exit;
+  }
+ 
  
  function plugin_channels_get_filters() {
           global $data;

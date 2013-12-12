@@ -50,11 +50,13 @@
         </table></td>
     </tr>
     <tr>
-      <td height="28" width="55%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Преобразования PID</strong></td>
-      <td width="45%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Удалить все" onClick="delete_all_maps()">
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <td height="28" width="45%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Преобразования PID</strong></td>
+      <td width="55%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Добавить" onClick="add_map_dialog()">
+        &nbsp;&nbsp;&nbsp;
         Вставить из шаблона {map_template_select}
-        <input type="button" value=" >> " onClick="add_map_template()"></td>
+        <input type="button" value=" >> " onClick="add_map_template()">
+        &nbsp;&nbsp;&nbsp;
+        <input type="button" value="Удалить все" onClick="delete_all_maps()"></td>
     </tr>
     <tr>
       <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="map_list">
@@ -72,27 +74,154 @@
     </tr>
   </table>
 </form>
-
 <div id="map-edit-form" title="Преобразование PID">
   <form action="{php_self}" id="map-edit-form-f" >
     <label for='input_pid'>Входящий PID:</label>
     <input name='input_pid' id='input_pid' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
     <label for='output_pid'>Исходящий PID:</label>
     <input name='output_pid' id='output_pid' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <input type="hidden" name='plugin' id='plugin' value="channel">
+    <input type="hidden" name='plugin' id='plugin' value="channels">
     <input type="hidden" name='action' id='action' value="edit_map">
     <input type="hidden" name='map_id' id='map_id' value="">
+    <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
   </form>
 </div>
-
-
+<div id="output-edit-form" title="Выход">
+  <form action="{php_self}" id="output-edit-form-f" >
+    <label for='type'>Тип:</label>
+    <select name="type" id="type" onchange="show_output_type_table()">
+      <option>udp</option>
+      <option>http</option>
+      <option>file</option>
+    </select>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_udp" >
+      <tr>
+        <td>Адрес:
+          <input id='address' name='address' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td>Порт:
+          <input id='port' name='port' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_http" >
+      <tr>
+        <td>Путь:
+          <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>m2ts
+          <input type="checkbox" name="m2ts" id="m2ts" /></td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_file" >
+      <tr>
+        <td>Путь:
+          <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>m2ts
+          <input type="checkbox" name="m2ts" id="m2ts" /></td>
+      </tr>
+    </table>
+    <input type="hidden" name='plugin' id='plugin' value="channels">
+    <input type="hidden" name='action' id='action' value="edit_output">
+    <input type="hidden" name='output_id' id='output_id' value="">
+    <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
+  </form>
+</div>
 <script type="text/javascript">
 		
+		
+		$("#output-edit-form").dialog(
+		{
+			autoOpen: false,
+			height: 400,
+			width: 300,
+			modal: true,
+			open: function () {
+				$("#output-edit-form #action").val("edit_output");
+    		},
+			buttons: {
+				"Изменить": function()
+				{
+					$(this).dialog("close");
+					$("#output-edit-form-f").submit();
+				},
+				"Отмена": function()
+				{
+					$(this).dialog("close");
+				}
+			},
+		});
+		
+		
+		function edit_output_dialog(output_id)
+		{		
+				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
+				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$("#output-edit-form").dialog( "open" );
+				$("#output-edit-form #action").val("edit_output");
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { output_id : output_id , plugin : 'channels', action : "get_output_params" },
+				  async: true,
+				  dataType: "script"
+				});
+		}
+		
+		function show_output_type_table()
+		{
+
+				//alert($('#type').val());
+				switch ($('#output-edit-form #type').val()) {
+					case 'udp':
+						$('#out_udp').find(":input").prop("disabled", false);
+						$('#out_http').find(":input").prop("disabled", true);
+						$('#out_file').find(":input").prop("disabled", true);
+						$('#out_udp').css( "display", "" )
+						$('#out_http').css( "display", "none" )
+						$('#out_file').css( "display", "none" )
+						break;
+					case 'http':
+						$('#out_udp').find(":input").prop("disabled", true);
+						$('#out_http').find(":input").prop("disabled", false);
+						$('#out_file').find(":input").prop("disabled", true);
+						$('#out_udp').css( "display", "none" )
+						$('#out_http').css( "display", "" )
+						$('#out_file').css( "display", "none" )
+						break
+					case 'file':
+						$('#out_udp').find(":input").prop("disabled", true);
+						$('#out_http').find(":input").prop("disabled", true);
+						$('#out_file').find(":input").prop("disabled", false);
+						$('#out_udp').css( "display", "none" )
+						$('#out_http').css( "display", "none" )
+						$('#out_file').css( "display", "" )
+						break;
+				}
+		}
+		
+		
+		
+		var frm = $('#map-edit-form-f');
+		frm.submit(function (ev) {
+			$.ajax({
+				type: frm.attr('method'),
+				url: frm.attr('action'),
+				data: frm.serialize(),
+				success: function (data) {
+					refresh_maps();
+				}
+			});
+	
+			ev.preventDefault();
+		});
 
 		$("#map-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 400,
+			height: 250,
 			width: 300,
 			modal: true,
 			open: function () {
