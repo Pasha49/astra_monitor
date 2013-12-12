@@ -37,14 +37,14 @@
           global $data;
           
           $query = new db_query();
-          $query->result("insert into newcamd set name = '".mysql_escape_string($data['name'])."', 
-                                                 host = '".mysql_escape_string($data['host'])."',
-                                                 port = '".mysql_escape_string($data['port'])."',
-                                                 user = '".mysql_escape_string($data['user'])."',
-                                                 pass = '".mysql_escape_string($data['pass'])."',
-                                                 timeout = '".mysql_escape_string($data['timeout'])."',
-                                                 `key` = '".mysql_escape_string($data['key'])."',
-                                                 disable_emm = '".mysql_escape_string($data['disable_emm'])."'");
+          $query->result("insert into newcamd set name = '".$query->escape($data['name'])."', 
+                                                 host = '".$query->escape($data['host'])."',
+                                                 port = '".$query->escape($data['port'])."',
+                                                 user = '".$query->escape($data['user'])."',
+                                                 pass = '".$query->escape($data['pass'])."',
+                                                 timeout = '".$query->escape($data['timeout'])."',
+                                                 `key` = '".$query->escape($data['key'])."',
+                                                 disable_emm = '".$query->escape($data['disable_emm'])."'");
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=camservers',true, 303);
           exit;
   }
@@ -55,14 +55,14 @@
           $query = new db_query();
           if (intval($data['newcamd_id']))
           {
-              $query->result("update newcamd set name = '".mysql_escape_string($data['name'])."', 
-                                                     host = '".mysql_escape_string($data['host'])."',
-                                                     port = '".mysql_escape_string($data['port'])."',
-                                                     user = '".mysql_escape_string($data['user'])."',
-                                                     pass = '".mysql_escape_string($data['pass'])."',
-                                                     timeout = '".mysql_escape_string($data['timeout'])."',
-                                                     `key` = '".mysql_escape_string($data['key'])."',
-                                                     disable_emm = '".mysql_escape_string($data['disable_emm'])."'
+              $query->result("update newcamd set name = '".$query->escape($data['name'])."', 
+                                                     host = '".$query->escape($data['host'])."',
+                                                     port = '".$query->escape($data['port'])."',
+                                                     user = '".$query->escape($data['user'])."',
+                                                     pass = '".$query->escape($data['pass'])."',
+                                                     timeout = '".$query->escape($data['timeout'])."',
+                                                     `key` = '".$query->escape($data['key'])."',
+                                                     disable_emm = '".$query->escape($data['disable_emm'])."'
                                                      where newcamd_id=".intval($data['newcamd_id']));
           }
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=camservers',true, 303);

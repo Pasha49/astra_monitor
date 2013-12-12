@@ -253,7 +253,7 @@
           
           if (intval($data['map_id']))
           {
-               $query->result("update map set input_pid='".mysql_escape_string($data['input_pid'])."',
+               $query->result("update map set input_pid='".$query->escape($data['input_pid'])."',
                                       output_pid='".intval($data['output_pid'])."'
                                       where map_id=".intval($data['map_id']));
           }
@@ -265,7 +265,7 @@
           $query = new db_query();
           if (intval($data['channel_id']))
           {
-                $query->result("insert into map set input_pid='".mysql_escape_string($data['input_pid'])."',
+                $query->result("insert into map set input_pid='".$query->escape($data['input_pid'])."',
                                        output_pid='".intval($data['output_pid'])."',
                                        channel_id=".intval($data['channel_id']));
           }

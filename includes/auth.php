@@ -6,8 +6,8 @@
           if ( $_SERVER['PHP_AUTH_USER'] && $_SERVER['PHP_AUTH_PW'] ) {
                     
                 $users = $auth_query->assoc_array("select * from users where
-                                                            user = '".mysql_escape_string($_SERVER['PHP_AUTH_USER'])."' and
-                                                            password = '".mysql_escape_string($_SERVER['PHP_AUTH_PW'])."'");
+                                                            user = '".$auth_query->escape($_SERVER['PHP_AUTH_USER'])."' and
+                                                            password = '".$auth_query->escape($_SERVER['PHP_AUTH_PW'])."'");
                 if (!is_array($users))
                 {
                       auth_reply();

@@ -1,9 +1,10 @@
 <table width="100%" border="0" cellspacing="0" id="astras">
   <thead>
     <tr>
-      <th >#</th>
-      <th>Название</th>
       <th>ID</th>
+      <th>Название</th>
+      <th>Адрес</th>
+      <th>Порт</th>
       <th>&nbsp;</th>
     </tr>
   </thead>
@@ -20,6 +21,8 @@
     <input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
     <label for='control_server_addr'>Адрес управления:</label>
     <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
+    <label for='control_server_iface'>Интерфейс управления:</label>
+    <input name='control_server_iface' id='control_server_iface' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
     <label for='control_server_port'>Порт управления:</label>
     <input name='control_server_port' id='control_server_port' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
     <label for='event_request'>URL мониторинга:</label>
@@ -47,8 +50,8 @@
 				"sDom": '<"H"<"#astras_header"lfr>lfr>t<"F"ip><"clear">',
 				"aoColumnDefs": [
 					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sWidth": "80px", "aTargets": [ 3 ] },
-					  { 'bSortable': false, 'aTargets': [ 3 ] }
+					  { "sWidth": "80px", "aTargets": [ 4 ] },
+					  { 'bSortable': false, 'aTargets': [ 4 ] }
 				],
 				"fnInitComplete": function(oSettings, json) {
 					$("#astras_header").html('Экземпляры astra');
@@ -59,7 +62,7 @@
 		$("#astra-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 400,
+			height: 470,
 			width: 300,
 			modal: true,
 			open: function () {
@@ -92,6 +95,7 @@
 				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#astra-edit-form #name").val("");
 				$("#astra-edit-form #control_server_addr").val("");
+				$("#astra-edit-form #control_server_iface").val("");
 				$("#astra-edit-form #control_server_port").val("");
 				$("#astra-edit-form #event_request").val("{monitor_link}");
 				$("#astra-edit-form #event_request_interval").val("30");

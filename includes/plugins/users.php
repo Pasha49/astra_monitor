@@ -36,8 +36,8 @@
           global $data;
           
           $query = new db_query();
-          $query->result("insert into users set user = '".mysql_escape_string($data['user'])."',
-                                                password = '".mysql_escape_string($data['password'])."'");
+          $query->result("insert into users set user = '".$query->escape($data['user'])."',
+                                                password = '".$query->escape($data['password'])."'");
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);
           exit;
   }
@@ -47,8 +47,8 @@
           if(intval($data['user_id']))         
           {
               $query = new db_query();
-              $query->result("update users set user = '".mysql_escape_string($data['user'])."',
-                                               password = '".mysql_escape_string($data['password'])."'
+              $query->result("update users set user = '".$query->escape($data['user'])."',
+                                               password = '".$query->escape($data['password'])."'
                                                where user_id=".intval($data['user_id']));
           }
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=users',true, 303);

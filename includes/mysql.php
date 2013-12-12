@@ -10,72 +10,72 @@ class db_query {
 
     function result($query)
     {
-        if(!$this->link || !mysql_ping($this->link))
+        if(!$this->link || !mysqli_ping($this->link))
         {
             $this->connect();
         }
 
         //       echo ($query);
-        $this->res = mysql_query($query, $this->link);
+        $this->res = mysqli_query($this->link, $query);
         return $this->res;
+    }
+    
+    function escape($string)
+    {
+        return mysqli_escape_string($this->link,$string);
     }
 
     function data_seek($row)
     {
-        return mysql_data_seek($this->res, $row);
+        return mysqli_data_seek($this->res, $row);
     }
 
     function assoc_array($query)
     {
         if ($this->res = $this->result($query))
         {
-              $ret = mysql_fetch_assoc($this->res);
+              $ret = mysqli_fetch_assoc($this->res);
+              return $ret;
         }
-        return $ret;
+        return false;
     }
 
     function fetch_assoc()
     {
-        return mysql_fetch_assoc($this->res);
+        return mysqli_fetch_assoc($this->res);
     }
 
     function affected_rows()
     {
-        return mysql_affected_rows($this->link);
+        return mysqli_affected_rows($this->link);
     }
 
     function error()
     {
-        return mysql_error($this->link);
+        return mysqli_error($this->link);
     }
 
     function insert_id()
     {
-        return mysql_insert_id($this->link);
+        return mysqli_insert_id($this->link);
     }
 
     function client_encoding()
     {
-        return mysql_client_encoding($this->link);
+        return mysqli_client_encoding($this->link);
     }
 
     private function connect()
     {
-          $this->link = mysql_connect($this->host,$this->user,$this->password,true);
+          $this->link = mysqli_connect($this->host,$this->user,$this->password,$this->db);
           if (!$this->link)
           {
             echo "Ошибка соединится с сервером!!!";
             exit;
           }
 
-          if (!mysql_select_db($this->db, $this->link) )
-          {
-            echo "Ошибка выбора базы!!!";
-            exit;
-          }
-
-          @mysql_query("SET NAMES 'utf8'", $this->link);
-          @mysql_query("SET CHARACTER SET utf8", $this->link);
+          @mysqli_query($this->link, "SET NAMES 'utf8'");
+          @mysqli_query($this->link, "SET CHARACTER SET utf8");
     }
 
     function __construct($host = SQL_HOST, $user = SQL_USER, $password = SQL_PASSWORD, $db = SQL_DB) {
@@ -92,12 +92,12 @@ class db_query {
     function __destruct() {
           //if ($this->link)
           //{
-          //      mysql_close($this->link);
+          //      mysqli_close($this->link);
           //}
 
           if ($this->res)
           {
-                @mysql_free_result($this->res);
+                @mysqli_free_result($this->res);
           }
     }
 

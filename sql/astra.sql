@@ -26,6 +26,7 @@ CREATE TABLE `astra_instance` (
   `astra_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL DEFAULT '',
   `control_server_addr` varchar(200) NOT NULL DEFAULT '',
+  `control_server_iface` varchar(200) NOT NULL DEFAULT '',
   `control_server_port` int(11) unsigned NOT NULL DEFAULT '0',
   `event_request` varchar(200) NOT NULL DEFAULT '',
   `event_request_interval` int(11) unsigned NOT NULL DEFAULT '30',
@@ -359,4 +360,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2013-12-12 16:40:27
+-- Dump completed on 2013-12-12 18:10:55

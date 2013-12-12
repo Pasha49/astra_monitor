@@ -38,11 +38,12 @@
           global $data;
           
           $query = new db_query();
-          $query->result("insert into astra_instance set name = '".mysql_escape_string($data['name'])."',
-                                                 control_server_addr = '".mysql_escape_string($data['control_server_addr'])."',
-                                                 control_server_port = '".mysql_escape_string($data['control_server_port'])."',
-                                                 event_request = '".mysql_escape_string($data['event_request'])."',
-                                                 event_request_interval = '".mysql_escape_string($data['event_request_interval'])."'");
+          $query->result("insert into astra_instance set name = '".$query->escape($data['name'])."',
+                                                 control_server_addr = '".$query->escape($data['control_server_addr'])."',
+                                                 control_server_iface = '".$query->escape($data['control_server_iface'])."',
+                                                 control_server_port = '".$query->escape($data['control_server_port'])."',
+                                                 event_request = '".$query->escape($data['event_request'])."',
+                                                 event_request_interval = '".$query->escape($data['event_request_interval'])."'");
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);
           exit;
   }
@@ -51,16 +52,28 @@
           global $data;
           if(intval($data['astra_id'])) {
               $query = new db_query();
-              $query->result("update astra_instance set name = '".mysql_escape_string($data['name'])."',
-                                                     control_server_addr = '".mysql_escape_string($data['control_server_addr'])."',
-                                                     control_server_port = '".mysql_escape_string($data['control_server_port'])."',
-                                                     event_request = '".mysql_escape_string($data['event_request'])."',
-                                                     event_request_interval = '".mysql_escape_string($data['event_request_interval'])."'
+              $query->result("update astra_instance set name = '".$query->escape($data['name'])."',
+                                                     control_server_addr = '".$query->escape($data['control_server_addr'])."',
+                                                     control_server_iface = '".$query->escape($data['control_server_iface'])."',
+                                                     control_server_port = '".$query->escape($data['control_server_port'])."',
+                                                     event_request = '".$query->escape($data['event_request'])."',
+                                                     event_request_interval = '".$query->escape($data['event_request_interval'])."'
                                                      where astra_id=".intval($data['astra_id']));
           }
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);
           exit;
   }
+  
+  function plugin_astras_reload_astra() {
+          global $data;
+          if(intval($data['astra_id']))  
+          {
+                reload_astra($data['astra_id']);
+          }
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);
+          //exit;
+  }
+  
 
   
 ?>

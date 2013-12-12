@@ -9,14 +9,14 @@
     $cfg_data=$config_request->assoc_array("select * from astra_instance
                                                      where astra_id='".intval($data['astra_id'])."'");
 
-    if(!$cfg_data['control_server_addr'])
+    if(!$cfg_data['control_server_iface'])
     {
-        $cfg_data['control_server_addr'] = '0.0.0.0';
+        $cfg_data['control_server_iface'] = '0.0.0.0';
     }
 
     if($cfg_data['control_server_port'])
     {
-        $config['control_server'] = 'http://'.$cfg_data['control_server_addr'].':'.$cfg_data['control_server_port'];
+        $config['control_server'] = 'http://'.$cfg_data['control_server_iface'].':'.$cfg_data['control_server_port'];
     }
 
     if($cfg_data['event_request'])
