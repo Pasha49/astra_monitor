@@ -37,7 +37,9 @@
         </table></td>
     </tr>
     <tr>
-      <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
+      <td style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
+      <td style="padding: 4px; background-color: #F4F4F4" height="28">&nbsp;</td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><input type="button" value="Добавить" onclick="add_output_dialog()" /></td>
     </tr>
     <tr>
       <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="output_list">
@@ -51,12 +53,12 @@
     </tr>
     <tr>
       <td height="28" width="45%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Преобразования PID</strong></td>
-      <td width="55%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Добавить" onClick="add_map_dialog()">
+      <td width="55%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Добавить" onclick="add_map_dialog()">
         &nbsp;&nbsp;&nbsp;
         Вставить из шаблона {map_template_select}
-        <input type="button" value=" >> " onClick="add_map_template()">
+        <input type="button" value=" >> " onclick="add_map_template()">
         &nbsp;&nbsp;&nbsp;
-        <input type="button" value="Удалить все" onClick="delete_all_maps()"></td>
+        <input type="button" value="Удалить все" onclick="delete_all_maps()"></td>
     </tr>
     <tr>
       <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="map_list">
@@ -87,7 +89,7 @@
   </form>
 </div>
 <div id="output-edit-form" title="Выход">
-  <form action="{php_self}" id="output-edit-form-f" >
+  <form action="{php_self}" id="output-edit-form-f" method="get">
     <label for='type'>Тип:</label>
     <select name="type" id="type" onchange="show_output_type_table()">
       <option>udp</option>
@@ -101,18 +103,51 @@
         <td>Порт:
           <input id='port' name='port' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
       </tr>
-    </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_http" >
       <tr>
-        <td>Путь:
+        <td colspan="2">Интерфейс
+        <input id='interface' name='interface' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+          </td>
+      </tr>
+      <tr>
+        <td>RTP:
+          <input id='rtp' name='rtp' type="checkbox"  /></td>
+        <td>Выровнять:
+          <input id='sync' name='sync' type="checkbox"  /></td>
+      </tr>
+      <tr>
+        <td>TTL:
+          <input id='ttl' name='ttl' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td>Буфер сокета, байт:
+        <input id='socket_size' name='socket_size' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="4" id="out_http" style="display: none">
+      <tr>
+        <td colspan="2">Интерфейс:
+          <input id='interface' name='interface' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td>Порт:
+          <input id='port' name='port' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td colspan=3>Путь:
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
       <tr>
-        <td>m2ts
-          <input type="checkbox" name="m2ts" id="m2ts" /></td>
+        <td>Буфер, кб</td>
+        <td>Наполнение, кб</td>
+        <td>Начальное наполнение, кб</td>
+      </tr>
+      <tr>
+        <td><input id='buffer_size' name='buffer_size' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td><input id='buffer_fill' name='buffer_fill' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td><input id='buffer_prefill' name='buffer_prefill' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
       </tr>
     </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_file" >
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="out_file" style="display: none">
       <tr>
         <td>Путь:
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
@@ -135,7 +170,7 @@
 		{
 			autoOpen: false,
 			height: 400,
-			width: 300,
+			width: 350,
 			modal: true,
 			open: function () {
 				$("#output-edit-form #action").val("edit_output");
@@ -153,6 +188,20 @@
 			},
 		});
 		
+		var output_frm = $('#output-edit-form-f');
+		output_frm.submit(function (ev) {
+			$.ajax({
+				type: output_frm.attr('method'),
+				url: output_frm.attr('action'),
+				data: output_frm.serialize(),
+				success: function (data) {
+					refresh_outputs();
+				}
+			});
+	
+			ev.preventDefault();
+		});
+		
 		
 		function edit_output_dialog(output_id)
 		{		
@@ -165,9 +214,18 @@
 				  url: "{php_self}",
 				  type: "GET",
 				  data: { output_id : output_id , plugin : 'channels', action : "get_output_params" },
-				  async: true,
+				  async: false,
 				  dataType: "script"
 				});
+				show_output_type_table();
+		}
+		
+		function add_output_dialog()
+		{		
+				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
+				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
+				$("#output-edit-form").dialog( "open" );
+				$("#output-edit-form #action").val("add_output");
 		}
 		
 		function show_output_type_table()
@@ -204,12 +262,12 @@
 		
 		
 		
-		var frm = $('#map-edit-form-f');
-		frm.submit(function (ev) {
+		var map_frm = $('#map-edit-form-f');
+		map_frm.submit(function (ev) {
 			$.ajax({
-				type: frm.attr('method'),
-				url: frm.attr('action'),
-				data: frm.serialize(),
+				type: map_frm.attr('method'),
+				url: map_frm.attr('action'),
+				data: map_frm.serialize(),
 				success: function (data) {
 					refresh_maps();
 				}
@@ -217,6 +275,9 @@
 	
 			ev.preventDefault();
 		});
+		
+		
+		
 
 		$("#map-edit-form").dialog(
 		{
@@ -276,20 +337,19 @@
 	}
 	
 	function delete_all_maps(){
-	
-	if (confirm("Удалить все преобразования?")) {
-		$.ajax({
-				url: "{php_self}",
-				type: "POST",
-				data: { plugin : "channels", action : 'delete_all_maps', channel_id : "{channel_id}" },
-				async: true,
-				success: function(html){  
-					refresh_maps();
-				}  
-			});
-		}else{
-			
-		}
+		if (confirm("Удалить все преобразования?")) {
+			$.ajax({
+					url: "{php_self}",
+					type: "POST",
+					data: { plugin : "channels", action : 'delete_all_maps', channel_id : "{channel_id}" },
+					async: true,
+					success: function(html){  
+						refresh_maps();
+					}  
+				});
+			}else{
+				
+			}
 	}
 	
 	function delete_input(input_id)

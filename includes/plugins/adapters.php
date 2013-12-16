@@ -280,6 +280,8 @@
           
           $adapter = $query->assoc_array("select * from dvb_input where dvb_input_id=".intval($data['dvb_input_id']));
           
+          $ret='';
+          
           if(is_array($adapter))
           {
               foreach($adapter as $key => $value )

@@ -325,11 +325,13 @@
 
 				$.ajax({
 					  url: "{php_self}",
-					  type: "POST",
+					  type: "GET",
 					  data: { dvb_input_id : dvb_input_id , plugin : 'adapters', action : "get_adapter_params" },
-					  async: true,
+					  async: false,
 					  dataType: "script"
 				});
+				
+				show_dvb_type_table();
 		}
 
 </script>
