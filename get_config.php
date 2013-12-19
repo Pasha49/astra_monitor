@@ -34,6 +34,10 @@
                                       where astra_id='".intval($data['astra_id'])."'");
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {
+        //var_dump($cfg_data);
+        if($cfg_data['value'] == 'false') $cfg_data['value'] = false;
+        if($cfg_data['value'] == 'true') $cfg_data['value'] = true;
+        
         $config[$cfg_data['name']] = $cfg_data['value'];
     }
     
@@ -53,7 +57,7 @@
             if ($cfg_data['device']) $dvb['device'] = $cfg_data['device'];
             $dvb['type'] = $cfg_data['type'];
             if ($cfg_data['mac']) $dvb['mac'] = $cfg_data['mac'];
-            if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = $cfg_data['budget'];
+            if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = true;
             if ($cfg_data['modulation'] ) $dvb['modulation'] = $cfg_data['modulation'];
             if ($cfg_data['fec'] ) $dvb['fec'] = $cfg_data['fec'];
             switch ($cfg_data['type'])
@@ -61,15 +65,15 @@
                 case 'S':
                     $dvb['tp'] = $cfg_data['frequency'].':'.$cfg_data['polarization'].':'.$cfg_data['symbolrate'];
                     $dvb['lnb'] = $cfg_data['lof1'].':'.$cfg_data['lof2'].':'.$cfg_data['slof'];
-                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = 'true';
-                    if($cfg_data['tone'] == 'true') $dvb['tone'] = 'true';
+                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = true;
+                    if($cfg_data['tone'] == 'true') $dvb['tone'] = true;
                     if($cfg_data['diseqc'] ) $dvb['diseqc'] = $cfg_data['diseqc'];
                     break;
                 case 'S2':
                     $dvb['tp'] = $cfg_data['frequency'].':'.$cfg_data['polarization'].':'.$cfg_data['symbolrate'];
                     $dvb['lnb'] = $cfg_data['lof1'].':'.$cfg_data['lof2'].':'.$cfg_data['slof'];
-                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = 'true';
-                    if($cfg_data['tone'] == 'true') $dvb['tone'] = 'true';
+                    if($cfg_data['lnb_sharing'] == 'true') $dvb['lnb_sharing'] = true;
+                    if($cfg_data['tone'] == 'true') $dvb['tone'] = true;
                     if($cfg_data['diseqc'] ) $dvb['diseqc'] = $cfg_data['diseqc'];
                     if($cfg_data['rolloff'] ) $dvb['rolloff'] = $cfg_data['rolloff'];
                     break;
@@ -115,7 +119,7 @@
             $cam['pass'] = $cfg_data['pass'];
             $cam['key'] = $cfg_data['key'];
             if ($cfg_data['timeout']) $cam['timeout'] = $cfg_data['timeout'];
-            if ($cfg_data['disable_emm'] == 'true') $cam['disable_emm'] = $cfg_data['disable_emm'];
+            if ($cfg_data['disable_emm'] == 'true') $cam['disable_emm'] = true;
 
             $config['newcamd'][]=$cam;
     }
@@ -128,6 +132,8 @@
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {
         $channel=$cfg_data;
+        if ($cfg_data['enable'] == 'true') $channel['enable'] = true; else $channel['enable'] = false;
+        if ($cfg_data['event'] == 'true') $channel['event'] = true; else $channel['event'] = false;
         
         $io_request->result("select input_id from input
                                     where channel_id=".$cfg_data['id'].' order by priority');
@@ -159,6 +165,7 @@
         
     }
     //echo array_to_json($config);
+    
     echo json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
 ?>

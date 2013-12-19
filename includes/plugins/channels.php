@@ -340,9 +340,9 @@
                   if($value=='true' || $value=='false')
                   {
                       if ($value == 'true') {
-                          $ret.="\$('#output-edit-form #".$key."').attr('checked', 'checked');\n";    
+                          $ret.="\$('#output-edit-form #".$key."').prop('checked', true);\n";    
                       }else{
-                          $ret.="\$('#output-edit-form #".$key."').removeAttr('checked');\n";    
+                          $ret.="\$('#output-edit-form #".$key."').prop('checked', false);\n";    
                       }
                   }else{
                       $ret.="\$('#output-edit-form #".$key."').val('".$value."');\n";    

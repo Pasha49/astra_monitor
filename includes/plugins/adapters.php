@@ -45,7 +45,7 @@
           
           $query = new db_query();
           
-          $data['lnb_sharing']=isset($data['lnb_sharing'])?'true':'false';
+          $data['lnb_sharing']=isset($data['lnb_sharing'])?'false':'true';
           $data['tone']=isset($data['tone'])?'true':'false';
           $data['budget']=isset($data['budget'])?'true':'false';
           $data['no_sdt']=isset($data['no_sdt'])?'true':'false';
@@ -166,9 +166,11 @@
           
           if(intval($data['dvb_input_id']))         
           {
-              $data['lnb_sharing']=isset($data['lnb_sharing'])?'true':'false';
+              $data['lnb_sharing']=isset($data['lnb_sharing'])?'false':'true';
               $data['tone']=isset($data['tone'])?'true':'false';
               $data['budget']=isset($data['budget'])?'true':'false';
+              $data['no_sdt']=isset($data['no_sdt'])?'true':'false';
+              $data['no_eit']=isset($data['no_eit'])?'true':'false';
               $query = new db_query();
               
               switch ($data['type']) {
@@ -189,6 +191,8 @@
                                            slof = '".intval($data['slof'])."',
                                            lnb_sharing = '".$query->escape($data['lnb_sharing'])."',
                                            tone = '".$query->escape($data['tone'])."',
+                                           no_sdt = '".$query->escape($data['no_sdt'])."',
+                                           no_eit = '".$query->escape($data['no_eit'])."',
                                            diseqc = '".intval($data['diseqc'])."' where dvb_input_id=".intval($data['dvb_input_id']));
                     break;
                   case 'S2':
@@ -208,6 +212,8 @@
                                            slof = '".intval($data['slof'])."',
                                            lnb_sharing = '".$query->escape($data['lnb_sharing'])."',
                                            tone = '".$query->escape($data['tone'])."',
+                                           no_sdt = '".$query->escape($data['no_sdt'])."',
+                                           no_eit = '".$query->escape($data['no_eit'])."',
                                            diseqc = '".intval($data['diseqc'])."',
                                            rolloff = '".$query->escape($data['rolloff'])."' where dvb_input_id=".intval($data['dvb_input_id']));
                     break;
@@ -221,6 +227,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           no_sdt = '".$query->escape($data['no_sdt'])."',
+                                           no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
                                            guardinterval = '".$query->escape($data['guardinterval'])."',
                                            transmitmode = '".$query->escape($data['transmitmode'])."',
@@ -236,6 +244,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           no_sdt = '".$query->escape($data['no_sdt'])."',
+                                           no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
                                            guardinterval = '".$query->escape($data['guardinterval'])."',
                                            transmitmode = '".$query->escape($data['transmitmode'])."',
@@ -252,6 +262,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           no_sdt = '".$query->escape($data['no_sdt'])."',
+                                           no_eit = '".$query->escape($data['no_eit'])."',
                                            symbolrate = '".intval($data['symbolrate'])."' where dvb_input_id=".intval($data['dvb_input_id']));
 
                     break;
@@ -260,6 +272,8 @@
                                           type = 'ASI',
                                           adapter = '".intval($data['adapter'])."',
                                           device = '".intval($data['device']).",
+                                          no_sdt = '".$query->escape($data['no_sdt'])."',
+                                          no_eit = '".$query->escape($data['no_eit'])."',
                                           budget = '".$query->escape($data['budget'])."' where dvb_input_id=".intval($data['dvb_input_id']));
                     
                     break;
@@ -286,12 +300,20 @@
           {
               foreach($adapter as $key => $value )
               {
-                  if($value=='true' || $value=='false')
+                  if ($key == 'lnb_sharing')
+                  {
+                      if ($value == 'true'){
+                          $value = 'false';
+                      }else{
+                          $value = 'true';   
+                      }
+                  }
+                  if($value == 'true' || $value == 'false')
                   {
                       if ($value == 'true') {
-                          $ret.="\$('#adapter-edit-form #".$key."').attr('checked', 'checked');\n";    
+                          $ret.="\$('#adapter-edit-form #".$key."').prop('checked', true);\n";    
                       }else{
-                          $ret.="\$('#adapter-edit-form #".$key."').removeAttr('checked');\n";    
+                          $ret.="\$('#adapter-edit-form #".$key."').prop('checked', false);\n";    
                       }
                   }else{
                       $ret.="\$('#adapter-edit-form #".$key."').val('".$value."');\n";    
