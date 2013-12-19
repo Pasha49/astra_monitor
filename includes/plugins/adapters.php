@@ -50,7 +50,7 @@
           $data['budget']=isset($data['budget'])?'true':'false';
           $data['no_sdt']=isset($data['no_sdt'])?'true':'false';
           $data['no_eit']=isset($data['no_eit'])?'true':'false';
-          
+         
           switch ($data['type']) {
               case 'S':
                 $query->result("insert into dvb_input set name = '".$query->escape($data['name'])."',
