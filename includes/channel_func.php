@@ -59,8 +59,6 @@ function make_output_url_short($output_id){
                     if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
                     $output = 'http://'.$output.'/'.$output_cfg['path'];
                     
-                    var_dump($output);
-                    
                     break;
             }
             return $output;
