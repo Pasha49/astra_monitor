@@ -55,9 +55,12 @@ function make_output_url_short($output_id){
                     $output = 'file://'.$output_cfg['path'];
                     break;
                 case 'http:':
-                    $output = $output_cfg['address'].':'.$output_cfg['port'];
+                    $output = $output_cfg['interface'].':'.$output_cfg['port'];
                     if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
                     $output = 'http://'.$output.'/'.$output_cfg['path'];
+                    
+                    var_dump($output);
+                    
                     break;
             }
             return $output;
@@ -216,8 +219,8 @@ function make_output_url_short($output_id){
                     $separator = '&';
                 }
                 break;
-            case 'http:':
-                $output = $output_cfg['address'].':'.$output_cfg['port'];
+            case 'http':
+                $output = $output_cfg['interface'].':'.$output_cfg['port'];
                 
                 if ($output_cfg['buffer_size'])
                 {
