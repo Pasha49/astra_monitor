@@ -354,6 +354,67 @@
           exit;
   }
   
+  
+  function plugin_channels_get_input_params() {
+          global $data;
+          
+          $query = new db_query();
+          //$ret='alert('.intval($data['input_id']).');';
+          
+          $input = $query->assoc_array("select * from input where input_id=".intval($data['input_id']));
+          $ret='';
+          if(is_array($input))
+          {
+              foreach($input as $key => $value )
+              {
+                  if($value=='true' || $value=='false')
+                  {
+                      if ($value == 'true') {
+                          $ret.="\$('#input-edit-form #".$key."').prop('checked', true);\n";    
+                      }else{
+                          $ret.="\$('#input-edit-form #".$key."').prop('checked', false);\n";    
+                      }
+                  }else{
+                      $ret.="\$('#input-edit-form #".$key."').val('".$value."');\n";    
+                  }
+                  //$ret.='alert("'.$key.'");';
+              }
+          }
+          echo $ret;
+          exit;
+  }
+  
+     function plugin_channels_get_dvb_input_select() {
+          global $data;
+          $query = new db_query();
+          //$ret='alert('.intval($data['input_id']).');';
+          
+          $input = $query->result("select * from dvb_input order by name");
+          $select = new web_select();
+          //$select->options_only = true;
+          $select->name="dvb_input_id";
+          $select->title_column='name';
+          $select->value_column='dvb_input_id';
+          echo $select->get_from_sql($input);
+          exit;
+     }
+     
+     function plugin_channels_get_newcamd_select() {
+          global $data;
+          $query = new db_query();
+          //$ret='alert('.intval($data['input_id']).');';
+          
+          $newcamd = $query->result("select * from newcamd order by name");
+          $select = new web_select();
+          //$select->options_only = true;
+          $select->name="newcamd_id";
+          $select->title_column='name';
+          $select->value_column='newcamd_id';
+          echo $select->get_from_sql($newcamd);
+          exit;
+     }
+     
+  
    function plugin_channels_add_output() {
           global $data;
          

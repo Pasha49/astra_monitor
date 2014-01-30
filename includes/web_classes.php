@@ -27,6 +27,7 @@ class web_select {
 
     function get_from_sql(&$db_query)
     {
+        $select='';
         if (!$this->options_only) $select="<select name='$this->name' id='$this->name' style='$this->style'>\n";
         $first=1;
         while (is_array($opt = $db_query->fetch_assoc() ))

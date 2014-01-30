@@ -105,7 +105,7 @@
       </tr>
       <tr>
         <td colspan="2">Интерфейс
-        <input id='interface' name='interface' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+          <input id='interface' name='interface' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
           </td>
       </tr>
       <tr>
@@ -118,7 +118,7 @@
         <td>TTL:
           <input id='ttl' name='ttl' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
         <td>Буфер сокета, байт:
-        <input id='socket_size' name='socket_size' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+          <input id='socket_size' name='socket_size' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
       </tr>
       <tr>
         <td>&nbsp;</td>
@@ -163,6 +163,108 @@
     <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
   </form>
 </div>
+<div id="input-edit-form" title="Вход">
+  <form action="{php_self}" id="input-edit-form-f" method="get">
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" >
+      <tr>
+        <td ><label for='type'>Тип:</label>
+          <select name="type" id="type" onchange="show_input_type_table()">
+            <option>dvb</option>
+            <option>udp</option>
+            <option>http</option>
+            <option>file</option>
+          </select></td>
+        <td >Приоритет:
+          <input name='priority' id="priority" type="text" maxlength="5" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_dvb" >
+      <tr>
+        <td >Адаптер</td>
+        <td id='dvb_input_select'></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_udp" >
+      <tr>
+        <td>Адрес:
+          <input id='address' name='address' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td>Порт:
+          <input id='port' name='port' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td colspan="2">Интерфейс
+          <input id='interface' name='interface' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+          </td>
+      </tr>
+      <tr>
+        <td>RTP:
+          <input id='rtp' name='rtp' type="checkbox"  /></td>
+        <td>Буфер сокета, байт:
+          <input id='socket_size' name='socket_size' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="4" id="in_http" style="display: none">
+      <tr>
+        <td colspan="2">Адрес:
+          <input id='address' name='address' type="text" maxlength="30" class="text ui-widget-content ui-corner-all"></td>
+        <td>Порт:
+          <input id='port' name='port' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td colspan=3>Путь:
+          <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_file" style="display: none">
+      <tr>
+        <td>Путь:
+          <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+    </table>
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" >
+      <tr>
+        <td>PNR:
+          <input id='pnr' name='pnr' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+        <td>Уст. PNR
+          <input id='set_pnr' name='set_pnr' type="text" maxlength="16" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td><label for='cam'>CAM:</label>
+          <select name="cam" id="cam" onchange="">
+            <option value=''>Нет</option>
+            <option value='hardware'>Аппаратный</option>
+            <option value='newcamd'>Newcamd</option>
+            <option value='biss'>BISS</option>
+          </select>
+        </td>
+        <td >
+        <label for='newcamd_id'>Аккаунт newcamd:</label>
+        <div id='newcamd_select'></div>
+       </td>
+      </tr>
+      <tr>
+        <td>Параметры SoftCam</td>
+        <td><input id='cas_data' name='cas_data' type="text" maxlength="30" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>Ключ BISS</td>
+        <td><input id='biss' name='biss' type="text" maxlength="30" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+    </table>
+    <input type="hidden" name='plugin' id='plugin' value="channels">
+    <input type="hidden" name='action' id='action' value="edit_input">
+    <input type="hidden" name='input_id' id='input_id' value="">
+    <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
+  </form>
+</div>
 <script type="text/javascript">
 		
 		
@@ -203,6 +305,28 @@
 		});
 		
 		
+		$("#input-edit-form").dialog(
+		{
+			autoOpen: false,
+			height: 500,
+			width: 350,
+			modal: true,
+			open: function () {
+				$("#input-edit-form #action").val("edit_input");
+    		},
+			buttons: {
+				"Изменить": function()
+				{
+					$(this).dialog("close");
+					$("#input-edit-form-f").submit();
+				},
+				"Отмена": function()
+				{
+					$(this).dialog("close");
+				}
+			},
+		});
+		
 		function edit_output_dialog(output_id)
 		{		
 				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
@@ -218,6 +342,45 @@
 				  dataType: "script"
 				});
 				show_output_type_table();
+		}
+		
+		
+		function edit_input_dialog(input_id)
+		{		
+				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
+				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$("#input-edit-form").dialog( "open" );
+				$("#input-edit-form #action").val("edit_input");
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { plugin : 'channels', action : "get_dvb_input_select" },
+				  async: false,
+				  success: function(html){  
+       						 $("#dvb_input_select").html(html);  
+				   }  
+				});
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { plugin : 'channels', action : "get_newcamd_select" },
+				  async: false,
+				  success: function(html){  
+       						 $("#newcamd_select").html(html);  
+				   }  
+				});
+				
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { input_id : input_id , plugin : 'channels', action : "get_input_params" },
+				  async: false,
+				  dataType: "script"
+				});
+				show_input_type_table();
 		}
 		
 		function add_output_dialog()
@@ -257,6 +420,55 @@
 						$('#out_udp').css( "display", "none" )
 						$('#out_http').css( "display", "none" )
 						$('#out_file').css( "display", "" )
+						break;
+				}
+		}
+		
+		
+		function show_input_type_table()
+		{
+
+				//alert($('#type').val());
+				switch ($('#input-edit-form #type').val()) {
+					case 'dvb':
+						$('#in_dvb').find(":input").prop("disabled", false);
+						$('#in_udp').find(":input").prop("disabled", true);
+						$('#in_http').find(":input").prop("disabled", true);
+						$('#in_file').find(":input").prop("disabled", true);
+						$('#in_dvb').css( "display", "" )
+						$('#in_udp').css( "display", "none" )
+						$('#in_http').css( "display", "none" )
+						$('#in_file').css( "display", "none" )
+						break;
+					case 'udp':
+						$('#in_dvb').find(":input").prop("disabled", true);
+						$('#in_udp').find(":input").prop("disabled", false);
+						$('#in_http').find(":input").prop("disabled", true);
+						$('#in_file').find(":input").prop("disabled", true);
+						$('#in_dvb').css( "display", "none" )
+						$('#in_udp').css( "display", "" )
+						$('#in_http').css( "display", "none" )
+						$('#in_file').css( "display", "none" )
+						break;
+					case 'http':
+						$('#in_dvb').find(":input").prop("disabled", true);
+						$('#in_udp').find(":input").prop("disabled", true);
+						$('#in_http').find(":input").prop("disabled", false);
+						$('#in_file').find(":input").prop("disabled", true);
+						$('#in_dvb').css( "display", "none" )
+						$('#in_udp').css( "display", "none" )
+						$('#in_http').css( "display", "" )
+						$('#in_file').css( "display", "none" )
+						break
+					case 'file':
+						$('#in_dvb').find(":input").prop("disabled", true);
+						$('#in_udp').find(":input").prop("disabled", true);
+						$('#in_http').find(":input").prop("disabled", true);
+						$('#in_file').find(":input").prop("disabled", false);
+						$('#in_dvb').css( "display", "none" )
+						$('#in_udp').css( "display", "none" )
+						$('#in_http').css( "display", "none" )
+						$('#in_file').css( "display", "" )
 						break;
 				}
 		}
