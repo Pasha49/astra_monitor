@@ -321,7 +321,7 @@ CREATE TABLE `output` (
   `buffer_prefill` int(11) unsigned NOT NULL DEFAULT '0',
   `ttl` int(11) unsigned NOT NULL DEFAULT '0',
   `rtp` enum('true','false') NOT NULL DEFAULT 'false',
-  `sync` enum('true','false') NOT NULL DEFAULT 'false',
+  `sync` int(11) unsigned NOT NULL DEFAULT '0',
   `path` varchar(512) NOT NULL DEFAULT '',
   `m2ts` enum('true','false') NOT NULL DEFAULT 'false',
   `biss` varchar(16) NOT NULL DEFAULT '',
@@ -360,4 +360,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-01-30 12:52:53
+-- Dump completed on 2014-02-03 16:50:14

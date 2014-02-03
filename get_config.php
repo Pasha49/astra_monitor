@@ -106,7 +106,8 @@
      $config_request->result("select newcamd.* from channel
                                      left join input using(channel_id)
                                      left join newcamd using(newcamd_id)
-                                     where input.cam='newcamd' and astra_id='".intval($data['astra_id'])."'");
+                                     where input.cam='newcamd' and astra_id='".intval($data['astra_id'])."'
+                                     group by newcamd_id");
     
     while(is_array($cfg_data=$config_request->fetch_assoc()))
     {
