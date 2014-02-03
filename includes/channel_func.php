@@ -260,8 +260,8 @@ function make_output_url_short($output_id){
             $output = $output.$separator.'biss='.$output_cfg['biss'];
         }
             
-        if($output_cfg['sync'] == 'true') {
-            $output = $output.$separator.'sync';
+        if($output_cfg['sync'] > 0) {
+            $output = $output.$separator.'sync='.$output_cfg['sync'];
         }
         
         return $output;        
