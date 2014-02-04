@@ -87,6 +87,7 @@ CREATE TABLE `dvb_input` (
   `device` int(11) unsigned NOT NULL DEFAULT '0',
   `mac` varchar(17) NOT NULL DEFAULT '',
   `budget` enum('true','false') NOT NULL DEFAULT 'false',
+  `buffer_size` int(11) unsigned NOT NULL DEFAULT '2',
   `modulation` enum('NONE','QPSK','QAM16','QAM32','QAM64','QAM128','QAM256','AUTO','VSB8','VSB16','PSK8','APSK16','APSK32','DQPSK','QPSK','QAM16','QAM32','QAM64','QAM128','QAM256','AUTO','VSB8','VSB16','PSK8','APSK16','APSK32','DQPSK') DEFAULT NULL,
   `fec` enum('NONE','1/2','2/3','3/4','4/5','5/6','6/7','7/8','8/9','AUTO','3/5','9/10') DEFAULT NULL,
   `frequency` int(11) unsigned NOT NULL DEFAULT '0',
@@ -174,6 +175,7 @@ CREATE TABLE `input` (
   `interface` varchar(50) NOT NULL DEFAULT '',
   `address` varchar(50) NOT NULL DEFAULT '',
   `port` int(11) unsigned NOT NULL DEFAULT '1234',
+  `rtp` enum('true','false') NOT NULL DEFAULT 'false',
   `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
   `renew` int(11) unsigned NOT NULL DEFAULT '0',
   `dvb_input_id` int(11) unsigned NOT NULL DEFAULT '0',
@@ -360,4 +362,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-02-03 16:56:51
+-- Dump completed on 2014-02-04 17:48:13

@@ -197,6 +197,10 @@
             <option>9/10</option>
           </select></td>
       </tr>
+      <tr>
+        <td>Буфер DVB (блоков по 4К)</td>
+        <td><input name='buffer_size' id='buffer_size' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
     </table>
     <input type="hidden" name='plugin' id='plugin' value="adapters">
     <input type="hidden" name='action' id='action' value="add_adapter">
@@ -232,7 +236,7 @@
 		$("#adapter-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 510,
+			height: 530,
 			width: 300,
 			modal: true,
 			open: function () {

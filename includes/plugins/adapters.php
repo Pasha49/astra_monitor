@@ -59,6 +59,7 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".$query->escape($data['mac'])."',
                                        budget = '".$query->escape($data['budget'])."',
+                                       buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
@@ -80,6 +81,7 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".$query->escape($data['mac'])."',
                                        budget = '".$query->escape($data['budget'])."',
+                                       buffer_size = '".intval($data['buffer_size'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -102,6 +104,7 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".$query->escape($data['mac'])."',
                                        budget = '".$query->escape($data['budget'])."',
+                                       buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
@@ -119,6 +122,7 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".$query->escape($data['mac'])."',
                                        budget = '".$query->escape($data['budget'])."',
+                                       buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
@@ -137,6 +141,7 @@
                                        device = '".intval($data['device'])."',
                                        mac = '".$query->escape($data['mac'])."',
                                        budget = '".$query->escape($data['budget'])."',
+                                       buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
@@ -151,6 +156,7 @@
                                       adapter = '".intval($data['adapter'])."',
                                       device = '".intval($data['device']).",
                                       budget = '".$query->escape($data['budget'])."',
+                                      buffer_size = '".intval($data['buffer_size'])."',
                                       no_sdt = '".$query->escape($data['no_sdt'])."',
                                       no_eit = '".$query->escape($data['no_eit'])."'");
                 
@@ -181,6 +187,7 @@
                                            device = '".intval($data['device'])."',
                                            mac = '".$query->escape($data['mac'])."',
                                            budget = '".$query->escape($data['budget'])."',
+                                           buffer_size = '".intval($data['buffer_size'])."',
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
@@ -202,6 +209,7 @@
                                            device = '".intval($data['device'])."',
                                            mac = '".$query->escape($data['mac'])."',
                                            budget = '".$query->escape($data['budget'])."',
+                                           buffer_size = '".intval($data['buffer_size'])."',
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
@@ -224,6 +232,7 @@
                                            device = '".intval($data['device'])."',
                                            mac = '".$query->escape($data['mac'])."',
                                            budget = '".$query->escape($data['budget'])."',
+                                           buffer_size = '".intval($data['buffer_size'])."',
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
@@ -241,6 +250,7 @@
                                            device = '".intval($data['device'])."',
                                            mac = '".$query->escape($data['mac'])."',
                                            budget = '".$query->escape($data['budget'])."',
+                                           buffer_size = '".intval($data['buffer_size'])."',
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
@@ -259,6 +269,7 @@
                                            device = '".intval($data['device'])."',
                                            mac = '".$query->escape($data['mac'])."',
                                            budget = '".$query->escape($data['budget'])."',
+                                           buffer_size = '".intval($data['buffer_size'])."',
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
@@ -272,6 +283,7 @@
                                           type = 'ASI',
                                           adapter = '".intval($data['adapter'])."',
                                           device = '".intval($data['device']).",
+                                          buffer_size = '".intval($data['buffer_size'])."',
                                           no_sdt = '".$query->escape($data['no_sdt'])."',
                                           no_eit = '".$query->escape($data['no_eit'])."',
                                           budget = '".$query->escape($data['budget'])."' where dvb_input_id=".intval($data['dvb_input_id']));
@@ -298,16 +310,19 @@
           
           if(is_array($adapter))
           {
+              if( $adapter['buffer_size']<1 ) $adapter['buffer_size']='';
+              if( !$adapter['diseqc'] )  $adapter['diseqc']='';
+              if( !$adapter['device'] )  $adapter['device']='';
+              if( $adapter['lnb_sharing'] == 'true' )
+              {
+                   $adapter['lnb_sharing']='false';
+              }else{
+                   $adapter['lnb_sharing']='true';
+              }
+              
               foreach($adapter as $key => $value )
               {
-                  if ($key == 'lnb_sharing')
-                  {
-                      if ($value == 'true'){
-                          $value = 'false';
-                      }else{
-                          $value = 'true';   
-                      }
-                  }
+                  
                   if($value == 'true' || $value == 'false')
                   {
                       if ($value == 'true') {

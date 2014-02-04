@@ -60,6 +60,9 @@
             if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = true;
             if ($cfg_data['modulation'] ) $dvb['modulation'] = $cfg_data['modulation'];
             if ($cfg_data['fec'] ) $dvb['fec'] = $cfg_data['fec'];
+            
+            if ($cfg_data['buffer_size'] > 0 ) $dvb['buffer_size'] = $cfg_data['buffer_size'];
+            
             switch ($cfg_data['type'])
             {
                 case 'S':
@@ -107,6 +110,7 @@
                                      left join input using(channel_id)
                                      left join newcamd using(newcamd_id)
                                      where input.cam='newcamd' and astra_id='".intval($data['astra_id'])."'
+                                     and not ISNULL(newcamd.newcamd_id)
                                      group by newcamd_id");
     
     while(is_array($cfg_data=$config_request->fetch_assoc()))

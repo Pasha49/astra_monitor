@@ -23,7 +23,12 @@
       <td colspan="3" align="center"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa"><input type="submit" value="Сохранить" ></td>
     </tr>
     <tr>
-      <td colspan="3"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Входы</strong></td>
+      <td colspan="3" align="center"  style="padding: 4px; border-left: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa">&nbsp;</td>
+    </tr>
+    <tr>
+      <td  style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Входы</strong></td>
+      <td  style="background-color: #F4F4F4" >&nbsp;</td>
+      <td  style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" ><input type="button" value="Добавить вход" onclick="add_input_dialog()" /></td>
     </tr>
     <tr>
       <td colspan="3"  style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="input_list">
@@ -39,7 +44,7 @@
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><strong>Выходы</strong></td>
       <td style="padding: 4px; background-color: #F4F4F4" height="28">&nbsp;</td>
-      <td style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><input type="button" value="Добавить" onclick="add_output_dialog()" /></td>
+      <td style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4" height="28"><input type="button" value="Добавить выход" onclick="add_output_dialog()" /></td>
     </tr>
     <tr>
       <td colspan="3" style="padding: 4px; border-left: 1px solid #aaaaaa;  border-right: 1px solid #aaaaaa"><table width="100%" border="0" cellspacing="0" cellpadding="0" id="output_list">
@@ -52,8 +57,8 @@
         </table></td>
     </tr>
     <tr>
-      <td height="28" width="45%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Преобразования PID</strong></td>
-      <td width="55%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Добавить" onclick="add_map_dialog()">
+      <td height="28" width="45%" colspan="2" style="padding: 4px; border-left: 1px solid #aaaaaa; background-color: #F4F4F4"><strong>Глобальное преобразования PID на выходе</strong></td>
+      <td width="55%" style="padding: 4px; border-right: 1px solid #aaaaaa; background-color: #F4F4F4"><input type="button" value="Добавить преобр." onclick="add_map_dialog()">
         &nbsp;&nbsp;&nbsp;
         Вставить из шаблона {map_template_select}
         <input type="button" value=" >> " onclick="add_map_template()">
@@ -228,6 +233,14 @@
         <td>Путь:
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
+      <tr>
+        <td>Файл для сохранения позиции:
+          <input id='lock' name='lock' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
+      </tr>
+      <tr>
+        <td>Цикл. воспроизведение:
+          <input id='loop' name='loop' type="checkbox"  /></td>
+      </tr>
     </table>
     <table width="100%" border="0" cellspacing="2" cellpadding="0" >
       <tr>
@@ -277,17 +290,20 @@
 			open: function () {
 				$("#output-edit-form #action").val("edit_output");
     		},
-			buttons: {
-				"Изменить": function()
+			buttons: [
 				{
-					$(this).dialog("close");
-					$("#output-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
+					id : 'output_submit_button',
+					text : "Изменить",
+					click : function() {
+						$(this).dialog("close");
+						$("#output-edit-form-f").submit();                			
+					}
+				},{
+					text : "Отмена",
+					click : function(){
+						$(this).dialog("close");
+					}
+				}]
 		});
 		
 		var output_frm = $('#output-edit-form-f');
@@ -304,7 +320,7 @@
 			ev.preventDefault();
 		});
 		
-		
+	
 		$("#input-edit-form").dialog(
 		{
 			autoOpen: false,
@@ -314,23 +330,39 @@
 			open: function () {
 				$("#input-edit-form #action").val("edit_input");
     		},
-			buttons: {
-				"Изменить": function()
+			buttons: [
 				{
-					$(this).dialog("close");
-					$("#input-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
+					id : 'input_submit_button',
+					text : "Изменить",
+					click : function() {
+						$(this).dialog("close");
+						$("#input-edit-form-f").submit();                			
+					}
+				},{
+					text : "Отмена",
+					click : function(){
+						$(this).dialog("close");
+					}
+				}]
+		});
+		
+		var input_frm = $('#input-edit-form-f');
+		input_frm.submit(function (ev) {
+			$.ajax({
+				type: input_frm.attr('method'),
+				url: input_frm.attr('action'),
+				data: input_frm.serialize(),
+				success: function (data) {
+					refresh_inputs();
 				}
-			},
+			});
+	
+			ev.preventDefault();
 		});
 		
 		function edit_output_dialog(output_id)
 		{		
-				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$('#output_submit_button').html("<span class='ui-button-text'>Изменить</span>");
 				$("#output-edit-form").dialog( "open" );
 				$("#output-edit-form #action").val("edit_output");
 				
@@ -347,8 +379,7 @@
 		
 		function edit_input_dialog(input_id)
 		{		
-				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$('#input_submit_button').html("<span class='ui-button-text'>Изменить</span>");
 				$("#input-edit-form").dialog( "open" );
 				$("#input-edit-form #action").val("edit_input");
 				
@@ -368,7 +399,7 @@
 				  data: { plugin : 'channels', action : "get_newcamd_select" },
 				  async: false,
 				  success: function(html){  
-       						 $("#newcamd_select").html(html);  
+       						 $("#newcamd_select").html(html);
 				   }  
 				});
 				
@@ -385,11 +416,40 @@
 		
 		function add_output_dialog()
 		{		
-				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
+				$('#output_submit_button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#output-edit-form").dialog( "open" );
 				$("#output-edit-form #action").val("add_output");
 				show_output_type_table();
+		}
+		
+		function add_input_dialog()
+		{		
+				$('#input_submit_button').html("<span class='ui-button-text'>Добавить</span>");
+				$("#input-edit-form").dialog( "open" );
+				$("#input-edit-form #action").val("add_input");
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { plugin : 'channels', action : "get_dvb_input_select" },
+				  async: false,
+				  success: function(html){  
+       						 $("#dvb_input_select").html(html);  
+				   }  
+				});
+				
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { plugin : 'channels', action : "get_newcamd_select" },
+				  async: false,
+				  success: function(html){  
+       						 $("#newcamd_select").html(html);
+			 				 $("#input-edit-form #newcamd_id").val('');  
+				   }  
+				});
+				
+				show_input_type_table();
 		}
 		
 		function show_output_type_table()
@@ -501,31 +561,32 @@
 			open: function () {
 				$("#map-edit-form #action").val("edit_map");
     		},
-			buttons: {
-				"Изменить": function()
+			buttons: [
 				{
-					$(this).dialog("close");
-					$("#map-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
+					id : 'map_submit_button',
+					text : "Изменить",
+					click : function() {
+						$(this).dialog("close");
+						$("#map-edit-form-f").submit();                			
+					}
+				},{
+					text : "Отмена",
+					click : function(){
+						$(this).dialog("close");
+					}
+				}]
 		});
 
 		function edit_map_dialog()
 		{		
-				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$('#map_submit_button').html("<span class='ui-button-text'>Изменить</span>");
 				$("#map-edit-form").dialog( "open" );
 				$("#map-edit-form #action").val("edit_map");
 		}
 		
 		function add_map_dialog()
 		{
-				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
+				$('#map_submit_button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#map-edit-form #input_pid").val("");
 				$("#map-edit-form #output_pid").val("");
 				$("#map-edit-form").dialog( "open" );
@@ -705,17 +766,20 @@
 			open: function () {
 				$("#channel-edit-form #action").val("edit_channel");
     		},
-			buttons: {
-				"Изменить": function()
+			buttons: [
 				{
-					$(this).dialog("close");
-					$("#channel-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
+					id : 'channel_submit_button',
+					text : "Изменить",
+					click : function() {
+						$(this).dialog("close");
+						$("#channel-edit-form-f").submit();                			
+					}
+				},{
+					text : "Отмена",
+					click : function(){
+						$(this).dialog("close");
+					}
+				}]
 		});
 	})
 </script> 
