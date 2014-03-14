@@ -17,6 +17,39 @@
   </thead>
   {list}
 </table>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="center"><input type="button" onclick="add_channel_dialog()" value="Добавить канал"/></td>
+  </tr>
+</table>
+<div id="channel-edit-form" title="Добавить канал">
+  <form action="{php_self}" id="channel-edit-form-f" >
+    
+    
+    <table width="100%" border="0" cellspacing="3" cellpadding="0">
+  <tr>
+    <td>Название:</td>
+    <td><input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all"></td>
+  </tr>
+  <tr>
+    <td>Астра:</td>
+    <td><div id='astra_select'></div></td>
+  </tr>
+  <tr>
+    <td>Включен:</td>
+    <td><input type="checkbox" name="enable" id="enable"></td>
+  </tr>
+  <tr>
+    <td>Мониторинг:</td>
+    <td><input type="checkbox" name="event" id="event"></td>
+  </tr>
+
+</table>
+    <input type="hidden" name='plugin' id='plugin' value="channels">
+    <input type="hidden" name='action' id='action' value="add_channel">
+    <input type="hidden" name='channel_id' id='channel_id' value="">
+  </form>
+</div>
 <script type="text/javascript">
 	    function _open( url, width, height ) {
 	        window.open( url,'' , 'fullscreen=no,location=no,menubar=no,toolbar=no,status=no,width=' + width + ',height=' + height + ',left=' + ((window.innerWidth - width)/2) + ',top=' + ((window.innerHeight - height)/2) );
@@ -49,40 +82,51 @@
 		$("#channel-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 400,
-			width: 300,
+			height: 250,
+			width: 400,
 			modal: true,
 			open: function () {
 				$("#channel-edit-form #action").val("edit_channel");
     		},
-			buttons: {
-				"Изменить": function()
+			buttons: [
 				{
-					$(this).dialog("close");
-					$("#channel-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
+					id : 'channel_submit_button',
+					text : "Изменить",
+					click : function() {
+						$(this).dialog("close");
+						$("#channel-edit-form-f").submit();                			
+					}
+				},{
+					text : "Отмена",
+					click : function(){
+						$(this).dialog("close");
+					}
+				}]
 		});
 		
 		function edit_channel_dialog()
 		{		
-				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
+				$('#channel_submit_button').html("<span class='ui-button-text'>Изменить</span>");
 				$("#channel-edit-form").dialog( "open" );
 				$("#channel-edit-form #action").val("edit_channel");
 		}
 		
 		function add_channel_dialog()
 		{
-				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
+				$('#channel_submit_button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#channel-edit-form #name").val("");
 				$("#channel-edit-form").dialog( "open" );
 				$("#channel-edit-form #action").val("add_channel");
+
+				$.ajax({
+				  url: "{php_self}",
+				  type: "GET",
+				  data: { plugin : 'channels', action : "get_astra_select" },
+				  async: false,
+				  success: function(html){  
+       						 $("#astra_select").html(html);
+				   }  
+				});
 		}
 		
 </script> 

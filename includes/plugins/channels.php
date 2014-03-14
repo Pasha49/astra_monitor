@@ -1,20 +1,33 @@
 <?php
-    
 
 
+   if(isset($data['enable']) && $data['enable']) 
+   {
+     $data['enable']='true';
+   }else{
+     $data['enable']='false';
+   }
+          
+   if(isset($data['event']) && $data['event']) 
+   {
+     $data['event']='true';
+   }else{
+     $data['event']='false';
+   }
+   
   function plugin_channels_main() {
           global $data, $lang;
           
           $query = new db_query();
-          $query->result("select ch.* from (select channel.`name` as channel_name, astra_instance.name as astra_name, enable, event, astra_id, input.*, dvb_input.name,  output.output_id,
+          $query->result("select channel.`name` as channel_name, channel.channel_id as chid, astra_instance.name as astra_name, enable, event, astra_id, input.*, dvb_input.name,  output.output_id,
                                 TIME_TO_SEC(timediff(now(),last_update)) as last_update_period
                                 from channel
                                 left join astra_instance using(astra_id)
                                 left join output using(channel_id)
                                 left join input on (channel.channel_id = input.channel_id)
                                 left join dvb_input using(dvb_input_id)
-                                order by channel.channel_id,onair, priority,input_id) as ch
-                                group by output_id");
+                                order by channel.name,channel.channel_id, input.input_id, output.output_id, onair, priority,input_id
+                                ");
           
           $num = 0;
           
@@ -72,7 +85,7 @@
                   {
                       $channel['pes_error_bgcolor'] = '#C4DEFF';
                   }
-                                    
+                  $channel['channel_id'] = $channel['chid'];
                   htmlspecialchars_array($channel);
                   $channel['output'] = make_output_url_short($channel['output_id']);
                   $channel['input'] = make_input_url_short($channel['input_id']);
@@ -99,7 +112,7 @@
           exit;
   }
   
-  function plugin_channels_edit_channel() {
+  function plugin_channels_channel_info() {
           global $data;
 
           if (intval($data['channel_id']))
@@ -136,6 +149,44 @@
               header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
           }
   }
+  
+  
+  function plugin_channels_add_channel() {
+          global $data;
+          
+          if (intval($data['astra_id']))
+          {
+                $query = new db_query();
+                $query->result("insert into channel set astra_id=".intval($data['astra_id']).",
+                                       name='".$query->escape($data['name'])."',
+                                       `enable`='".$query->escape($data['enable'])."',
+                                       `event`='".$query->escape($data['event'])."'");
+
+              $data['channel_id'] = $query->insert_id();
+              header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels&action=channel_info&channel_id='.intval($data['channel_id']),true, 303);
+          }else{
+              header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
+          }
+
+  }
+  
+ function plugin_channels_edit_channel() {
+          global $data;
+          if (intval($data['channel_id']) && intval($data['astra_id']))
+          {
+                $query = new db_query();
+                $query->result("update channel set astra_id=".intval($data['astra_id']).",
+                                       name='".$query->escape($data['name'])."',
+                                       `enable`='".$query->escape($data['enable'])."',
+                                       `event`='".$query->escape($data['event'])."'
+                                       where channel_id=".intval($data['channel_id']));
+          
+              header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels&action=channel_info&channel_id='.intval($data['channel_id']),true, 303);
+          }else{
+              header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
+          }
+  }  
+  
   
  function plugin_channels_get_inputs() {
           global $data;
@@ -495,6 +546,22 @@
           $select->value_column = 'newcamd_id';
           $select->select_first = false;
           echo $select->get_from_sql($newcamd);
+          exit;
+     }
+     
+     function plugin_channels_get_astra_select() {
+          global $data;
+          $query = new db_query();
+          //$ret='alert('.intval($data['input_id']).');';
+          
+          $astra = $query->result("select * from astra_instance order by name");
+          $select = new web_select();
+          //$select->options_only = true;
+          $select->name = "astra_id";
+          $select->title_column = 'name';
+          $select->value_column = 'astra_id';
+          $select->select_first = false;
+          echo $select->get_from_sql($astra);
           exit;
      }
      

@@ -47,7 +47,6 @@ CREATE TABLE `channel` (
   `name` varchar(50) NOT NULL DEFAULT '',
   `enable` enum('true','false') NOT NULL DEFAULT 'true',
   `event` enum('true','false') NOT NULL DEFAULT 'true',
-  `current_input_id` int(11) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`channel_id`),
   KEY `channel_astra_fk` (`astra_id`),
   CONSTRAINT `channel_astra_fk` FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON UPDATE CASCADE
@@ -362,4 +361,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-02-04 17:48:13
+-- Dump completed on 2014-03-14 15:27:04
