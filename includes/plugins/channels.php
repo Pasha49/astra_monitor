@@ -87,6 +87,16 @@
                   }
                   $channel['channel_id'] = $channel['chid'];
                   htmlspecialchars_array($channel);
+                  
+                  if ($channel['enable'] == 'false') {
+                     $channel['onair_bgcolor'] = '#CCCCCC';
+                     $channel['scrambled_bgcolor'] = '#CCCCCC';
+                     $channel['bitrate_bgcolor'] = '#CCCCCC';
+                     $channel['cc_error_bgcolor'] = '#CCCCCC';
+                     $channel['pes_error_bgcolor'] = '#CCCCCC';
+                     $channel['last_update_bgcolor'] = '#CCCCCC';
+                  }
+                  
                   $channel['output'] = make_output_url_short($channel['output_id']);
                   $channel['input'] = make_input_url_short($channel['input_id']);
                                     
@@ -96,7 +106,18 @@
           $data['page'] = template_parse('channels/channels_list.html',$channels);
           
           $data['page'] .= "<script type='text/javascript'>
-            window.setTimeout('location.reload()', ".(PAGE_RELOAD_TIME*1000).");
+            
+            var vTimeOut;
+            function set_reload()
+            {
+                vTimeOut = setTimeout('location.reload()', ".(PAGE_RELOAD_TIME*1000).");
+            }
+            function stop_reload()
+            {
+                clearInterval(vTimeOut);
+            }
+            
+            set_reload();
           </script>";
   }
   

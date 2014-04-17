@@ -54,9 +54,10 @@
 	    function _open( url, width, height ) {
 	        window.open( url,'' , 'fullscreen=no,location=no,menubar=no,toolbar=no,status=no,width=' + width + ',height=' + height + ',left=' + ((window.innerWidth - width)/2) + ',top=' + ((window.innerHeight - height)/2) );
 	    }
+	var channelsTable;
 		
 	$(document).ready(function() {
-    	$('#channels').dataTable( {
+    	channelsTable = $('#channels').dataTable( {
 				"bPaginate": false,
 				"bLengthChange": false,
 				"bFilter": true,
@@ -64,6 +65,7 @@
 				"bInfo": false,
 				"bAutoWidth": false,
 		        "bJQueryUI": true,
+				"bStateSave": true,
 				"oLanguage": {
                 	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
             	},
@@ -71,7 +73,11 @@
 				"aoColumnDefs": [
 					  { "sWidth": "25px", "aTargets": [ 0 ] },
 					  { "sWidth": "80px", "aTargets": [ 11 ] },
-					  { 'bSortable': false, 'aTargets': [ 11 ] }
+					  { 'bSortable': false, 'aTargets': [ 11 ] },
+				      { "sType": "natural", "aTargets": [ 1 ] },
+  				      { "sType": "natural", "aTargets": [ 2 ] },
+				      { "sType": "natural", "aTargets": [ 3 ] },
+  				      { "sType": "natural", "aTargets": [ 4 ] }					  
 				],
 				"fnInitComplete": function(oSettings, json) {
 					$("#channels_header").html('Каналы');
@@ -86,8 +92,13 @@
 			width: 400,
 			modal: true,
 			open: function () {
+				stop_reload();
 				$("#channel-edit-form #action").val("edit_channel");
     		},
+			close: function () {
+				set_reload();
+    		},
+
 			buttons: [
 				{
 					id : 'channel_submit_button',

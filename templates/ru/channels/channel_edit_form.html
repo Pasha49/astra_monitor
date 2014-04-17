@@ -231,18 +231,21 @@
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
     </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_file" style="display: none">
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_file" style="">
       <tr>
-        <td>Путь:
+        <td colspan="2">Путь:
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
       <tr>
-        <td>Файл для сохранения позиции:
+        <td colspan="2">Файл для сохранения позиции:
           <input id='lock' name='lock' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
       <tr>
-        <td>Цикл. воспроизведение:
+        <td>Повтор:
           <input id='loop' name='loop' type="checkbox"  /></td>
+        <td>
+        Размер буфера, МБ <input id='buffer_size' name='buffer_size' type="text" maxlength="4" class="text ui-widget-content ui-corner-all">
+       </td>
       </tr>
     </table>
     <table width="100%" border="0" cellspacing="2" cellpadding="0" >
@@ -422,6 +425,8 @@
 				$('#output_submit_button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#output-edit-form").dialog( "open" );
 				$("#output-edit-form #action").val("add_output");
+				$("#output-edit-form #port").val("1234");
+				$("#output-edit-form #ttl").val("64");
 				show_output_type_table();
 		}
 		

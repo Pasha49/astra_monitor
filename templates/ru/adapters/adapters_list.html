@@ -51,7 +51,7 @@
       </tr>
       <tr>
         <td><input name='frequency' id='frequency' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><select name="polarization" id="polarization" class="select ui-widget-content ui-corner-all" style="height: 23px;">
+        <td><select name="polarization" id="polarization" onChange="set_lnb(this.value)" class="select ui-widget-content ui-corner-all" style="height: 23px;">
             <option>H</option>
             <option>V</option>
             <option>R</option>
@@ -147,6 +147,17 @@
         <td><input type="checkbox" name="no_sdt" id="no_sdt" /></td>
         <td><input type="checkbox" name="no_eit" id="no_eit" /></td>
       </tr>
+      
+      <tr>
+        <td>Полный SDT</td>
+        <td>Полный EIT</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" name="no_sdt" id="pass_sdt" /></td>
+        <td><input type="checkbox" name="no_eit" id="pass_eit" /></td>
+      </tr>
+
+      
       <tr>
         <td>Модуляция:</td>
         <td>FEC:</td>
@@ -209,6 +220,20 @@
 </div>
 <script type='text/javascript'>
 	
+	function set_lnb(polarisation)
+	{
+		if(polarisation == 'H' || polarisation == 'V')
+		{
+			$("#adapter-edit-form #lof1").val("9750");
+			$("#adapter-edit-form #lof2").val("10600");
+			$("#adapter-edit-form #slof").val("11700");
+		} else {
+			$("#adapter-edit-form #lof1").val("10750");
+			$("#adapter-edit-form #lof2").val("10750");
+			$("#adapter-edit-form #slof").val("10750");
+		}
+	}
+	
 	$(document).ready(function() {
     	$('#adapters').dataTable( {
 				"bPaginate": false,
@@ -216,6 +241,7 @@
 				"bFilter": true,
 				"bSort": true,
 				"bInfo": false,
+				"bStateSave": true,
 				"bAutoWidth": false,
 		        "bJQueryUI": true,
 				"oLanguage": {
@@ -236,7 +262,7 @@
 		$("#adapter-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 530,
+			height: 570,
 			width: 300,
 			modal: true,
 			open: function () {
@@ -318,6 +344,11 @@
 				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
 				$("#adapter-edit-form").dialog( "open" );
 				$("#adapter-edit-form #action").val("add_adapter");
+				$("#adapter-edit-form #lnb_sharing").prop('checked', true);;
+				$("#adapter-edit-form #lof1").val("9750");
+				$("#adapter-edit-form #lof2").val("10600");
+				$("#adapter-edit-form #slof").val("11700");
+
 				show_dvb_type_table();
 		}
 		
