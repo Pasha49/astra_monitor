@@ -1,7 +1,7 @@
 
 <tr >
   <td style=" ">{num}</td>
-  <td style=""><strong>{channel_name}</strong></td>
+  <td style=""><a href='#' onclick="_open( '{php_self}?plugin=channels&action=play_channel&channel_id={channel_id}&output_id={output_id}', 420 , 370 ); return false;">{channel_name}</a></td>
   <td style="" ><span style="cursor:pointer" onClick="channelsTable.fnFilter('{astra_name}');">{astra_name} (<strong>{astra_id}</strong>)</a></td>
   <td style=""><span style="cursor:pointer" onClick="channelsTable.fnFilter('{input}');"><strong>{input}</strong></span></td>
   <td style=""><strong>{output}</strong></td>
