@@ -439,6 +439,7 @@
           {
               if ($input['cam']!='newcamd') $input['newcamd_id']='';
               if (!$input['set_pnr']) $input['set_pnr']='';
+              if (!$input['cas_pnr']) $input['cas_pnr']='';
               
               foreach($input as $key => $value )
               {
@@ -488,6 +489,7 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
+                                                    cas_pnr='".intval($data['cas_pnr'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
@@ -528,6 +530,7 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
+                                                    cas_pnr='".intval($data['cas_pnr'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',

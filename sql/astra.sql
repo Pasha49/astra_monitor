@@ -186,6 +186,7 @@ CREATE TABLE `input` (
   `password` varchar(50) NOT NULL DEFAULT '',
   `pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `set_pnr` int(11) unsigned NOT NULL DEFAULT '0',
+  `cas_pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `biss` varchar(16) NOT NULL DEFAULT '',
   `cam` enum('newcamd','biss','hardware') DEFAULT NULL,
   `cas_data` varchar(20) NOT NULL DEFAULT '',
@@ -363,4 +364,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-04-17 17:21:15
+-- Dump completed on 2014-04-17 17:53:21

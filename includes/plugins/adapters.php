@@ -62,6 +62,8 @@
                                        buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
+                                       pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                       pass_eit = '".$query->escape($data['pass_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -94,6 +96,8 @@
                                        tone = '".$query->escape($data['tone'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
+                                       pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                       pass_eit = '".$query->escape($data['pass_eit'])."',
                                        diseqc = '".intval($data['diseqc'])."',
                                        rolloff = '".$query->escape($data['rolloff'])."'");
                 break;
@@ -107,6 +111,8 @@
                                        buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
+                                       pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                       pass_eit = '".$query->escape($data['pass_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -125,6 +131,8 @@
                                        buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
+                                       pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                       pass_eit = '".$query->escape($data['pass_eit'])."',
                                        modulation = '".$query->escape($data['modulation'])."',
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -144,6 +152,8 @@
                                        buffer_size = '".intval($data['buffer_size'])."',
                                        no_sdt = '".$query->escape($data['no_sdt'])."',
                                        no_eit = '".$query->escape($data['no_eit'])."',
+                                       pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                       pass_eit = '".$query->escape($data['pass_eit'])."',                                       
                                        modulation = '".$query->escape($data['modulation'])."',
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
@@ -157,6 +167,8 @@
                                       device = '".intval($data['device']).",
                                       budget = '".$query->escape($data['budget'])."',
                                       buffer_size = '".intval($data['buffer_size'])."',
+                                      pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                      pass_eit = '".$query->escape($data['pass_eit'])."',
                                       no_sdt = '".$query->escape($data['no_sdt'])."',
                                       no_eit = '".$query->escape($data['no_eit'])."'");
                 
@@ -177,8 +189,12 @@
               $data['budget']=isset($data['budget'])?'true':'false';
               $data['no_sdt']=isset($data['no_sdt'])?'true':'false';
               $data['no_eit']=isset($data['no_eit'])?'true':'false';
+              $data['pass_sdt']=isset($data['pass_sdt'])?'true':'false';
+              $data['pass_eit']=isset($data['pass_eit'])?'true':'false';
+
+
               $query = new db_query();
-              
+
               switch ($data['type']) {
                   case 'S':
                     $query->result("update dvb_input set name = '".$query->escape($data['name'])."',
@@ -200,6 +216,8 @@
                                            tone = '".$query->escape($data['tone'])."',
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
+                                           pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                           pass_eit = '".$query->escape($data['pass_eit'])."',
                                            diseqc = '".intval($data['diseqc'])."' where dvb_input_id=".intval($data['dvb_input_id']));
                     break;
                   case 'S2':
@@ -220,6 +238,8 @@
                                            slof = '".intval($data['slof'])."',
                                            lnb_sharing = '".$query->escape($data['lnb_sharing'])."',
                                            tone = '".$query->escape($data['tone'])."',
+                                           pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                           pass_eit = '".$query->escape($data['pass_eit'])."',
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            diseqc = '".intval($data['diseqc'])."',
@@ -236,6 +256,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                           pass_eit = '".$query->escape($data['pass_eit'])."',
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
@@ -254,6 +276,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                           pass_eit = '".$query->escape($data['pass_eit'])."',
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
@@ -273,6 +297,8 @@
                                            modulation = '".$query->escape($data['modulation'])."',
                                            fec = '".$query->escape($data['fec'])."',
                                            frequency = '".intval($data['frequency'])."',
+                                           pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                           pass_eit = '".$query->escape($data['pass_eit'])."',
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            symbolrate = '".intval($data['symbolrate'])."' where dvb_input_id=".intval($data['dvb_input_id']));
@@ -284,6 +310,8 @@
                                           adapter = '".intval($data['adapter'])."',
                                           device = '".intval($data['device']).",
                                           buffer_size = '".intval($data['buffer_size'])."',
+                                          pass_sdt = '".$query->escape($data['pass_sdt'])."',
+                                          pass_eit = '".$query->escape($data['pass_eit'])."',
                                           no_sdt = '".$query->escape($data['no_sdt'])."',
                                           no_eit = '".$query->escape($data['no_eit'])."',
                                           budget = '".$query->escape($data['budget'])."' where dvb_input_id=".intval($data['dvb_input_id']));
