@@ -9,7 +9,7 @@
     </tr>
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa">Astra:</td>
-      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa">{astra_select}</td>
+      <td colspan="2" style="padding: 4px; border-right: 1px solid #aaaaaa">{astra_select} <a href="" onclick="return channel_reload_astra();"><img title="Перезагрузить" src="images/icons/arrow_refresh.png"></a></td>
     </tr>
     <tr>
       <td style="padding: 4px; border-left: 1px solid #aaaaaa">Включен:</td>
@@ -231,7 +231,7 @@
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
       </tr>
     </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_file" style="">
+    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="in_file" style="display: none">
       <tr>
         <td colspan="2">Путь:
           <input id='path' name='path' type="text" maxlength="512" class="text ui-widget-content ui-corner-all"></td>
@@ -285,6 +285,23 @@
   </form>
 </div>
 <script type="text/javascript">
+		
+		function channel_reload_astra()
+		{
+				astra_id = $("#astra_id").val();
+				if (confirm('Перезагрузить?'))
+				{
+					$.ajax({
+						  url: "{php_self}",
+						  type: "GET",
+						  data: { astra_id : astra_id , plugin : 'astras', action : "reload_astra" },
+						  async: false,
+					});
+				}
+				
+				return false;
+		}
+		
 		
 		
 		$("#output-edit-form").dialog(
