@@ -1,13 +1,12 @@
 <?php
-require_once("includes/config.php");
-require_once("includes/mysql.php");
+        require_once("includes/config.php");
+        require_once("includes/mysql.php");
 
-$json_request = json_decode(file_get_contents('php://input'), true);
+        $json_request = json_decode(file_get_contents('php://input'), true);
 
-$query = new db_query();
+        $query = new db_query();
 
-foreach ($json_request as $input_info)
-{
+        $input_info = array_pop($json_request);
         $input_info['scrambled']=$input_info['scrambled']?'true':'false';
         $input_info['onair']=$input_info['onair']?'true':'false';
 
@@ -20,7 +19,6 @@ foreach ($json_request as $input_info)
                                       last_update = now()
                                       where channel_id = '".$query->escape($input_info['channel_id'])."'
                                       and input_id = '".$query->escape($input_info['input_id'])."'");
-}
 
 ?>
 
