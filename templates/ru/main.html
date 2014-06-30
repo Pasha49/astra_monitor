@@ -1,21 +1,19 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!doctype html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta charset="utf-8">
 <title>IPTV</title>
 
 <link rel="stylesheet" href="scripts/jquery/themes/base/jquery-ui.css" type="text/css" media="all" />
-<link rel="stylesheet" href="scripts/jquery/ui/jquery.ui.menubar.css" type="text/css" media="all" />
-<link rel="stylesheet" href="scripts/jquery/datatables/css/jquery.dataTables_themeroller.css" type="text/css" media="all" />
-<script src="scripts/jquery/jquery-2.0.3.js" type="text/javascript"></script> 
-<script src="scripts/jquery/jquery.timers.js" type="text/javascript"></script> 
+
+<script src="scripts/jquery/jquery-2.1.1.js" type="text/javascript"></script> 
 <script src="scripts/jquery/ui/jquery-ui.js" type="text/javascript"></script> 
-<script src="scripts/jquery/ui/jquery.ui.menubar.js" type="text/javascript"></script> 
+<link rel="stylesheet" href="scripts/jquery/datatables/css/jquery.dataTables_themeroller.css" type="text/css" media="all" />
 <script src="scripts/jquery/datatables/js/jquery.dataTables.js" type="text/javascript"></script>
 <script src="scripts/jquery/ip.sort.js" type="text/javascript"></script>
 <script src="scripts/jquery/naturalSort.js" type="text/javascript"></script>
-<script src="scripts/jquery/jquery.form.js" type="text/javascript"></script>
-<script src="scripts/jquery/jquery.searchabledropdown-1.0.8.src.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="scripts/jquery/dropdown/jquery.dropdown.css" type="text/css" media="all" />
+<script src="scripts/jquery/dropdown/jquery.dropdown.js" type="text/javascript"></script>
 
 <style type="text/css">
 body{
@@ -95,79 +93,63 @@ div.clear{
 	float:left;
 }
 
-div#camserver-edit-form label, div#camserver-edit-form input { display:block; }
-div#camserver-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#camserver-edit-form fieldset { padding:0; border:0; }
 
-div#user-edit-form label, div#user-edit-form input { display:block; }
-div#user-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#user-edit-form fieldset { padding:0; border:0; }
+input.text { margin-bottom:12px; padding: .4em; }
+fieldset { padding:0; border:0; }
 
-div#adapter-edit-form label, div#adapter-edit-form input { display:block; }
-div#adapter-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#adapter-edit-form input.text#adapter, div#adapter-edit-form input.text#device, div#adapter-edit-form input.text#diseqc { width:30px; padding: .2em; margin-bottom: 0px; }
-div#adapter-edit-form input.text#frequency, div#adapter-edit-form input.text#symbolrate,
-div#adapter-edit-form input.text#lof1, div#adapter-edit-form input.text#lof2, div#adapter-edit-form input.text#slof, div#adapter-edit-form input.text#buffer_size { width: 50px; padding: .2em; margin-bottom: 0px; }
-div#adapter-edit-form fieldset { padding:0; border:0; }
-
-div#astra-edit-form label, div#astra-edit-form input { display:block; }
-div#astra-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#astra-edit-form fieldset { padding:0; border:0; }
-
-div#channel-edit-form label, div#channel-edit-form input { display:block; }
-div#channel-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#channel-edit-form fieldset { padding:0; border:0; }
-
-div#map-edit-form label, div#map-edit-form input { display:block; }
-div#map-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#map-edit-form fieldset { padding:0; border:0; }
-
-div#output-edit-form label, div#output-edit-form input { display:block; }
-div#output-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#output-edit-form fieldset { padding:0; border:0; }
-div#output-edit-form input.text#address { width: 120px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#interface { width: 120px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#port { width: 50px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#ttl { width: 50px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#socket_size { width: 70px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#buffer_fill { width: 70px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#buffer_prefill { width: 70px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#buffer_size { width: 70px; padding: .2em; margin-bottom: 0px; }
-div#output-edit-form input.text#sync { width: 50px; padding: .2em; margin-bottom: 0px; }
+#main-menu {
+	border: 1px solid #ccc; 
+}
 
 
-div#input-edit-form label, div#input-edit-form input { display:block; }
-div#input-edit-form input.text { margin-bottom:12px; width:250px; padding: .4em; }
-div#input-edit-form fieldset { padding:0; border:0; }
-div#input-edit-form input.text#pnr { width: 80px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#priority { width: 80px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#set_pnr { width: 80px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#address { width: 120px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#biss { width: 150px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#cas_data { width: 150px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#interface { width: 120px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#address { width: 170px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#port { width: 50px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#socket_size { width: 70px; padding: .2em; margin-bottom: 0px; }
-div#input-edit-form input.text#buffer_size { width: 70px; padding: .2em; margin-bottom: 0px; }
+#main-menu ul
+{
+	list-style-type:none;
+	margin: 0;
+	padding: 0;
+	overflow:hidden;
+} 
 
+#main-menu li
+{
+	float: left;
+	width: 130px;
+}
+
+#main-menu a:link, #main-menu a:visited
+{
+	display:block;
+	font-weight:bold;
+	background-color: #f2f2f2;
+	text-align:center;
+	padding:4px;
+	padding-top: 20px;
+	text-decoration:none;
+	height: 30px;
+}
+#main-menu a:hover, #main-menu a:active
+{
+	background-color:#7A991A;
+}
+
+.dropdown .add A { background-image: url(images/icons/add.png); }
+.dropdown .list A { background-image: url(images/icons/list.png); }
 
 </style>
 
 
+
+
 </head>
 <body>
-<table width="1300" align="center" style="text-align: center;">
-		<tr>
-		  <td align="left" valign="top" >{global_header}</td>
+
+<table width="1300" align="center" style="text-align: center; ">
+	<tr>
+	  <td align="center" >{global_header}</td>
   </tr>
-		<tr>
-		  <td align="left" valign="top" style="padding-bottom: 20px;">{page}</td>
-  </tr>
-		<tr>
-		  <td align="center" >&nbsp;</td>
+	<tr>
+	  <td align="center" >{page}</td>
   </tr>
 </table>
-<p>&nbsp;</p>
 </body>
 </html>

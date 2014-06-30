@@ -22,6 +22,13 @@
               $astras['list'] .= template_parse('astras/astra.html',$astra);
           }
           
+          if(isset($data['show_add_dialog']))
+          {
+               $astras['show_add_dialog'] = 'Y';
+          }else{
+               $astras['show_add_dialog'] = '';
+          }
+          
           $data['page'] = template_parse('astras/astras_list.html',$astras);
   }
   

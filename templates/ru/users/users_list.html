@@ -8,11 +8,6 @@
   </thead>
   {list}
 </table>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><input type="button" onclick="add_user_dialog()" value="Добавить пользователя"/></td>
-  </tr>
-</table>
 <div id="user-edit-form" title="Пользователь">
   <form action="{php_self}" id="user-edit-form-f" >
     <label for='user'>Пользователь:</label>
@@ -47,6 +42,12 @@
 					$("#users_header").html('Пользователи');
 				}
 			});
+			
+			if('{show_add_dialog}' == 'Y')
+			{
+				add_user_dialog();
+			}
+			
 		} );
 		
 		$("#user-edit-form").dialog(
@@ -88,5 +89,4 @@
 				$("#user-edit-form").dialog( "open" );
 				$("#user-edit-form #action").val("add_user");
 		}
-		
 </script> 

@@ -10,25 +10,20 @@
   </thead>
   {list}
 </table>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><input type="button" onclick="add_astra_dialog()" value="Добавить экземпляр"/></td>
-  </tr>
-</table>
 <div id="astra-edit-form" title="Экземпляр astra">
   <form action="{php_self}" id="astra-edit-form-f" >
-    <label for='astra'>Название:</label>
-    <input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <label for='control_server_addr'>Адрес управления:</label>
-    <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <label for='control_server_iface'>Интерфейс управления:</label>
-    <input name='control_server_iface' id='control_server_iface' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <label for='control_server_port'>Порт управления:</label>
-    <input name='control_server_port' id='control_server_port' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <label for='event_request'>URL мониторинга:</label>
-    <input name='event_request' id='event_request' type="text" maxlength="200" class="text ui-widget-content ui-corner-all">
-    <label for='event_request_interval'>Интервал мониторинга:</label>
-    <input name='event_request_interval' id='event_request_interval' type="text" maxlength="10" class="text ui-widget-content ui-corner-all">
+    <label for='astra'>Название</label>
+    <input name='name' id='name' type="text" maxlength="50" style="width: 280px;"><br>
+    <label for='control_server_addr'>Адрес сервера с astra</label><br>
+    <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50" style="width: 175px;">
+    <label for='control_server_port'>Порт</label>
+    <input name='control_server_port' id='control_server_port' type="text" maxlength="6" style="width: 50px;"><br>
+    <label for='control_server_iface'>Слушать на интерфейсе</label>
+    <input name='control_server_iface' id='control_server_iface' type="text" maxlength="16" style="width: 110px;"><br>
+   <label for='event_request'>URL мониторинга</label><br>
+    <input name='event_request' id='event_request' type="text" maxlength="200" style="width: 280px;"><br>
+    <label for='event_request_interval'>Интервал мониторинга, сек</label>
+    <input name='event_request_interval' id='event_request_interval' type="text" maxlength="10" style="width: 30px;">
     <input type="hidden" name='plugin' id='plugin' value="astras">
     <input type="hidden" name='action' id='action' value="add_astra">
     <input type="hidden" name='astra_id' id='astra_id' value="">
@@ -58,13 +53,19 @@
 					$("#astras_header").html('Экземпляры astra');
 				}
 			});
+			
+				if('{show_add_dialog}' == 'Y')
+				{
+					add_astra_dialog();
+				}
+			
 		} );
 		
 		$("#astra-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 470,
-			width: 300,
+			height: 380,
+			width: 320,
 			modal: true,
 			open: function () {
 				$("#astra-edit-form #action").val("edit_astra");
@@ -103,5 +104,7 @@
 				$("#astra-edit-form").dialog( "open" );
 				$("#astra-edit-form #action").val("add_astra");
 		}
+		
+	
 		
 </script> 

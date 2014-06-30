@@ -17,11 +17,6 @@
   </thead>
   {list}
 </table>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><input type="button" onclick="add_channel_dialog()" value="Добавить канал"/></td>
-  </tr>
-</table>
 <div id="channel-edit-form" title="Добавить канал">
   <form action="{php_self}" id="channel-edit-form-f" >
     
@@ -83,6 +78,12 @@
 					$("#channels_header").html('Каналы');
 				}
 			});
+			
+			if('{show_add_dialog}' == 'Y')
+			{
+				add_channel_dialog();
+			}
+			
 		} );
 		
 		$("#channel-edit-form").dialog(
@@ -141,5 +142,7 @@
 				   }  
 				});
 		}
+		
+		
 		
 </script> 

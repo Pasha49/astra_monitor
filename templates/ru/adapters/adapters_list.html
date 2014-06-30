@@ -11,11 +11,6 @@
   </thead>
   {list}
 </table>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><input type="button" onclick="add_adapter_dialog()" value="Добавить адаптер"/></td>
-  </tr>
-</table>
 <div id="adapter-edit-form" title="DVB-Адаптер">
   <form action="{php_self}" id="adapter-edit-form-f" >
     <label for='name'>Название:</label>
@@ -28,7 +23,7 @@
         <td>Budget:</td>
       </tr>
       <tr>
-        <td><select name="type" id="type" class="select ui-widget-content ui-corner-all" onchange="show_dvb_type_table()" style="height: 23px">
+        <td><select name="type" id="type" class="selectpicker" onchange="show_dvb_type_table()" style="height: 23px">
             <option>S</option>
             <option>S2</option>
             <option>T</option>
@@ -140,8 +135,8 @@
     </table>
     <table width="100%" border="0" cellspacing="2" cellpadding="0">
       <tr>
-        <td>Убрать SDT</td>
-        <td>Убрать EIT</td>
+        <td >Убрать SDT</td>
+        <td >Убрать EIT</td>
       </tr>
       <tr>
         <td><input type="checkbox" name="no_sdt" id="no_sdt" /></td>
@@ -209,7 +204,7 @@
           </select></td>
       </tr>
       <tr>
-        <td>Буфер DVB (блоков по 4К)</td>
+        <td>Буфер DVB (4К блоков)</td>
         <td><input name='buffer_size' id='buffer_size' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
       </tr>
     </table>
@@ -257,13 +252,19 @@
 					$("#adapters_header").html('DVB-Адаптеры');
 				}
 			});
+			
+			if('{show_add_dialog}' == 'Y')
+			{
+				add_adapter_dialog();
+			}
+			
 		} );
 		
 		$("#adapter-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 570,
-			width: 300,
+			height: 600,
+			width: 310,
 			modal: true,
 			open: function () {
 				$("#adapter-edit-form #action").val("edit_adapter");
@@ -348,7 +349,7 @@
 				$("#adapter-edit-form #lof1").val("9750");
 				$("#adapter-edit-form #lof2").val("10600");
 				$("#adapter-edit-form #slof").val("11700");
-
+				
 				show_dvb_type_table();
 		}
 		
@@ -369,5 +370,7 @@
 				
 				show_dvb_type_table();
 		}
+		
+		
 
 </script>

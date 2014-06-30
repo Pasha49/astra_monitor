@@ -39,6 +39,15 @@
                   $num++;  
                   $channel['num'] = $num;
                   
+                  
+                  $channel['onair_bgcolor'] = '';
+                  $channel['scrambled_bgcolor'] = '';
+                  $channel['bitrate_bgcolor'] = '';
+                  $channel['cc_error_bgcolor'] = '';
+                  $channel['pes_error_bgcolor'] = '';
+                  $channel['last_update_bgcolor'] = '';
+
+                  
                   if ($channel['bitrate'] < 100 ){
                       $channel['bitrate_bgcolor'] = '#FDD';
                   }
@@ -101,6 +110,13 @@
                   $channel['input'] = make_input_url_short($channel['input_id']);
                                     
                   $channels['list'] .= template_parse('channels/channel.html',$channel);
+          }
+         
+          if(isset($data['show_add_dialog']))
+          {
+              $channels['show_add_dialog'] = 'Y';
+          }else{
+              $channels['show_add_dialog'] = '';
           }
          
           $data['page'] = template_parse('channels/channels_list.html',$channels);

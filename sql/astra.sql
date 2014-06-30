@@ -197,6 +197,7 @@ CREATE TABLE `input` (
   `cc_error` int(11) unsigned NOT NULL DEFAULT '0',
   `pes_error` int(11) unsigned NOT NULL DEFAULT '0',
   `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `no_analyze` enum('true','false') NOT NULL DEFAULT 'false',
   PRIMARY KEY (`input_id`),
   KEY `channel_newcamd_fk` (`channel_id`),
   CONSTRAINT `channel_input_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -364,4 +365,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-04-18 13:13:19
+-- Dump completed on 2014-06-30 11:37:48

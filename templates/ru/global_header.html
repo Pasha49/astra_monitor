@@ -1,11 +1,62 @@
-<table width="100%" ellspacing="0" cellpadding="4" style="border: 1px solid black">
-  <tr>
-    <td align="center"><a href="{php_self}?plugin=channels">Каналы</a></td>
-    <td align="center"><a href="{php_self}?plugin=adapters">DVB-Адаптеры</a></td>
-    <td align="center"><a href="{php_self}?plugin=camservers">CAM-Серверы</a></td>
-    <td align="center"><a href="{php_self}?plugin=astras">Astra</a></td>
-    <td align="center"><a href="{php_self}?plugin=playlist">Плейлист</a></td>
-    <td align="center"><a href="{php_self}?plugin=users">Пользователи</a></td>
-  </tr>
-</table>
+<div id="main-menu" style="width: 1300px">
+         <ul style="width: 1300px">
+            <li ><a href="{php_self}?plugin=channels" data-dropdown="#channels_dropdown">Каналы</a></li>
+            <li><a href="{php_self}?plugin=adapters" data-dropdown="#adapters_dropdown">DVB-Адаптеры</a></li>
+            <li><a href="{php_self}?plugin=camservers" data-dropdown="#camservers_dropdown">CAM-Серверы</a></li>
+            <li><a href="{php_self}?plugin=astras" data-dropdown="#astras_dropdown">Astra</a></li>
+            <li><a href="{php_self}?plugin=playlist" data-dropdown="#playlist_dropdown">Плейлист</a></li>
+            <li><a href="{php_self}?plugin=users" data-dropdown="#users_dropdown">Пользователи</a></li>
+          </ul>
+</div>
 
+<div id="channels_dropdown" class="dropdown dropdown-tip has-icons">
+    <ul class="dropdown-menu">
+        <li class="list"><a href="{php_self}?plugin=channels">Список каналов</a></li>
+        <li class="add"><a href="" onClick="return show_add_dialog('add_channel_dialog','{php_self}?plugin=channels&show_add_dialog=Y')">Добавить канал</a></li>
+    </ul>
+</div>
+
+<div id="adapters_dropdown" class="dropdown dropdown-tip has-icons">
+    <ul class="dropdown-menu">
+        <li class="list"><a href="{php_self}?plugin=adapters">Список DVB-Адаптеров</a></li>
+        <li class="add"><a href="" onClick="return show_add_dialog('add_adapter_dialog','{php_self}?plugin=adapters&show_add_dialog=Y')">Добавить DVB-Адаптер</a></li>
+    </ul>
+</div>
+
+<div id="camservers_dropdown" class="dropdown dropdown-tip has-icons">
+    <ul class="dropdown-menu">
+        <li class="list"><a href="{php_self}?plugin=camservers">Список CAM-Серверов</a></li>
+        <li class="add"><a href="" onClick="return show_add_dialog('add_camserver_dialog','{php_self}?plugin=camservers&show_add_dialog=Y')">Добавить CAM-Сервер</a></li>
+    </ul>
+</div>
+
+<div id="astras_dropdown" class="dropdown dropdown-tip has-icons">
+    <ul class="dropdown-menu">
+        <li class="list"><a href="{php_self}?plugin=astras">Список экземпяров ASTRA</a></li>
+        <li class="add"><a href="" onClick="return show_add_dialog('add_astra_dialog','{php_self}?plugin=astras&show_add_dialog=Y')">Добавить экземпяр ASTRA</a></li>
+    </ul>
+</div>
+
+<div id="users_dropdown" class="dropdown dropdown-tip has-icons">
+    <ul class="dropdown-menu">
+        <li class="list"><a href="{php_self}?plugin=users">Список пользователей</a></li>
+        <li class="add"><a href="" onClick="return show_add_dialog('add_user_dialog','{php_self}?plugin=users&show_add_dialog=Y')">Добавить пользователя</a></li>
+    </ul>
+</div>
+
+<script type="text/javascript">
+function show_add_dialog(dialog_function,url)
+{
+	if ($.isFunction(window[dialog_function])) {
+		window[dialog_function]();
+	}else{
+		$(location).attr('href',url);
+	}
+	return false;
+}
+
+$(document).ready(function (){
+	$("input:text").addClass("ui-corner-all text ui-widget-content");
+});
+	
+</script>

@@ -21,6 +21,13 @@
               $camservers['list'] .= template_parse('camservers/server.html',$server);
           }
           
+          if(isset($data['show_add_dialog']))
+          {
+               $camservers['show_add_dialog'] = 'Y';
+          }else{
+               $camservers['show_add_dialog'] = '';
+          }
+          
           $data['page'] = template_parse('camservers/servers_list.html',$camservers);
   }
   

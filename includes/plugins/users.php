@@ -19,6 +19,12 @@
               
               $users['list'] .= template_parse('users/user.html',$user);
           }
+          if(isset($data['show_add_dialog']))
+          {
+               $users['show_add_dialog'] = 'Y';
+          }else{
+               $users['show_add_dialog'] = '';
+          }
           
           $data['page'] = template_parse('users/users_list.html',$users);
   }

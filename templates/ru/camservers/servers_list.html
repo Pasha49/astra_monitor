@@ -16,11 +16,6 @@
   </thead>
   {list}
 </table>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td align="center"><input type="button" onclick="add_camserver_dialog()" value="Добавить сервер"/></td>
-  </tr>
-</table>
 <div id="camserver-edit-form" title="Параметры сервера">
   <form id="camserver-edit-form-f" >
     <fieldset>
@@ -73,6 +68,12 @@
 					$("#camservers_header").html('CAM-Серверы');
 				}
 			});
+			
+			if('{show_add_dialog}' == 'Y')
+			{
+				add_camserver_dialog();
+			}
+			
 		} );
 		
 		$("#camserver-edit-form").dialog(
@@ -119,5 +120,6 @@
 				$("#camserver-edit-form").dialog( "open" );
 				$("#camserver-edit-form #action").val("add_server");
 		}
+
 		
 </script> 

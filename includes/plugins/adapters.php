@@ -20,7 +20,12 @@
               
               $adapters['list'] .= template_parse('adapters/adapter.html',$adapter);
           }
-          
+          if(isset($data['show_add_dialog']))
+          {
+              $adapters['show_add_dialog'] = 'Y';
+          }else{
+              $adapters['show_add_dialog'] = '';
+          }
           $data['page'] = template_parse('adapters/adapters_list.html',$adapters);
   }
   
