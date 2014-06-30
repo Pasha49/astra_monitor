@@ -100,6 +100,7 @@ CREATE TABLE `dvb_input` (
   `tone` enum('true','false') NOT NULL DEFAULT 'false' COMMENT 'S/S2',
   `rolloff` enum('35','20','25','AUTO') DEFAULT NULL COMMENT 'S2',
   `bandwidth` enum('8mhz','7mhz','6mhz','AUTO') DEFAULT NULL COMMENT 'T/T2',
+  `stream_id` int(11) unsigned DEFAULT NULL COMMENT 'T2',
   `guardinterval` enum('1/32','1/16','1/8','1/4','AUTO') DEFAULT NULL COMMENT 'T/T2',
   `transmitmode` enum('2K','8K','AUTO','4K') DEFAULT NULL COMMENT 'T/T2',
   `hierarchy` enum('NONE','1','2','4','AUTO') DEFAULT NULL COMMENT 'T/T2',
@@ -365,4 +366,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-06-30 11:38:27
+-- Dump completed on 2014-06-30 21:20:25

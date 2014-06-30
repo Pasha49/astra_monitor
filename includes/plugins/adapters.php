@@ -142,6 +142,7 @@
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
                                        bandwidth = '".$query->escape($data['bandwidth'])."',
+									   stream_id = '".$query->escape($data['stream_id'])."',
                                        guardinterval = '".$query->escape($data['guardinterval'])."',
                                        transmitmode = '".$query->escape($data['transmitmode'])."',
                                        hierarchy = '".$query->escape($data['hierarchy'])."'");
@@ -286,6 +287,7 @@
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
+										   stream_id = '".$query->escape($data['stream_id'])."',
                                            guardinterval = '".$query->escape($data['guardinterval'])."',
                                            transmitmode = '".$query->escape($data['transmitmode'])."',
                                            hierarchy = '".$query->escape($data['hierarchy'])."' where dvb_input_id=".intval($data['dvb_input_id']));
