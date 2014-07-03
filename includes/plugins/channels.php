@@ -20,7 +20,7 @@
           
           $query = new db_query();
           $query->result("select channel.`name` as channel_name, channel.channel_id as chid, astra_instance.name as astra_name, enable, event, astra_id, input.*, dvb_input.name,  output.output_id,
-                                TIME_TO_SEC(timediff(now(),last_update)) as last_update_period
+                                TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period
                                 from channel
                                 left join astra_instance using(astra_id)
                                 left join output using(channel_id)
@@ -30,7 +30,6 @@
                                 ");
           
           $num = 0;
-          
           $channels = Array();
           $channels['list'] = '';
           

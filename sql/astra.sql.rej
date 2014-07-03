@@ -1,0 +1,10 @@
+--- sql/astra.sql
++++ sql/astra.sql
+@@ -100,6 +100,7 @@
+   `tone` enum('true','false') NOT NULL DEFAULT 'false' COMMENT 'S/S2',
+   `rolloff` enum('35','20','25','AUTO') DEFAULT NULL COMMENT 'S2',
+   `bandwidth` enum('8mhz','7mhz','6mhz','AUTO') DEFAULT NULL COMMENT 'T/T2',
++  `stream_id` int(11) NOT NULL COMMENT 'T2',
+   `guardinterval` enum('1/32','1/16','1/8','1/4','AUTO') DEFAULT NULL COMMENT 'T/T2',
+   `transmitmode` enum('2K','8K','AUTO','4K') DEFAULT NULL COMMENT 'T/T2',
+   `hierarchy` enum('NONE','1','2','4','AUTO') DEFAULT NULL COMMENT 'T/T2',

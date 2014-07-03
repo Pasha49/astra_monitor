@@ -97,7 +97,7 @@ function make_output_url_short($output_id){
                 $input="file://".$input_cfg['path'];
                 if ($input_cfg['loop'] == 'true')
                 {
-                    $input = $input.$separator.'lock';
+                    $input = $input.$separator.'loop';
                     $separator = '&';
                 }
                 if ($input_cfg['lock'])

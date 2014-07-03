@@ -53,6 +53,7 @@
     {
             unset($dvb);
             $dvb['id'] = 'dvb_'.$cfg_data['dvb_input_id'];
+			$dvb['event'] = true;
             $dvb['adapter'] = $cfg_data['adapter'];
             if ($cfg_data['device']) $dvb['device'] = $cfg_data['device'];
             $dvb['type'] = $cfg_data['type'];
@@ -86,6 +87,7 @@
                     if($cfg_data['guardinterval'] ) $dvb['guardinterval'] = $cfg_data['guardinterval'];
                     if($cfg_data['transmitmode'] ) $dvb['transmitmode'] = $cfg_data['transmitmode'];
                     if($cfg_data['hierarchy'] ) $dvb['hierarchy'] = $cfg_data['hierarchy'];
+					if($cfg_data['stream_id']>0 ) $dvb['stream_id'] = $cfg_data['stream_id'];
                     break;
                 case 'T2':
                     $dvb['frequency'] = $cfg_data['frequency'];

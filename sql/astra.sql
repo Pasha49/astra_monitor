@@ -108,6 +108,12 @@ CREATE TABLE `dvb_input` (
   `no_eit` enum('true','false') NOT NULL DEFAULT 'false',
   `pass_sdt` enum('true','false') NOT NULL DEFAULT 'false',
   `pass_eit` enum('true','false') NOT NULL DEFAULT 'false',
+  `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'monitoring',
+  `status` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
+  `signal` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
+  `snr` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
+  `ber` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
+  `unc` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
   PRIMARY KEY (`dvb_input_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -366,4 +372,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-06-30 21:20:25
+-- Dump completed on 2014-07-03 14:52:17

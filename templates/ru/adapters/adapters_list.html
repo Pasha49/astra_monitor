@@ -6,6 +6,16 @@
       <th >Тип</th>
       <th >Адаптер</th>
       <th >Устройство</th>
+	  <th >Signal</th>
+	  <th >Carrier</th>
+	  <th >FEC</th>
+	  <th >Sync</th>
+	  <th >Lock</th>
+	  <th >Сигнал</th>
+	  <th >SNR</th>
+	  <th >BER</th>
+	  <th >UNC</th>
+	  <th >Обновлено</th>
       <th >&nbsp;</th>
     </tr>
   </thead>
@@ -245,8 +255,8 @@
 				"sDom": '<"H"<"#adapters_header"lfr>lfr>t<"F"ip><"clear">',
 				"aoColumnDefs": [
 					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sWidth": "80px", "aTargets": [ 5 ] },
-					  { 'bSortable': false, 'aTargets': [ 5 ] }
+					  { "sWidth": "80px", "aTargets": [ 15 ] },
+					  { 'bSortable': false, 'aTargets': [ 15 ] }
 				],
 				"fnInitComplete": function(oSettings, json) {
 					$("#adapters_header").html('DVB-Адаптеры');
@@ -263,8 +273,8 @@
 		$("#adapter-edit-form").dialog(
 		{
 			autoOpen: false,
-			height: 600,
-			width: 310,
+			height: 610,
+			width: 610,
 			modal: true,
 			open: function () {
 				$("#adapter-edit-form #action").val("edit_adapter");

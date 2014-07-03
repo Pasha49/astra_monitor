@@ -4,6 +4,16 @@
     <td >{type}</td>
     <td >{adapter}</td>
     <td >{device}</td>
+	<td >{status_sig}</td>
+	<td >{status_carr}</td>
+	<td >{status_fec}</td>
+	<td >{status_sync}</td>
+	<td >{status_lock}</td>
+	<td >{signal}%</td>
+	<td >{snr}%</td>
+	<td style="background-color: {ber_bgcolor};">{ber}</td>
+	<td style="background-color: {unc_bgcolor};">{unc}</td>
+	<td style="background-color: {last_update_bgcolor};">{last_update}</td>
     <td >
         <a href="#" onclick='edit_adapter_dialog({dvb_input_id});
                                 return false;'><img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/cog.png" alt="Редактировать" title="Редактировать"></a>
