@@ -1,4 +1,4 @@
-<table width="100%" border="0" cellspacing="0" id="adapters" >
+<table width="100%" border="0" cellspacing="0" id="adapters" class="display compact nowrap">
   <thead>
     <tr>
       <th >ID</th>
@@ -6,169 +6,170 @@
       <th >Тип</th>
       <th >Адаптер</th>
       <th >Устройство</th>
-	  <th >Signal</th>
-	  <th >Carrier</th>
-	  <th >FEC</th>
-	  <th >Sync</th>
-	  <th >Lock</th>
-	  <th >Сигнал</th>
-	  <th >SNR</th>
-	  <th >BER</th>
-	  <th >UNC</th>
-	  <th >Обновлено</th>
+      <th >Signal</th>
+      <th >Carrier</th>
+      <th >FEC</th>
+      <th >Sync</th>
+      <th >Lock</th>
+      <th >Сигнал</th>
+      <th >SNR</th>
+      <th >BER</th>
+      <th >UNC</th>
+      <th >Обновлено</th>
       <th >&nbsp;</th>
     </tr>
   </thead>
   {list}
 </table>
-<div id="adapter-edit-form" title="DVB-Адаптер">
-  <form action="{php_self}" id="adapter-edit-form-f" >
-    <label for='name'>Название:</label>
-    <input name='name' id='name' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <table width="100%" border="0" cellspacing="2" cellpadding="0">
-      <tr>
-        <td>Тип:</td>
-        <td>Адаптер:</td>
-        <td>Устр:</td>
-        <td>Budget:</td>
-      </tr>
-      <tr>
-        <td><select name="type" id="type" class="selectpicker" onchange="show_dvb_type_table()" style="height: 23px">
-            <option>S</option>
-            <option>S2</option>
-            <option>T</option>
-            <option>T2</option>
-            <option>C</option>
-            <option>ASI</option>
-          </select></td>
-        <td><input name='adapter' id='adapter' type="text" maxlength="50" class="text ui-widget-content ui-corner-all" value='0'></td>
-        <td><input name='device' id='device' type="text" maxlength="50" class="text ui-widget-content ui-corner-all" value='0'></td>
-        <td><input type="checkbox" name="budget" id="budget" //></td>
-      </tr>
-    </table>
-    <label for='mac'>Mac:</label>
-    <input name='mac' id='mac' type="text" maxlength="50" class="text ui-widget-content ui-corner-all">
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="dvbs">
-      <tr>
-        <td>Частота:</td>
-        <td>Поляр.:</td>
-        <td>Симв.ск.:</td>
-      </tr>
-      <tr>
-        <td><input name='frequency' id='frequency' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><select name="polarization" id="polarization" onChange="set_lnb(this.value)" class="select ui-widget-content ui-corner-all" style="height: 23px;">
-            <option>H</option>
-            <option>V</option>
-            <option>R</option>
-            <option>L</option>
-          </select></td>
-        <td><input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-      </tr>
-      <tr>
-        <td>lof1</td>
-        <td>lof2</td>
-        <td>slof</td>
-      </tr>
-      <tr>
-        <td><input name='lof1' id='lof1' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><input name='lof2' id='lof2' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><input name='slof' id='slof' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-      </tr>
-      <tr>
-        <td>Питание LNB</td>
-        <td>Тон 22кГц</td>
-        <td>DiSEqC</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="lnb_sharing" id="lnb_sharing" /></td>
-        <td><input type="checkbox" name="tone" id="tone" /></td>
-        <td><input name='diseqc' id='diseqc' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-      </tr>
-    </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="dvbc" style="display: none;">
-      <tr>
-        <td>Частота:</td>
-        <td>Симв.ск.:</td>
-      </tr>
-      <tr>
-        <td><input name='frequency' id='frequency' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-      </tr>
-    </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0" id="dvbt" style="display: none">
-      <tr>
-        <td>Частота:</td>
-        <td>Полоса:</td>
-		<td>Stream ID:</td>
-      </tr>
-      <tr>
-        <td><input name='frequency' id='frequency' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-        <td><select name='bandwidth' id='bandwidth' class="select ui-widget-content ui-corner-all" style="height: 23px;">
-            <option></option>
-            <option>AUTO</option>
-            <option>8mhz</option>
-            <option>7mhz</option>
-            <option>6mhz</option>
-          </select></td>
-        <td><input name='stream_id' id='stream_id' type="text" maxlength="10" class="ui-widget-content ui-corner-all" style="height: 23px; width: 30px;"></td>
-      </tr>
-      <tr>
-        <td>Защ. интервал</td>
-        <td>Размер БПФ</td>
-        <td>Иерархия</td>
-      </tr>
-      <tr>
-        <td><select name='guardinterval' id='guardinterval' class="select ui-widget-content ui-corner-all" style="height: 23px;">
-            <option></option>
-            <option>AUTO</option>
-            <option>1/4</option>
-            <option>1/8</option>
-            <option>1/16</option>
-            <option>1/32</option>
-          </select></td>
-        <td><select name='transmitmode' id='transmitmode' class="select ui-widget-content ui-corner-all" style="height: 23px;">
-            <option></option>
-            <option>AUTO</option>
-            <option>2K</option>
-            <option>4K</option>
-            <option>8Л</option>
-          </select></td>
-        <td><select name='hierarchy' id='hierarchy' class="select ui-widget-content ui-corner-all" style="height: 23px;">
-            <option></option>
-            <option>NONE</option>
-            <option>AUTO</option>
-            <option>1</option>
-            <option>2</option>
-            <option>4</option>
-          </select></td>
-      </tr>
-    </table>
-    <table width="100%" border="0" cellspacing="2" cellpadding="0">
-      <tr>
-        <td >Убрать SDT</td>
-        <td >Убрать EIT</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="no_sdt" id="no_sdt" /></td>
-        <td><input type="checkbox" name="no_eit" id="no_eit" /></td>
-      </tr>
-      
-      <tr>
-        <td>Полный SDT</td>
-        <td>Полный EIT</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="no_sdt" id="pass_sdt" /></td>
-        <td><input type="checkbox" name="no_eit" id="pass_eit" /></td>
-      </tr>
-
-      
-      <tr>
-        <td>Модуляция:</td>
-        <td>FEC:</td>
-      </tr>
-      <tr>
-        <td><select name='modulation' id='modulation' class="select ui-widget-content ui-corner-all" style="height: 23px;">
+<div id="adapter-edit-form" class="uk-modal">
+  <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
+    <form action="{php_self}" id="adapter-edit-form-f" class="uk-form">
+      <fieldset data-uk-margin  >
+        <legend>Параметры DVB-Адаптера</legend>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='name' class="uk-form-label">Название:</label>
+            <input name='name' id='name' type="text" maxlength="50" class="uk-form-small uk-form-width-medium" >
+            <label class="uk-form-label" for="name">Мониторинг:</label>
+            <input type="checkbox" name="event" id="event" {event_checked}>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='type' class="uk-form-label">Тип:</label>
+            <select name="type" id="type" class="selectpicker" onchange="show_dvb_type_table()" style="height: 23px">
+              <option>S</option>
+              <option>S2</option>
+              <option>T</option>
+              <option>T2</option>
+              <option>C</option>
+              <option>ASI</option>
+            </select>
+            <label for='adapter' class="uk-form-label">Адаптер:</label>
+            <input name='adapter' id='adapter' type="number" min="0" max="99"  value='0' class="uk-form-width-mini uk-form-small">
+            <label for='device' class="uk-form-label">Устройство:</label>
+            <input name='device' id='device' type="number" min="0" max="99"  value='0' class="uk-form-width-mini uk-form-small">
+            <label for='mac' class="uk-form-label">Mac:</label>
+            <input name='mac' id='mac' type="text" maxlength="50" class="uk-form-small">
+            <label for='budget' class="uk-form-label">Budget:</label>
+            <input type="checkbox" name="budget" id="budget" />
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-uk-margin  id="dvbs">
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='frequency' class="uk-form-label">Частота:</label>
+            <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
+            <label for='polarization' class="uk-form-label">Поляризация:</label>
+            <select name="polarization" id="polarization" onChange="set_lnb(this.value)" class="uk-form-small" >
+              <option>H</option>
+              <option>V</option>
+              <option>R</option>
+              <option>L</option>
+            </select>
+            <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+            <input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="uk-form-small">
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='lof1' class="uk-form-label">lof1:</label>
+            <input name='lof1' id='lof1' type="text" maxlength="10" class="uk-form-small">
+            <label for='lof2' class="uk-form-label">lof2:</label>
+            <input name='lof2' id='lof2' type="text" maxlength="10" class="uk-form-small">
+            <label for='slof' class="uk-form-label">slof:</label>
+            <input name='slof' id='slof' type="text" maxlength="10" class="uk-form-small">
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='lnb_sharing' class="uk-form-label">Питание LNB:</label>
+            <input type="checkbox" name="lnb_sharing" id="lnb_sharing" class=" uk-form-small" />
+            <label for='tone' class="uk-form-label">Тон 22кГц:</label>
+            <input type="checkbox" name="tone" id="tone" class=" uk-form-small" />
+            <label for='diseqc' class="uk-form-label">DiSEqC:</label>
+            <input name='diseqc' id='diseqc' type="number" min="0" max="99" maxlength="10" class="uk-form-width-mini uk-form-small">
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-uk-margin  id="dvbc">
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='frequency' class="uk-form-label">Частота:</label>
+            <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
+            <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+            <input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="uk-form-small">
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-uk-margin  id="dvbt">
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='frequency' class="uk-form-label">Частота:</label>
+            <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
+            <label for='bandwidth' class="uk-form-label">Полоса:</label>
+            <select name='bandwidth' id='bandwidth' class="uk-form-small">
+              <option></option>
+              <option>AUTO</option>
+              <option>8mhz</option>
+              <option>7mhz</option>
+              <option>6mhz</option>
+            </select>
+            <label for='stream_id' class="uk-form-label">ID Потока:</label>
+            <input name='stream_id' id='stream_id' type="text" maxlength="10" class="uk-form-small">
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='guardinterval' class="uk-form-label">Защ. интервал:</label>
+            <select name='guardinterval' id='guardinterval' class="uk-form-small">
+              <option></option>
+              <option>AUTO</option>
+              <option>1/4</option>
+              <option>1/8</option>
+              <option>1/16</option>
+              <option>1/32</option>
+            </select>
+            <label for='transmitmode' class="uk-form-label">Размер БПФ:</label>
+            <select name='transmitmode' id='transmitmode' class="uk-form-small">
+              <option></option>
+              <option>AUTO</option>
+              <option>2K</option>
+              <option>4K</option>
+              <option>8Л</option>
+            </select>
+            <label for='hierarchy' class="uk-form-label">Иерархия:</label>
+            <select name='hierarchy' id='hierarchy' class="uk-form-small">
+              <option></option>
+              <option>NONE</option>
+              <option>AUTO</option>
+              <option>1</option>
+              <option>2</option>
+              <option>4</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-uk-margin >
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <label for='no_sdt' class="uk-form-label">Убрать SDT</label>
+            <input type="checkbox" name="no_sdt" id="no_sdt" />
+            <label for='no_eit' class="uk-form-label">Убрать EIT</label>
+            <input type="checkbox" name="no_eit" id="no_eit" />
+            <label for='pass_sdt' class="uk-form-label">Полный SDT</label>
+            <input type="checkbox" name="pass_sdt" id="pass_sdt" />
+            <label for='pass_eit' class="uk-form-label">Полный EIT</label>
+            <input type="checkbox" name="pass_eit" id="pass_eit" />
+          </div>
+        </div>
+      </fieldset>
+      <fieldset data-uk-margin class="uk-form-horizontal">
+      <div class="uk-form-row">
+        <label for='modulation' class="uk-form-label">Модуляция:</label>
+        <div class="uk-form-controls">
+          <select name='modulation' id='modulation' class="uk-form-small">
             <option></option>
             <option>AUTO</option>
             <option>NONE</option>
@@ -196,8 +197,13 @@
             <option>APSK16</option>
             <option>APSK32</option>
             <option>DQPSK</option>
-          </select></td>
-        <td><select name='fec' id='fec' class="select ui-widget-content ui-corner-all" style="height: 23px;">
+          </select>
+        </div>
+      </div>
+      <div class="uk-form-row">
+        <label for='fec' class="uk-form-label">FEC:</label>
+        <div class="uk-form-controls">
+          <select name='fec' id='fec' class="uk-form-small">
             <option></option>
             <option>AUTO</option>
             <option>NONE</option>
@@ -211,17 +217,25 @@
             <option>8/9</option>
             <option>3/5</option>
             <option>9/10</option>
-          </select></td>
-      </tr>
-      <tr>
-        <td>Буфер DVB (4К блоков)</td>
-        <td><input name='buffer_size' id='buffer_size' type="text" maxlength="10" class="text ui-widget-content ui-corner-all"></td>
-      </tr>
-    </table>
-    <input type="hidden" name='plugin' id='plugin' value="adapters">
-    <input type="hidden" name='action' id='action' value="add_adapter">
-    <input type="hidden" name='dvb_input_id' id='dvb_input_id' value="">
-  </form>
+          </select>
+        </div>
+      </div>
+      <div class="uk-form-row">
+        <label for='buffer_size' class="uk-form-label">Буфер DVB (4К блоков):</label>
+        <div class="uk-form-controls">
+          <input name='buffer_size' id='buffer_size' type="text" maxlength="10" >
+        </div>
+      </div>
+      <div class="uk-form-row">
+        <div class="uk-form-controls">
+          <button type="submit" class="uk-button uk-button-success" id="adapter_submit_button">Добавить</button>
+          <input type="hidden" name='plugin' id='plugin' value="adapters">
+          <input type="hidden" name='action' id='action' value="add_adapter">
+          <input type="hidden" name='dvb_input_id' id='dvb_input_id' value="">
+        </div>
+      </div>
+    </form>
+  </div>
 </div>
 <script type='text/javascript'>
 	
@@ -241,26 +255,21 @@
 	
 	$(document).ready(function() {
     	$('#adapters').dataTable( {
-				"bPaginate": false,
-				"bLengthChange": false,
-				"bFilter": true,
-				"bSort": true,
-				"bInfo": false,
-				"bStateSave": true,
-				"bAutoWidth": false,
-		        "bJQueryUI": true,
-				"oLanguage": {
-                	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
+				"paging": false,
+				"lengthChange": false,
+				"searching": true,
+				"ordering": true,
+				"info": false,
+				"autoWidth": false,
+				"stateSave": true,
+				"language": {
+                	//"url": "scripts/datatables/i18n/Russian.lang"
             	},
-				"sDom": '<"H"<"#adapters_header"lfr>lfr>t<"F"ip><"clear">',
-				"aoColumnDefs": [
-					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sWidth": "80px", "aTargets": [ 15 ] },
-					  { 'bSortable': false, 'aTargets': [ 15 ] }
+				"columnDefs": [
+					  { "width": "25px", "targets": [ 0 ] },
+					  { "width": "80px", "targets": [ 15 ] },
+					  { 'sortable': false, 'targets': [ 15 ] }
 				],
-				"fnInitComplete": function(oSettings, json) {
-					$("#adapters_header").html('DVB-Адаптеры');
-				}
 			});
 			
 			if('{show_add_dialog}' == 'Y')
@@ -269,28 +278,6 @@
 			}
 			
 		} );
-		
-		$("#adapter-edit-form").dialog(
-		{
-			autoOpen: false,
-			height: 610,
-			width: 610,
-			modal: true,
-			open: function () {
-				$("#adapter-edit-form #action").val("edit_adapter");
-    		},
-			buttons: {
-				"Изменить": function()
-				{
-					$(this).dialog("close");
-					$("#adapter-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
-		});
 		
 		
 		function show_dvb_type_table()
@@ -351,23 +338,21 @@
 		
 		function add_adapter_dialog()
 		{
-				$(".ui-dialog-buttonpane button:contains(Изменить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Добавить</span>");
-				$("#adapter-edit-form").dialog( "open" );
+	
 				$("#adapter-edit-form #action").val("add_adapter");
 				$("#adapter-edit-form #lnb_sharing").prop('checked', true);;
 				$("#adapter-edit-form #lof1").val("9750");
 				$("#adapter-edit-form #lof2").val("10600");
 				$("#adapter-edit-form #slof").val("11700");
+				$('#adapter_submit_button').html('<i class="uk-icon-plus"></i> Добавить');
+				$.UIkit.modal("#adapter-edit-form").show();
 				
 				show_dvb_type_table();
 		}
 		
 		function edit_adapter_dialog(dvb_input_id)
 		{
-				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");
-				$('#dialog_box_send-button').html("<span class='ui-button-text'>Изменить</span>");
-				$("#adapter-edit-form").dialog( "open" );
+
 				$("#adapter-edit-form #action").val("edit_adapter");
 
 				$.ajax({
@@ -377,7 +362,8 @@
 					  async: false,
 					  dataType: "script"
 				});
-				
+				$('#adapter_submit_button').html('<i class="uk-icon-save"></i> Сохранить');
+				$.UIkit.modal("#adapter-edit-form").show();
 				show_dvb_type_table();
 		}
 		

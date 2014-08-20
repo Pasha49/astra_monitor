@@ -1,4 +1,4 @@
-<table width="100%" border="0" cellspacing="0" cellpadding="4" id='camservers'>
+<table width="100%" border="0" cellspacing="0" cellpadding="4" id='camservers' class="display compact nowrap">
   <thead>
     <tr>
       <th style="">#</th>
@@ -47,24 +47,24 @@
 <script type='text/javascript'>
 	$(document).ready(function() {
     	$('#camservers').dataTable( {
-				"bPaginate": false,
-				"bLengthChange": false,
-				"bFilter": true,
-				"bSort": true,
-				"bInfo": false,
-				"bAutoWidth": false,
-		        "bJQueryUI": true,
-				"bStateSave": true,
-				"oLanguage": {
-                	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
+				"paging": false,
+				"lengthChange": false,
+				"searching": true,
+				"ordering": true,
+				"info": false,
+				"autoWidth": false,
+				"stateSave": true,
+				"language": {
+                	//"url": "scripts/datatables/i18n/Russian.lang"
             	},
-				"sDom": '<"H"<"#camservers_header"lfr>lfr>t<"F"ip><"clear">',
-				"aoColumnDefs": [
-					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sType": "ip-address", "aTargets": [ 3 ] },
-					  { 'bSortable': false, 'aTargets': [ 6,7,10 ] }
+
+				"dom": '<"H"<"#camservers_header"lfr>lfr>t<"F"ip><"clear">',
+				"columnDefs": [
+					  { "width": "25px", "targets": [ 0 ] },
+					  { "type": "ip-address", "targets": [ 3 ] },
+					  { 'sortable': false, 'targets': [ 6,7,10 ] }
 				],
-				"fnInitComplete": function(oSettings, json) {
+				"initComplete": function(oSettings, json) {
 					$("#camservers_header").html('CAM-Серверы');
 				}
 			});

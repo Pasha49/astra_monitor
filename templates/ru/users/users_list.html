@@ -1,4 +1,4 @@
-<table width="100%" border="0" cellspacing="0" id="users">
+<table width="100%" border="0" cellspacing="0" id="users" class="display compact nowrap" >
   <thead>
     <tr>
       <th >#</th>
@@ -22,25 +22,20 @@
 <script type='text/javascript'>
 	$(document).ready(function() {
     	$('#users').dataTable( {
-				"bPaginate": false,
-				"bLengthChange": false,
-				"bFilter": true,
-				"bSort": true,
-				"bInfo": false,
-				"bAutoWidth": false,
-		        "bJQueryUI": true,
-				"oLanguage": {
-                	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
+				"paging": false,
+				"lengthChange": false,
+				"searching": true,
+				"ordering": true,
+				"info": false,
+				"autoWidth": false,
+				"language": {
+                	//"url": "scripts/datatables/i18n/Russian.lang"
             	},
-				"sDom": '<"H"<"#users_header"lfr>lfr>t<"F"ip><"clear">',
-				"aoColumnDefs": [
-					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sWidth": "80px", "aTargets": [ 2 ] },
-					  { 'bSortable': false, 'aTargets': [ 2 ] }
+				"columnDefs": [
+					  { "width": "25px", "targets": [ 0 ] },
+					  { "width": "80px", "targets": [ 2 ] },
+					  { 'sortable': false, 'targets': [ 2 ] }
 				],
-				"fnInitComplete": function(oSettings, json) {
-					$("#users_header").html('Пользователи');
-				}
 			});
 			
 			if('{show_add_dialog}' == 'Y')
@@ -50,28 +45,7 @@
 			
 		} );
 		
-		$("#user-edit-form").dialog(
-		{
-			autoOpen: false,
-			height: 230,
-			width: 300,
-			modal: true,
-			open: function () {
-				$("#user-edit-form #action").val("edit_user");
-    		},
-			buttons: {
-				"Изменить": function()
-				{
-					$(this).dialog("close");
-					$("#user-edit-form-f").submit();
-				},
-				"Отмена": function()
-				{
-					$(this).dialog("close");
-				}
-			},
-		});
-
+		
 		function edit_user_dialog()
 		{		
 				$(".ui-dialog-buttonpane button:contains(Добавить)").attr("id","dialog_box_send-button");

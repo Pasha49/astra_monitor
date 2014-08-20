@@ -19,7 +19,7 @@
           global $data, $lang;
           
           $query = new db_query();
-          $query->result("select channel.`name` as channel_name, channel.channel_id as chid, astra_instance.name as astra_name, enable, event, astra_id, input.*, dvb_input.name,  output.output_id,
+          $query->result("select channel.`name` as channel_name, channel.channel_id as chid, astra_instance.name as astra_name, enable, channel.event, astra_id, input.*, dvb_input.name,  output.output_id,
                                 TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period
                                 from channel
                                 left join astra_instance using(astra_id)
@@ -227,6 +227,8 @@
  function plugin_channels_get_inputs() {
           global $data;
           $query = new db_query();
+
+         $json['data'] = array();
           
           if (intval($data['channel_id']))
           {
@@ -236,11 +238,19 @@
                while(is_array($input = $query->fetch_assoc())) 
                {
                    $input['url'] = make_input_url($input['input_id']);
-                   htmlspecialchars_array($input);
-                   echo template_parse("channels/input_line.html", $input);
+                   //htmlspecialchars_array($input);
+                   //echo json_encode($input, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+                   unset($tmp);
+                   $tmp[] = $input['priority'];
+                   $tmp[] = $input['url'];
+                   $tmp[] = template_parse("channels/input_line.html", $input);
+                   
+                   $json['data'][] = $tmp;
+                   //echo template_parse("channels/input_line.html", $input);
                }
                      
           }
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
           exit;
           
  }
@@ -262,6 +272,7 @@
  function plugin_channels_get_maps() {
           global $data;
           $query = new db_query();
+          $json['data'] = array();
           
           if (intval($data['channel_id']))
           {
@@ -270,10 +281,16 @@
                 
                while(is_array($map = $query->fetch_assoc())) 
                {
-                   htmlspecialchars_array($map);
-                   echo template_parse("channels/map_line.html", $map);
+                   unset($tmp);
+                   $tmp[] = $map['input_pid'];
+                   $tmp[] = $map['output_pid'];
+                   $tmp[] = '';
+                   $tmp[] = template_parse("channels/map_line.html", $map);
+                   
+                   $json['data'][] = $tmp;
                }
           }
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
           exit;
  }
  
@@ -344,6 +361,7 @@
  function plugin_channels_get_filters() {
           global $data;
           $query = new db_query();
+          $json['data'] = array();
           
           if (intval($data['channel_id']))
           {
@@ -382,6 +400,7 @@
    function plugin_channels_get_outputs() {
           global $data;
           $query = new db_query();
+          $json['data'] = array();
           
           if (intval($data['channel_id']))
           {
@@ -391,11 +410,17 @@
                while(is_array($output = $query->fetch_assoc())) 
                {
                    $output['url'] = make_output_url($output['output_id']);
-                   htmlspecialchars_array($output);
-                   echo template_parse("channels/output_line.html", $output);
+                   
+                   unset($tmp);
+                   $tmp[] = $output['url'];
+                   //$tmp[] = $output['output_pid'];
+                   $tmp[] = template_parse("channels/output_line.html", $output);
+                   
+                   $json['data'][] = $tmp;
                }
                      
           }
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
           exit;
           
  }
@@ -454,7 +479,6 @@
           {
               if ($input['cam']!='newcamd') $input['newcamd_id']='';
               if (!$input['set_pnr']) $input['set_pnr']='';
-              if (!$input['cas_pnr']) $input['cas_pnr']='';
               
               foreach($input as $key => $value )
               {
@@ -480,6 +504,7 @@
           
           $data['rtp']=isset($data['rtp'])?'true':'false';
           $data['loop']=isset($data['loop'])?'true':'false';
+          $data['no_analyze']=isset($data['no_analyze'])?'true':'false';
           
           if (intval($data['input_id']))
           {
@@ -508,6 +533,8 @@
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
+                                                    no_analyze='".$query->escape($data['no_analyze'])."',
+                                                    shift='".$query->escape($data['shift'])."',
                                                     cam='".$query->escape($data['cam'])."',
                                                     cas_data='".$query->escape($data['cas_data'])."',
                                                     newcamd_id='".intval($data['newcamd_id'])."'
@@ -521,6 +548,7 @@
           
           $data['rtp']=isset($data['rtp'])?'true':'false';
           $data['loop']=isset($data['loop'])?'true':'false';
+          $data['no_analyze']=isset($data['no_analyze'])?'true':'false';
           
           if (intval($data['channel_id']))
           {
@@ -549,6 +577,8 @@
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
+                                                    no_analyze='".$query->escape($data['no_analyze'])."',
+                                                    shift='".$query->escape($data['shift'])."',
                                                     cam='".$query->escape($data['cam'])."',
                                                     cas_data='".$query->escape($data['cas_data'])."',
                                                     newcamd_id='".intval($data['newcamd_id'])."'");
@@ -610,6 +640,7 @@
          
           $data['rtp']=isset($data['rtp'])?'true':'false';
           $data['m2ts']=isset($data['m2ts'])?'true':'false';           
+          $data['sync']=isset($data['sync'])?'true':'false';
           
           $query = new db_query();
           //$ret='alert('.intval($data['output_id']).');';
@@ -621,12 +652,9 @@
                                                 address='".$query->escape($data['address'])."', 
                                                 port='".intval($data['port'])."',
                                                 socket_size='".intval($data['socket_size'])."',
-                                                buffer_size='".intval($data['buffer_size'])."',
-                                                buffer_fill='".intval($data['buffer_fill'])."',
-                                                buffer_prefill='".intval($data['buffer_prefill'])."',
                                                 ttl='".intval($data['ttl'])."',
                                                 rtp='".$query->escape($data['rtp'])."', 
-                                                sync='".intval($data['sync'])."', 
+                                                sync='".$query->escape($data['sync'])."', 
                                                 path='".$query->escape($data['path'])."', 
                                                 m2ts='".$query->escape($data['m2ts'])."', 
                                                 biss='".$query->escape($data['biss'])."'");
@@ -638,6 +666,7 @@
           
           $data['rtp']=isset($data['rtp'])?'true':'false';
           $data['m2ts']=isset($data['m2ts'])?'true':'false';           
+          $data['sync']=isset($data['sync'])?'true':'false';
           
           if (intval($data['output_id']))
           {
@@ -651,12 +680,9 @@
                                                     address='".$query->escape($data['address'])."', 
                                                     port='".intval($data['port'])."',
                                                     socket_size='".intval($data['socket_size'])."',
-                                                    buffer_size='".intval($data['buffer_size'])."',
-                                                    buffer_fill='".intval($data['buffer_fill'])."',
-                                                    buffer_prefill='".intval($data['buffer_prefill'])."',
                                                     ttl='".intval($data['ttl'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
-                                                    sync='".intval($data['sync'])."', 
+                                                    sync='".$query->escape($data['sync'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     m2ts='".$query->escape($data['m2ts'])."', 
                                                     biss='".$query->escape($data['biss'])."'

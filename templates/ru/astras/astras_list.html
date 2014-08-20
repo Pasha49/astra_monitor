@@ -1,4 +1,4 @@
-<table width="100%" border="0" cellspacing="0" id="astras">
+<table width="100%" border="0" cellspacing="0" id="astras" class="display compact nowrap">
   <thead>
     <tr>
       <th>ID</th>
@@ -32,26 +32,21 @@
 <script type='text/javascript'>
 	$(document).ready(function() {
     	$('#astras').dataTable( {
-				"bPaginate": false,
-				"bLengthChange": false,
-				"bFilter": true,
-				"bSort": true,
-				"bInfo": false,
-				"bAutoWidth": false,
-		        "bJQueryUI": true,
-				"bStateSave": true,
-				"oLanguage": {
-                	"sUrl": "scripts/jquery/datatables/js/dataTables.russian.txt"
+				"paging": false,
+				"lengthChange": false,
+				"searching": true,
+				"ordering": true,
+				"info": false,
+				"autoWidth": false,
+				"stateSave": true,
+				"language": {
+                	//"url": "scripts/datatables/i18n/Russian.lang"
             	},
-				"sDom": '<"H"<"#astras_header"lfr>lfr>t<"F"ip><"clear">',
-				"aoColumnDefs": [
-					  { "sWidth": "25px", "aTargets": [ 0 ] },
-					  { "sWidth": "100px", "aTargets": [ 4 ] },
-					  { 'bSortable': false, 'aTargets': [ 4 ] }
+				"columnDefs": [
+					  { "width": "25px", "targets": [ 0 ] },
+					  { "width": "100px", "targets": [ 4 ] },
+					  { 'sortable': false, 'targets': [ 4 ] }
 				],
-				"fnInitComplete": function(oSettings, json) {
-					$("#astras_header").html('Экземпляры astra');
-				}
 			});
 			
 				if('{show_add_dialog}' == 'Y')

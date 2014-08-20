@@ -1,106 +1,26 @@
 <!doctype html>
+<html lang="ru" dir="ltr" class="uk-height-1-1">
 <head>
 <meta charset="utf-8">
 <title>IPTV</title>
 
-<link rel="stylesheet" href="scripts/jquery/themes/base/jquery-ui.css" type="text/css" media="all" />
+<link id="data-uikit-theme" rel="stylesheet" href="scripts/uikit/css/uikit.gradient.css">
+<link rel="stylesheet" href="scripts/uikit/css/addons/uikit.gradient.addons.css">
+
+<link rel="stylesheet" href="scripts/datatables/css/jquery.dataTables.css" type="text/css" media="all" />
+<link rel="stylesheet" href="scripts/dropdown/jquery.dropdown.css" type="text/css" media="all" />
 
 <script src="scripts/jquery/jquery-2.1.1.js" type="text/javascript"></script> 
-<script src="scripts/jquery/ui/jquery-ui.js" type="text/javascript"></script> 
-<link rel="stylesheet" href="scripts/jquery/datatables/css/jquery.dataTables_themeroller.css" type="text/css" media="all" />
-<script src="scripts/jquery/datatables/js/jquery.dataTables.js" type="text/javascript"></script>
+<script src="scripts/datatables/js/jquery.dataTables.js" type="text/javascript"></script>
 <script src="scripts/jquery/ip.sort.js" type="text/javascript"></script>
 <script src="scripts/jquery/naturalSort.js" type="text/javascript"></script>
-
-<link rel="stylesheet" href="scripts/jquery/dropdown/jquery.dropdown.css" type="text/css" media="all" />
-<script src="scripts/jquery/dropdown/jquery.dropdown.js" type="text/javascript"></script>
+<script src="scripts/uikit/js/uikit.min.js"></script>
+<script src="scripts/dropdown/jquery.dropdown.js" type="text/javascript"></script>
 
 <style type="text/css">
 body{
-	font-family: Arial, Helvetica, sans-serif;
-	font-size:12px;
-	background: #F1F1F1;
+	font-size: 12px;
 }
-
-img{
-	border: 0px;
-}
-
-a {
-	text-decoration: none;
-	color: black;
-	font-weight: bold;
-}
-
-a:hover {
-	text-decoration: underline;
-	color: black;
-	font-weight: bold;
-}
-
-
-hr {
-	padding: 0px;
-	margin: 0px;
-	border: none; /* Убираем границу для браузера Firefox */
- 	color: #999999; /* Цвет линии для браузера Internet Explorer */
-	background-color: #999999; /* Цвет линии для браузера Firefox и Opera */
- 	height: 1px; /* Толщина линии */
-}
-
-thead {
-	font-weight: bold;
-}
-
-div#camservers_header{
-    float: left;
-	font-weight: bold;
-	right: -20%;
-	position: relative;
-}
-
-div#users_header{
-    float: left;
-	font-weight: bold;
-	right: -20%;
-	position: relative;
-}
-
-div#adapters_header{
-    float: left;
-	font-weight: bold;
-	right: -20%;
-	position: relative;
-}
-
-div#astras_header{
-    float: left;
-	font-weight: bold;
-	right: -20%;
-	position: relative;
-}
-
-div#channels_header{
-    float: left;
-	font-weight: bold;
-	right: -20%;
-	position: relative;
-}
-
-div.clear{
-	min-width: 800px;
-	min-height: 10px;
-	float:left;
-}
-
-
-input.text { margin-bottom:12px; padding: .4em; }
-fieldset { padding:0; border:0; }
-
-#main-menu {
-	border: 1px solid #ccc; 
-}
-
 
 #main-menu ul
 {
@@ -116,20 +36,21 @@ fieldset { padding:0; border:0; }
 	width: 130px;
 }
 
+#main-menu a
+{
+	color: black;
+}
+
 #main-menu a:link, #main-menu a:visited
 {
 	display:block;
 	font-weight:bold;
-	background-color: #f2f2f2;
 	text-align:center;
-	padding:4px;
-	padding-top: 20px;
 	text-decoration:none;
-	height: 30px;
 }
 #main-menu a:hover, #main-menu a:active
 {
-	background-color:#7A991A;
+	text-decoration:underline;
 }
 
 .dropdown .add A { background-image: url(images/icons/add.png); }
@@ -141,15 +62,16 @@ fieldset { padding:0; border:0; }
 
 
 </head>
-<body>
+<body class="uk-height-1-1">
 
-<table width="1300" align="center" style="text-align: center; ">
-	<tr>
-	  <td align="center" >{global_header}</td>
-  </tr>
-	<tr>
-	  <td align="center" >{page}</td>
-  </tr>
-</table>
+
+<div class="uk-panel uk-width-medium-3-4 uk-margin-small-top uk-margin-small-bottom uk-container-center">
+    {global_header}
+</div>
+
+<div class="uk-panel uk-width-medium-3-4 uk-container-center">
+    {page}
+</div>
+
 </body>
 </html>

@@ -108,6 +108,7 @@ CREATE TABLE `dvb_input` (
   `no_eit` enum('true','false') NOT NULL DEFAULT 'false',
   `pass_sdt` enum('true','false') NOT NULL DEFAULT 'false',
   `pass_eit` enum('true','false') NOT NULL DEFAULT 'false',
+  `event` enum('true','false') NOT NULL DEFAULT 'true',
   `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'monitoring',
   `status` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
   `signal` int(11) NOT NULL DEFAULT '0' COMMENT 'monitoring',
@@ -193,18 +194,18 @@ CREATE TABLE `input` (
   `password` varchar(50) NOT NULL DEFAULT '',
   `pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `set_pnr` int(11) unsigned NOT NULL DEFAULT '0',
-  `cas_pnr` int(11) unsigned NOT NULL DEFAULT '0',
   `biss` varchar(16) NOT NULL DEFAULT '',
+  `shift` int(11) unsigned NOT NULL DEFAULT '0',
   `cam` enum('newcamd','biss','hardware') DEFAULT NULL,
   `cas_data` varchar(20) NOT NULL DEFAULT '',
   `newcamd_id` int(11) unsigned NOT NULL DEFAULT '0',
   `onair` enum('true','false') NOT NULL DEFAULT 'false',
+  `no_analyze` enum('true','false') NOT NULL DEFAULT 'false',
   `bitrate` int(11) unsigned NOT NULL DEFAULT '0',
   `scrambled` enum('true','false') NOT NULL DEFAULT 'false',
   `cc_error` int(11) unsigned NOT NULL DEFAULT '0',
   `pes_error` int(11) unsigned NOT NULL DEFAULT '0',
   `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `no_analyze` enum('true','false') NOT NULL DEFAULT 'false',
   PRIMARY KEY (`input_id`),
   KEY `channel_newcamd_fk` (`channel_id`),
   CONSTRAINT `channel_input_fk` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -328,12 +329,10 @@ CREATE TABLE `output` (
   `address` varchar(50) NOT NULL DEFAULT '',
   `port` int(11) unsigned NOT NULL DEFAULT '1234',
   `socket_size` int(11) unsigned NOT NULL DEFAULT '0',
-  `buffer_size` int(11) unsigned NOT NULL DEFAULT '0',
-  `buffer_fill` int(11) unsigned NOT NULL DEFAULT '0',
-  `buffer_prefill` int(11) unsigned NOT NULL DEFAULT '0',
   `ttl` int(11) unsigned NOT NULL DEFAULT '0',
   `rtp` enum('true','false') NOT NULL DEFAULT 'false',
-  `sync` int(11) unsigned NOT NULL DEFAULT '0',
+  `sync` enum('true','false') NOT NULL DEFAULT 'false',
+  `keep_active` enum('true','false') NOT NULL DEFAULT 'false',
   `path` varchar(512) NOT NULL DEFAULT '',
   `m2ts` enum('true','false') NOT NULL DEFAULT 'false',
   `biss` varchar(16) NOT NULL DEFAULT '',
@@ -372,4 +371,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-07-03 14:52:54
+-- Dump completed on 2014-08-20 17:38:51

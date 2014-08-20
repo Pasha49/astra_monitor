@@ -11,26 +11,26 @@
         $input_info['scrambled']=$input_info['scrambled']?'true':'false';
         $input_info['onair']=$input_info['onair']?'true':'false';
 
-		if ($input_info['channel_id']) {
-        $ret = $query->result("update input set
-                                      scrambled = '".$query->escape($input_info['scrambled'])."',
-                                      cc_error = '".$query->escape($input_info['cc_error'])."',
-                                      pes_error = '".$query->escape($input_info['pes_error'])."',
-                                      bitrate = '".$query->escape($input_info['bitrate'])."',
-                                      onair = '".$query->escape($input_info['onair'])."',
-                                      last_update = now()
-                                      where channel_id = '".$query->escape($input_info['channel_id'])."'
-                                      and input_id = '".$query->escape($input_info['input_id'])."'");
+		if (isset($input_info['channel_id'])) {
+                $ret = $query->result("update input set
+                                              scrambled = '".$query->escape($input_info['scrambled'])."',
+                                              cc_error = '".$query->escape($input_info['cc_error'])."',
+                                              pes_error = '".$query->escape($input_info['pes_error'])."',
+                                              bitrate = '".$query->escape($input_info['bitrate'])."',
+                                              onair = '".$query->escape($input_info['onair'])."',
+                                              last_update = now()
+                                              where channel_id = '".$query->escape($input_info['channel_id'])."'
+                                              and input_id = '".$query->escape($input_info['input_id'])."'");
 				}
 		
-		if ($input_info['dvb_id']) {
-		$dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
-        $ret_dvb = $query->result("UPDATE `dvb_input` SET  `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
-									`status` =  '".$query->escape($input_info['status'])."',
-									`signal` =  '".$query->escape($input_info['signal'])."',
-									`snr` =  '".$query->escape($input_info['snr'])."',
-									`ber` =  '".$query->escape($input_info['ber'])."',
-									`unc` =  '".$query->escape($input_info['unc'])."' WHERE  `dvb_input_id` =".$dvb_id.";");
+		if (isset($input_info['dvb_id'])) {
+		    $dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
+            $ret_dvb = $query->result("UPDATE `dvb_input` SET  `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
+									        `status` =  '".$query->escape($input_info['status'])."',
+									        `signal` =  '".$query->escape($input_info['signal'])."',
+									        `snr` =  '".$query->escape($input_info['snr'])."',
+									        `ber` =  '".$query->escape($input_info['ber'])."',
+									        `unc` =  '".$query->escape($input_info['unc'])."' WHERE  `dvb_input_id` =".$dvb_id.";");
 				}
 ?>
 

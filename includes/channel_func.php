@@ -27,6 +27,7 @@
             $input = 'http://'.$input.'/'.$input_cfg['path'];
             break;
     }
+    
     return $input;
 }
 
@@ -138,12 +139,27 @@ function make_output_url_short($output_id){
                 {
                     $input = $input_cfg['login'].':'.$input_cfg['password'].'@'.$input;
                 }
+                if ($input_cfg['sync' == 'true'])
+                {
+                    $input = $input.$separator.'sync';
+                    $separator = '&';
+                }
+                
                 if( $input_cfg['path'][0]=='/' ) $input_cfg['path'] = substr($input_cfg['path'],1);
                 $input = 'http://'.$input.'/'.$input_cfg['path'];
                 break;
         }
         $input = $input.$separator.'pnr='.$input_cfg['pnr'];
         $separator = '&';
+        
+        if($input_cfg['shift']){
+            $input = $input.$separator.'shift='.$input_cfg['shift'];
+        }
+        
+        if($input_cfg['no_analyze'] == 'true' ){
+            $input = $input.$separator.'no_analyze';
+        }
+        
         if($input_cfg['set_pnr']){
             $input = $input.$separator.'set_pnr='.$input_cfg['set_pnr'];
         }
@@ -220,21 +236,9 @@ function make_output_url_short($output_id){
             case 'http':
                 $output = $output_cfg['interface'].':'.$output_cfg['port'];
                 
-                if ($output_cfg['buffer_size'])
+                if ($output_cfg['keep_active'] == 'true')
                 {
-                    $output = $output.$separator.'buffer_size='.$output_cfg['buffer_size'];
-                    $separator = '&';
-                }
-                
-                if ($output_cfg['buffer_fill'])
-                {
-                    $output = $output.$separator.'buffer_fill='.$output_cfg['buffer_fill'];
-                    $separator = '&';
-                }
-                
-                if ($output_cfg['buffer_prefill'])
-                {
-                    $output = $output.$separator.'buffer_prefill='.$output_cfg['buffer_prefill'];
+                    $output = $output.$separator.'keep_active';
                     $separator = '&';
                 }
                 
@@ -260,8 +264,8 @@ function make_output_url_short($output_id){
             $output = $output.$separator.'biss='.$output_cfg['biss'];
         }
             
-        if($output_cfg['sync'] > 0) {
-            $output = $output.$separator.'sync='.$output_cfg['sync'];
+        if($output_cfg['sync'] == 'true' ) {
+            $output = $output.$separator.'sync';
         }
         
         return $output;        

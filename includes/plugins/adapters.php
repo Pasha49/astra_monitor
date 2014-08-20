@@ -1,9 +1,9 @@
 <?php
-	function status_img($in) {
-			  if ($in == 1) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/check.png">';}
-			  if ($in == 0) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/cross.png">';}
-			  return $img;
-			  }
+    function status_img($in) {
+              if ($in == 1) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/check.png">';}
+              if ($in == 0) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/cross.png">';}
+              return $img;
+              }
 
   function plugin_adapters_main() {
           global $data;
@@ -24,34 +24,34 @@
               $adapter['delete_display'] = $adapter['input_id']?'display: none':'';
               htmlspecialchars_array($adapter);
               
-			  //Transform to %
-			  $adapter['signal'] = round($adapter['signal']*100/65535);
-			  $adapter['snr'] = round($adapter['snr']*100/65535);
-			  
-			  //Status
-			  $status = decbin($adapter['status']);
-			  $status = substr("00000",0,5 - strlen($status)) . $status;
-			  $status = str_split($status);
-			  
-			  	 			 	  
-			  $adapter['status_sig'] = status_img($status[0]);
-			  $adapter['status_carr'] = status_img($status[1]);
-			  $adapter['status_fec'] = status_img($status[2]);
-			  $adapter['status_sync'] = status_img($status[3]);
-			  $adapter['status_lock'] = status_img($status[4]);
-			  
-			  //Colors
-			  $adapter['ber_bgcolor'] = '';
+              //Transform to %
+              $adapter['signal'] = round($adapter['signal']*100/65535);
+              $adapter['snr'] = round($adapter['snr']*100/65535);
+              
+              //Status
+              $status = decbin($adapter['status']);
+              $status = substr("00000",0,5 - strlen($status)) . $status;
+              $status = str_split($status);
+              
+                                      
+              $adapter['status_sig'] = status_img($status[4]);
+              $adapter['status_carr'] = status_img($status[3]);
+              $adapter['status_fec'] = status_img($status[2]);
+              $adapter['status_sync'] = status_img($status[1]);
+              $adapter['status_lock'] = status_img($status[0]);
+              
+              //Colors
+              $adapter['ber_bgcolor'] = '';
               $adapter['unc_bgcolor'] = '';
               $adapter['last_update_bgcolor'] = '';
-			  if ($adapter['ber']>0) {$adapter['ber_bgcolor'] = '#C4DEFF';}
-			  if ($adapter['unc']>0) {$adapter['unc_bgcolor'] = '#C4DEFF';}
-			  if ($adapter['last_update_period'] > 30*60 )
+              if ($adapter['ber']>0) {$adapter['ber_bgcolor'] = '#C4DEFF';}
+              if ($adapter['unc']>0) {$adapter['unc_bgcolor'] = '#C4DEFF';}
+              if ($adapter['last_update_period'] > 30*60 )
                   {
                       $adapter['last_update_bgcolor'] = 'red';
                   } 
-			  
-				  
+              
+                  
               $adapters['list'] .= template_parse('adapters/adapter.html',$adapter);
           }
           if(isset($data['show_add_dialog']))
@@ -156,7 +156,6 @@
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
                                        bandwidth = '".$query->escape($data['bandwidth'])."',
-									   stream_id = '".$query->escape($data['stream_id'])."',
                                        guardinterval = '".$query->escape($data['guardinterval'])."',
                                        transmitmode = '".$query->escape($data['transmitmode'])."',
                                        hierarchy = '".$query->escape($data['hierarchy'])."'");
@@ -177,7 +176,7 @@
                                        fec = '".$query->escape($data['fec'])."',
                                        frequency = '".intval($data['frequency'])."',
                                        bandwidth = '".$query->escape($data['bandwidth'])."',
-									   stream_id = '".$query->escape($data['stream_id'])."',
+                                       stream_id = '".$query->escape($data['stream_id'])."',
                                        guardinterval = '".$query->escape($data['guardinterval'])."',
                                        transmitmode = '".$query->escape($data['transmitmode'])."',
                                        hierarchy = '".$query->escape($data['hierarchy'])."'");
@@ -302,7 +301,6 @@
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
-										   stream_id = '".$query->escape($data['stream_id'])."',
                                            guardinterval = '".$query->escape($data['guardinterval'])."',
                                            transmitmode = '".$query->escape($data['transmitmode'])."',
                                            hierarchy = '".$query->escape($data['hierarchy'])."' where dvb_input_id=".intval($data['dvb_input_id']));
@@ -323,7 +321,7 @@
                                            no_sdt = '".$query->escape($data['no_sdt'])."',
                                            no_eit = '".$query->escape($data['no_eit'])."',
                                            bandwidth = '".$query->escape($data['bandwidth'])."',
-										   stream_id = '".$query->escape($data['stream_id'])."',
+                                           stream_id = '".$query->escape($data['stream_id'])."',
                                            guardinterval = '".$query->escape($data['guardinterval'])."',
                                            transmitmode = '".$query->escape($data['transmitmode'])."',
                                            hierarchy = '".$query->escape($data['hierarchy'])."' where dvb_input_id=".intval($data['dvb_input_id']));
