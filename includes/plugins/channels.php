@@ -19,6 +19,25 @@
           global $data, $lang;
           
           $query = new db_query();
+ 
+          if(isset($data['show_add_dialog']))
+          {
+              $channels['show_add_dialog'] = 'Y';
+          }else{
+              $channels['show_add_dialog'] = '';
+          }
+         
+          $channels['page_reload_time'] = PAGE_RELOAD_TIME*1000;
+          $data['page'] = template_parse('channels/channels_list.html',$channels);
+          
+          
+  }
+  
+  
+  function plugin_channels_get_channels() {
+          global $data, $lang;
+          
+          $query = new db_query();
           $query->result("select channel.`name` as channel_name, channel.channel_id as chid, astra_instance.name as astra_name, enable, channel.event, astra_id, input.*, dvb_input.name,  output.output_id,
                                 TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period
                                 from channel
@@ -37,104 +56,28 @@
           {
                   $num++;  
                   $channel['num'] = $num;
-                  
-                  
-                  $channel['onair_bgcolor'] = '';
-                  $channel['scrambled_bgcolor'] = '';
-                  $channel['bitrate_bgcolor'] = '';
-                  $channel['cc_error_bgcolor'] = '';
-                  $channel['pes_error_bgcolor'] = '';
-                  $channel['last_update_bgcolor'] = '';
-
-                  
-                  if ($channel['bitrate'] < 100 ){
-                      $channel['bitrate_bgcolor'] = '#FDD';
-                  }
-                  $channel['bitrate'] = intval($channel['bitrate'])." kBit";
-
-                  
-                  if ($channel['onair'] == 'true')
-                  {
-                      $channel['onair_title'] = $lang[LANG]['Connected'];
-                      $channel['onair_image'] = 'connect.png';
-                  }else{
-                      $channel['onair_image'] = 'disconnect.png';
-                      $channel['onair_bgcolor'] = 'yellow';
-                      
-                      if ($channel['scrambled'] == 'true' ) {
-                          $channel['onair_title'] = $lang[LANG]['No channel on the satellite, or a wrong channel number'];
-                      }else{
-                          $channel['onair_title'] = $lang[LANG]['It is Not Working'];
-                      }
-                      
-                  }
-                  
-                  if ($channel['scrambled'] == 'true' )
-                  {
-                      $channel['scrambled_title'] = $lang[LANG]['Encrypted'];
-                      $channel['scrambled_image'] = 'lock.png';
-                      $channel['scrambled_bgcolor'] = 'orange';
-                  }else{
-                      $channel['scrambled_title'] = $lang[LANG]['Unscrambled'];
-                      $channel['scrambled_image'] = 'lock_unlock.png';
-                  }
-                  
-                  if ($channel['last_update_period'] > 30*60 )
-                  {
-                      $channel['last_update_bgcolor'] = 'red';
-                  }                  
-                  
-                  if ($channel['cc_error'] > 5 )
-                  {
-                      $channel['cc_error_bgcolor'] = '#C4DEFF';
-                  }                  
-                  
-                  if ($channel['pes_error'] > 5 )
-                  {
-                      $channel['pes_error_bgcolor'] = '#C4DEFF';
-                  }
+               
                   $channel['channel_id'] = $channel['chid'];
-                  htmlspecialchars_array($channel);
+                  //htmlspecialchars_array($channel);
                   
-                  if ($channel['enable'] == 'false') {
-                     $channel['onair_bgcolor'] = '#CCCCCC';
-                     $channel['scrambled_bgcolor'] = '#CCCCCC';
-                     $channel['bitrate_bgcolor'] = '#CCCCCC';
-                     $channel['cc_error_bgcolor'] = '#CCCCCC';
-                     $channel['pes_error_bgcolor'] = '#CCCCCC';
-                     $channel['last_update_bgcolor'] = '#CCCCCC';
-                  }
-                  
+                  $channel['channel_name'] = template_parse('channels/channel_name.html',$channel);
                   $channel['output'] = make_output_url_short($channel['output_id']);
                   $channel['input'] = make_input_url_short($channel['input_id']);
+                                                      
+                  $channel['bitrate'] = intval($channel['bitrate']);
+
+                  $channel['channel_buttons'] = template_parse('channels/channel_buttons.html',$channel);
+                  
+                  $json['data'][] = $channel;
                                     
-                  $channels['list'] .= template_parse('channels/channel.html',$channel);
+                  //$channels['list'] .= template_parse('channels/channel.html',$channel);
           }
-         
-          if(isset($data['show_add_dialog']))
-          {
-              $channels['show_add_dialog'] = 'Y';
-          }else{
-              $channels['show_add_dialog'] = '';
-          }
-         
-          $data['page'] = template_parse('channels/channels_list.html',$channels);
-          
-          $data['page'] .= "<script type='text/javascript'>
-            
-            var vTimeOut;
-            function set_reload()
-            {
-                vTimeOut = setTimeout('location.reload()', ".(PAGE_RELOAD_TIME*1000).");
-            }
-            function stop_reload()
-            {
-                clearInterval(vTimeOut);
-            }
-            
-            set_reload();
-          </script>";
+
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+          exit;
   }
+  
+  
   
   function plugin_channels_delete_channel() {
           global $data;

@@ -15,7 +15,6 @@
       <th >&nbsp;</th>
     </tr>
   </thead>
-  {list}
 </table>
 <div id="channel-edit-form"  class="uk-modal">
   <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
@@ -55,7 +54,7 @@
 	var channelsTable;
 		
 	$(document).ready(function() {
-    	channelsTable = $('#channels').dataTable( {
+    	channelsTable = $('#channels').DataTable( {
 				"paging": false,
 				"lengthChange": false,
 				"searching": true,
@@ -66,21 +65,91 @@
 				"language": {
                 	//"url": "scripts/datatables/i18n/Russian.lang"
             	},
+				"ajax": "{php_self}?plugin=channels&action=get_channels",
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
 					  { "width": "80px", "targets": [ 11 ] },
+					  { "align": "center", "targets": [ 6,7 ] },
 					  { 'sortable': false, 'targets': [ 11 ] },
 				      { "type": "natural", "targets": [ 1, 2, 3, 4 ] },
 					  
 				],
+				"columns": [
+					{ "data": "num" },
+					{ "data": "channel_name" },
+					{ "data": "astra_name" },
+					{ "data": "input" },
+					{ "data": "output" },
+					{ "data": "onair", className: "align_center" },
+					{ "data": "scrambled", className: "align_center" },
+					{ "data": "bitrate" },
+					{ "data": "cc_error" },
+					{ "data": "pes_error" },
+					{ "data": "last_update" },
+					{ "data": "channel_buttons" },
+				],
+				"rowCallback": function( row, data ) {
+					// Bold the grade for all 'A' grade browsers
+					//alert(data[6]);
+					
+					$('td:eq(2)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
+					if(data['input'] != null)
+					{
+						$('td:eq(3)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['input'] + '\').draw();"><strong>'+ data['input'] + '</strong></span>')					
+					}
+					
+					if ( data['onair'] == 'true' ) {
+						$('td:eq(5)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: green" title="Работает"></i>');
+					}else{
+						if ( data['scrambled'] == 'true' ) {
+							title = 'Нет канала на спутнике, или не верный номер канала';
+						}else{
+							title = 'Не работает';
+						}
+						$('td:eq(5)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: red" title="' + title + '"></i>');
+					    $('td:eq(5)', row).css( "background-color" , 'yellow');
+					}
+					
+					if ( data['scrambled_bgcolor'] == 'true' ) {
+						 $('td:eq(6)', row).html('<i class="uk-icon-lock uk-icon-small" style="color: red" title="Канал закодирован"></i>');
+						 $('td:eq(6)', row).css( "background-color" , 'orange');
+					}else{
+						 $('td:eq(6)', row).html('<i class="uk-icon-unlock uk-icon-small" style="color: orange" title="Канал открыт"></i>');
+					}
+
+					if ( data['bitrate'] < 100 ) {
+					  $('td:eq(7)', row).css( "background-color" , '#FDD');
+					}
+					$('td:eq(7)', row).html( data['bitrate'] + ' kBit');
+
+					if ( data['cc_error'] >5 ) {
+					  $('td:eq(8)', row).css( "background-color" , "#C4DEFF");
+					}
+
+					if ( data['pes_error'] >5 ) {
+					  $('td:eq(9)', row).css( "background-color" , "#C4DEFF");
+					}
+					if ( data['last_update_period'] > 30*60 ) {
+					  $('td:eq(10)', row).css( "background-color" , 'red');
+					}
+					
+					if ( data['enable'] == "false" ) {
+                     $('td:eq(5)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(6)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(7)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(8)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(9)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(10)', row).css( "background-color" , '#CCCCCC');
+                   }
+				}
 			});
 			
 			$('#channel-edit-form').on({
 				'uk.modal.show': function(){
-					stop_reload();
+					//stop_reload();
 				},
 				'uk.modal.hide': function(){
-					set_reload();
+					//set_reload();
 				}
 			});
 			
@@ -120,6 +189,17 @@
 				});
 		}
 		
-		
+		var vTimeOut;
+        function set_reload()
+        {
+           vTimeOut = setTimeout('channelsTable.ajax.reload()', "{page_reload_time}");
+        }
+       
+	    function stop_reload()
+        {
+            clearInterval(vTimeOut);
+        }
+            
+       set_reload();
 		
 </script> 
