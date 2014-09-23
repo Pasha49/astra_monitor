@@ -59,8 +59,7 @@
                
                   $channel['channel_id'] = $channel['chid'];
                   //htmlspecialchars_array($channel);
-                  
-                  $channel['channel_name'] = template_parse('channels/channel_name.html',$channel);
+                 
                   $channel['output'] = make_output_url_short($channel['output_id']);
                   $channel['input'] = make_input_url_short($channel['input_id']);
                                                       

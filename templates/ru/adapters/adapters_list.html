@@ -19,7 +19,6 @@
       <th >&nbsp;</th>
     </tr>
   </thead>
-  {list}
 </table>
 <div id="adapter-edit-form" class="uk-modal">
   <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
@@ -262,14 +261,52 @@
 				"info": false,
 				"autoWidth": false,
 				"stateSave": true,
+				"ajax": "{php_self}?plugin=adapters&action=get_adapters",
 				"language": {
-                	//"url": "scripts/datatables/i18n/Russian.lang"
+                	"url": "scripts/datatables/i18n/Russian.lang"
             	},
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
 					  { "width": "80px", "targets": [ 15 ] },
 					  { 'sortable': false, 'targets': [ 15 ] }
 				],
+				"columns": [
+					{ "data": "dvb_input_id" },
+					{ "data": "name" },
+					{ "data": "type" },
+					{ "data": "adapter" },
+					{ "data": "device" },
+					{ "data": "status_sig" },
+					{ "data": "status_carr" },
+					{ "data": "status_fec" },
+					{ "data": "status_sync" },
+					{ "data": "status_lock" },
+					{ "data": "signal" },
+					{ "data": "snr" },
+					{ "data": "ber" },
+					{ "data": "unc" },
+					{ "data": "last_update" },
+					{ "data": "adapter_buttons" },
+				],
+				
+				"rowCallback": function( row, data ) {
+					// Bold the grade for all 'A' grade browsers
+					//alert(data[6]);
+					if ( data['ber'] > 0 ) {
+						 $('td:eq(12)', row).css( "background-color" , '#C4DEFF');
+					}
+					if ( data['unc'] > 0 ) {
+						 $('td:eq(13)', row).css( "background-color" , '#C4DEFF');
+					}
+					if ( data['last_update_period'] > 30*60 ) {
+					  $('td:eq(14)', row).css( "background-color" , 'red');
+					}
+					
+					$('td:eq(1)', row).html('<a href="#" onclick="edit_adapter_dialog(' + data['dvb_input_id'] + '); return false;">' + data['name'] + '</a>');
+					
+
+				},
+				
 			});
 			
 			if('{show_add_dialog}' == 'Y')

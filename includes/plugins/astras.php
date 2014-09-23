@@ -2,26 +2,9 @@
   function plugin_astras_main() {
           global $data;
           
-          $query = new db_query();
-          $query->result("select * from astra_instance");
-          
-          $num = 0;
-          
-          $astras = Array();
-          $astras['list'] = '';
-          
-          while (is_array($astra = $query->fetch_assoc()))
-          {
-              $num++;  
-              $astra['num'] = $num;
-              
-              htmlspecialchars_array($astra);              
-              $webdir = pathinfo($_SERVER['REQUEST_URI']);
-              
-              $astras['monitor_link'] = "http://".$_SERVER['HTTP_HOST'].$webdir['dirname']."/monitor.php";
-              $astras['list'] .= template_parse('astras/astra.html',$astra);
-          }
-          
+          $webdir = pathinfo($_SERVER['REQUEST_URI']);
+          $astras['monitor_link'] = "http://".$_SERVER['HTTP_HOST'].$webdir['dirname']."/monitor.php";
+ 
           if(isset($data['show_add_dialog']))
           {
                $astras['show_add_dialog'] = 'Y';
@@ -31,6 +14,26 @@
           
           $data['page'] = template_parse('astras/astras_list.html',$astras);
   }
+  
+  function plugin_astras_get_astras() {
+          global $data;
+          
+          $query = new db_query();
+          $query->result("select * from astra_instance");
+          
+          $astras = Array();
+          $astras['list'] = '';
+          
+          while (is_array($astra = $query->fetch_assoc()))
+          {
+              $astra['astra_buttons'] = template_parse('astras/astra_buttons.html', $astra);
+              $json['data'][] = $astra;
+          }
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+          exit;
+        
+  }
+  
   
   function plugin_astras_delete_astra() {
           global $data;

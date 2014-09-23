@@ -1,4 +1,4 @@
-<table width="100%" border="0" cellspacing="0" cellpadding="4" id="channels"  class="display compact nowrap">
+<table width="100%" border="0" cellspacing="0" cellpadding="4" id="channels"  class="display compact order-column hover nowrap">
   <thead>
     <tr>
       <th >#</th>
@@ -20,25 +20,35 @@
   <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
     <form action="{php_self}" id="channel-edit-form-f" class="uk-form">
       <fieldset data-uk-margin class="uk-form-horizontal">
-        <legend>Добавить канал</legend>
+        <legend>Канал</legend>
         <div class="uk-form-row">
           <label class="uk-form-label" for="name">Название:</label>
-          <input name='name' id='name' type="text" maxlength="50" >
+          <div class="uk-form-controls">
+            <input name='name' id='name' type="text" maxlength="50" >
+          </div>
         </div>
         <div class="uk-form-row">
           <label class="uk-form-label" for="astra_id">Астра:</label>
-          <div id='astra_select'></div>
+          <div class="uk-form-controls">
+            <div id='astra_select'></div>
+          </div>
         </div>
         <div class="uk-form-row">
           <label class="uk-form-label" for="enable">Включен:</label>
-          <input type="checkbox" name="enable" id="enable">
+          <div class="uk-form-controls">
+            <input type="checkbox" name="enable" id="enable">
+          </div>
         </div>
         <div class="uk-form-row">
           <label class="uk-form-label" for="event">Мониторинг:</label>
-          <input type="checkbox" name="event" id="event">
+          <div class="uk-form-controls">
+            <input type="checkbox" name="event" id="event">
+          </div>
         </div>
-        <div class="uk-form-row uk-text-center">
-			<button class="uk-button uk-button-success" type="submit">Добавить</button>
+        <div class="uk-form-row">
+          <div class="uk-form-controls">
+            <button class="uk-button uk-button-success" type="submit" id="channel-submit-button">Добавить</button>
+          </div>
         </div>
       </fieldset>
       <input type="hidden" name='plugin' id='plugin' value="channels">
@@ -63,13 +73,12 @@
 				"autoWidth": false,
 				"stateSave": true,
 				"language": {
-                	//"url": "scripts/datatables/i18n/Russian.lang"
+                	url: "scripts/datatables/i18n/Russian.lang",
             	},
 				"ajax": "{php_self}?plugin=channels&action=get_channels",
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
 					  { "width": "80px", "targets": [ 11 ] },
-					  { "align": "center", "targets": [ 6,7 ] },
 					  { 'sortable': false, 'targets': [ 11 ] },
 				      { "type": "natural", "targets": [ 1, 2, 3, 4 ] },
 					  
@@ -91,6 +100,8 @@
 				"rowCallback": function( row, data ) {
 					// Bold the grade for all 'A' grade browsers
 					//alert(data[6]);
+					
+					$('td:eq(1)', row).html('<a href=\'#\' onclick="_open( \'?plugin=channels&action=play_channel&channel_id=' + data['channel_id'] + '&output_id=' + data['output_id'] + '\', 420 , 370 ); return false;">' + data['channel_name'] + '</a>');
 					
 					$('td:eq(2)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
 					if(data['input'] != null)
@@ -163,14 +174,14 @@
 		
 		function edit_channel_dialog()
 		{		
-				//$('#channel_submit_button').html("<span class='ui-button-text'>Изменить</span>");
+				$('#channel-submit-button').html('<i class="uk-icon-save"></i> Сохранить');
 				$.UIkit.modal("#channel-edit-form").show();
 				$("#channel-edit-form #action").val("edit_channel");
 		}
 		
 		function add_channel_dialog()
 		{
-				//$('#channel_submit_button').html("<span class='ui-button-text'>Добавить</span>");
+				$('#channel-submit-button').html('<i class="uk-icon-plus"></i> Добавить');;
 				$("#channel-edit-form #name").val("");
 				$.UIkit.modal("#channel-edit-form").show();
 				$("#channel-edit-form #name").focus();

@@ -1,26 +1,7 @@
 <?php
   function plugin_camservers_main() {
           global $data, $lang;
-          
-          $query = new db_query();
-          $query->result("select * from newcamd");
-          
-          $num = 0;
-          
-          $camservers = Array();
-          $camservers['list'] = '';
-          
-          while (is_array($server = $query->fetch_assoc()))
-          {
-              $num++;  
-              $server['num'] = $num;
- 
-              $server['disable_emm_text'] = $server['disable_emm']=='false'?$lang[LANG]['Yes']:$lang[LANG]['No'];
-              htmlspecialchars_array($server);
-              
-              $camservers['list'] .= template_parse('camservers/server.html',$server);
-          }
-          
+
           if(isset($data['show_add_dialog']))
           {
                $camservers['show_add_dialog'] = 'Y';
@@ -30,6 +11,30 @@
           
           $data['page'] = template_parse('camservers/servers_list.html',$camservers);
   }
+  
+  
+   function plugin_camservers_get_servers() {
+          global $data, $lang;
+          
+          $query = new db_query();
+          $query->result("select * from newcamd");
+
+          $camservers = Array();
+          $camservers['list'] = '';
+          
+          while (is_array($server = $query->fetch_assoc()))
+          {
+
+              $server['disable_emm_text'] = $server['disable_emm']=='false'?$lang[LANG]['Yes']:$lang[LANG]['No'];
+
+              $server['server_buttons'] = template_parse('camservers/server_buttons.html', $server);;
+              $json['data'][] = $server;
+          }
+          
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+          exit;
+  }
+  
   
   function plugin_camservers_delete_server() {
           global $data;

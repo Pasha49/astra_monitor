@@ -1,11 +1,18 @@
 <?php
-    function status_img($in) {
-              if ($in == 1) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/check.png">';}
-              if ($in == 0) {$img = '<img border="0" style="padding-left: 5px; padding-right: 5px;" src="images/icons/cross.png">';}
-              return $img;
-              }
 
   function plugin_adapters_main() {
+          global $data;
+          if(isset($data['show_add_dialog']))
+          {
+              $adapters['show_add_dialog'] = 'Y';
+          }else{
+              $adapters['show_add_dialog'] = '';
+          }
+          $data['page'] = template_parse('adapters/adapters_list.html',$adapters);
+  }
+  
+  
+  function plugin_adapters_get_adapters() {
           global $data;
           
           $query = new db_query();
@@ -22,7 +29,6 @@
               $num++;  
               $adapter['num'] = $num;
               $adapter['delete_display'] = $adapter['input_id']?'display: none':'';
-              htmlspecialchars_array($adapter);
               
               //Transform to %
               $adapter['signal'] = round($adapter['signal']*100/65535);
@@ -39,28 +45,20 @@
               $adapter['status_fec'] = status_img($status[2]);
               $adapter['status_sync'] = status_img($status[1]);
               $adapter['status_lock'] = status_img($status[0]);
-              
-              //Colors
-              $adapter['ber_bgcolor'] = '';
-              $adapter['unc_bgcolor'] = '';
-              $adapter['last_update_bgcolor'] = '';
-              if ($adapter['ber']>0) {$adapter['ber_bgcolor'] = '#C4DEFF';}
-              if ($adapter['unc']>0) {$adapter['unc_bgcolor'] = '#C4DEFF';}
-              if ($adapter['last_update_period'] > 30*60 )
-                  {
-                      $adapter['last_update_bgcolor'] = 'red';
-                  } 
-              
-                  
-              $adapters['list'] .= template_parse('adapters/adapter.html',$adapter);
+
+              $adapter['adapter_buttons'] = template_parse('adapters/adapter_buttons.html', $adapter);;
+              $json['data'][] = $adapter;
           }
-          if(isset($data['show_add_dialog']))
-          {
-              $adapters['show_add_dialog'] = 'Y';
-          }else{
-              $adapters['show_add_dialog'] = '';
-          }
-          $data['page'] = template_parse('adapters/adapters_list.html',$adapters);
+          
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+          exit;
+
+  }
+  
+  function status_img($in) {
+       if ($in == 1) {$img = '<i class="uk-icon-dot-circle-o uk-icon-small" style="color: green" ></i>';}
+       if ($in == 0) {$img = '<i class="uk-icon-circle-o uk-icon-small" style="color: red" ></i>';}
+       return $img;
   }
   
   function plugin_adapters_delete_adapter() {

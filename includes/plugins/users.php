@@ -1,6 +1,19 @@
 <?php
   function plugin_users_main() {
           global $data;
+
+          if(isset($data['show_add_dialog']))
+          {
+               $users['show_add_dialog'] = 'Y';
+          }else{
+               $users['show_add_dialog'] = '';
+          }
+          
+          $data['page'] = template_parse('users/users_list.html',$users);
+  }
+  
+  function plugin_users_get_users() {
+          global $data;
           
           $query = new db_query();
           $query->result("select * from users order by user");
@@ -15,19 +28,14 @@
               $num++;  
               $user['num'] = $num;
               
-              htmlspecialchars_array($user);
-              
-              $users['list'] .= template_parse('users/user.html',$user);
-          }
-          if(isset($data['show_add_dialog']))
-          {
-               $users['show_add_dialog'] = 'Y';
-          }else{
-               $users['show_add_dialog'] = '';
+              $user['user_buttons'] = template_parse('users/user_buttons.html',$user);
+              $json['data'][] = $user;
           }
           
-          $data['page'] = template_parse('users/users_list.html',$users);
+          echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+          exit;
   }
+  
   
   function plugin_users_delete_user() {
           global $data;
