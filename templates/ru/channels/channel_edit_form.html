@@ -437,6 +437,7 @@
 				data: output_frm.serialize(),
 				success: function (data) {
 					refresh_outputs();
+					$.UIkit.modal("#output-edit-form").hide();
 				}
 			});
 	
@@ -451,6 +452,7 @@
 				data: input_frm.serialize(),
 				success: function (data) {
 					refresh_inputs();
+					$.UIkit.modal("#input-edit-form").hide();
 				}
 			});
 	
@@ -460,7 +462,7 @@
 		function edit_output_dialog(output_id)
 		{		
 ;
-				$("#output-edit-form #action").val("edit_output");
+				$("#output-edit-form-f #action").val("edit_output");
 				$('#output_submit_button').html('<i class="uk-icon-save"></i> Сохранить');
 				
 				$.ajax({
@@ -480,7 +482,7 @@
 		
 		function edit_input_dialog(input_id)
 		{		
-				$("#input-edit-form #action").val("edit_input");
+				$("#input-edit-form-f #action").val("edit_input");
 				$('#input_submit_button').html('<i class="uk-icon-save"></i> Сохранить');
 				
 				$.ajax({
@@ -520,9 +522,9 @@
 		{		
 
 				$('#output_submit_button').html('<i class="uk-icon-plus"></i> Добавить');
-				$("#output-edit-form #action").val("add_output");
-				$("#output-edit-form #port").val("1234");
-				$("#output-edit-form #ttl").val("64");
+				$("#output-edit-form-f #action").val("add_output");
+				$("#output-edit-form-f #port").val("1234");
+				$("#output-edit-form-f #ttl").val("64");
 				
 				$.UIkit.modal("#output-edit-form").show();
 				show_output_type_table();
@@ -533,6 +535,7 @@
 		function add_input_dialog()
 		{		
 				$('#input_submit_button').html('<i class="uk-icon-plus"></i> Добавить');
+				$("#input-edit-form-f #action").val("add_input");
 				
 				$.ajax({
 				  url: "{php_self}",
@@ -817,7 +820,7 @@
 				"stateSave": false,
 				"ajax": "{php_self}?plugin=channels&action=get_inputs&channel_id={channel_id}",
 				"language": {
-                	//"url": "scripts/datatables/i18n/Russian.lang"
+                	"url": "scripts/datatables/i18n/Russian.lang"
             	},
 				"columnDefs": [
 					  { "width": "10px", "targets": [ 0 ] },
@@ -835,7 +838,7 @@
 				"stateSave": false,
 				"ajax": "{php_self}?plugin=channels&action=get_outputs&channel_id={channel_id}",
 				"language": {
-                	//"url": "scripts/datatables/i18n/Russian.lang"
+                	"url": "scripts/datatables/i18n/Russian.lang"
             	},
 				"columnDefs": [
 					  { "width": "100px", "targets": [ 1 ] },

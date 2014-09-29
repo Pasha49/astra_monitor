@@ -471,7 +471,6 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
-                                                    cas_pnr='".intval($data['cas_pnr'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
@@ -498,7 +497,7 @@
               $query = new db_query();
               //$ret='alert('.intval($data['output_id']).');';
               
-              $output = $query->result("insert into input
+              $query->result("insert into input
                                                     set `type`='".$query->escape($data['type'])."', 
                                                     channel_id='".intval($data['channel_id'])."',
                                                     priority='".intval($data['priority'])."',
@@ -515,7 +514,6 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
-                                                    cas_pnr='".intval($data['cas_pnr'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
