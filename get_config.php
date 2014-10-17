@@ -134,7 +134,7 @@
             $config['newcamd'][]=$cam;
     }
     
-    $config_request->result("select channel_id as id, name, event, enable from channel
+    $config_request->result("select channel_id as id, name, channel_pnr, event, enable from channel
                                     where astra_id='".intval($data['astra_id'])."'");
     
     $io_request = new db_query();
@@ -150,7 +150,7 @@
         
         while(is_array($input_cfg=$io_request->fetch_assoc()))
         {
-            $channel['input'][] = make_input_url($input_cfg['input_id']);
+            $channel['input'][] = make_input_url($input_cfg['input_id'], $cfg_data);
         }
         
         $io_request->result("select * from map

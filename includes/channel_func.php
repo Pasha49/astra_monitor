@@ -66,7 +66,7 @@ function make_output_url_short($output_id){
   }
   
   
-  function make_input_url($input_id)
+  function make_input_url($input_id, $channel_cfg = array('channel_pnr' => 0 ))
   {
       if(!$input_id) return; 
       
@@ -164,9 +164,16 @@ function make_output_url_short($output_id){
             $input = $input.$separator.'no_analyze';
         }
         
+        //set_pnr
+        if($channel_cfg['channel_pnr'] && !$input_cfg['set_pnr']){
+            $input_cfg['set_pnr'] = $channel_cfg['channel_pnr'];
+        }
+        
         if($input_cfg['set_pnr']){
             $input = $input.$separator.'set_pnr='.$input_cfg['set_pnr'];
         }
+        
+        //
         if($input_cfg['biss'] && $input_cfg['cam'] == 'biss') {
             $input = $input.$separator.'biss='.$input_cfg['biss'];
         }
