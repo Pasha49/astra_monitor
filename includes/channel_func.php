@@ -84,7 +84,7 @@ function make_output_url_short($output_id){
                 $input = 'dvb://dvb_'.$input_cfg['dvb_input_id'];
                 if ($input_cfg['no_sdt'] == 'true')
                 {
-                    $input = $input.$separator.'no_sdt=true';
+                    $input = $input.$separator.'no_sdt';
                     $separator = '&';
                 }
                 if ($input_cfg['no_eit'] == 'true')
