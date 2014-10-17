@@ -5,16 +5,18 @@
 <title>IPTV</title>
 
 <link id="data-uikit-theme" rel="stylesheet" href="scripts/uikit/css/uikit.gradient.css">
-<link rel="stylesheet" href="scripts/uikit/css/addons/uikit.gradient.addons.css">
+<link rel="stylesheet" href="scripts/uikit/css/components/notify.gradient.css">
 
 <link rel="stylesheet" href="scripts/datatables/css/jquery.dataTables.css" type="text/css" media="all" />
 <link rel="stylesheet" href="scripts/dropdown/jquery.dropdown.css" type="text/css" media="all" />
 
 <script src="scripts/jquery/jquery-2.1.1.js" type="text/javascript"></script> 
+<script src="scripts/jquery/jquery.timers.js" type="text/javascript"></script> 
 <script src="scripts/datatables/js/jquery.dataTables.js" type="text/javascript"></script>
 <script src="scripts/jquery/ip.sort.js" type="text/javascript"></script>
 <script src="scripts/jquery/naturalSort.js" type="text/javascript"></script>
 <script src="scripts/uikit/js/uikit.js"></script>
+<script src="scripts/uikit/js/components/notify.js"></script>
 <script src="scripts/dropdown/jquery.dropdown.js" type="text/javascript"></script>
 
 <style type="text/css">
@@ -62,14 +64,33 @@ body{
 
 </style>
 
+<script type="text/javascript">
 
+	$(document).ready(function() {
+			$("#headerdiv").everyTime(10000, function() {
+				$.ajax({
+						  url: "{php_self}",
+						  type: "GET",
+						  data: { 
+						  	plugin : "alerts",
+							action : 'get_alerts'
+						  },
+						  async: true,
+						  dataType: "script",
+					});	
+
+			});	
+	
+	});
+
+</script>
 
 
 </head>
 <body class="uk-height-1-1">
 
 
-<div class="uk-panel uk-width-medium-3-4 uk-margin-small-top uk-margin-small-bottom uk-container-center">
+<div class="uk-panel uk-width-medium-3-4 uk-margin-small-top uk-margin-small-bottom uk-container-center" id='headerdiv'>
     {global_header}
 </div>
 

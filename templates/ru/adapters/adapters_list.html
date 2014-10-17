@@ -23,19 +23,23 @@
 <div id="adapter-edit-form" class="uk-modal">
   <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
     <form action="{php_self}" id="adapter-edit-form-f" class="uk-form">
-      <fieldset data-uk-margin  >
+      <fieldset data-uk-margin  class="uk-form-horizontal">
         <legend>Параметры DVB-Адаптера</legend>
         <div class="uk-form-row">
+          <label for='name' class="uk-form-label">Название:</label>
           <div class="uk-form-controls">
-            <label for='name' class="uk-form-label">Название:</label>
             <input name='name' id='name' type="text" maxlength="50" class="uk-form-small uk-form-width-medium" >
-            <label class="uk-form-label" for="name">Мониторинг:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label class="uk-form-label" for="name">Мониторинг:</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="event" id="event" {event_checked}>
           </div>
         </div>
         <div class="uk-form-row">
+          <label for='type' class="uk-form-label">Тип:</label>
           <div class="uk-form-controls">
-            <label for='type' class="uk-form-label">Тип:</label>
             <select name="type" id="type" class="selectpicker" onchange="show_dvb_type_table()" style="height: 23px">
               <option>S</option>
               <option>S2</option>
@@ -44,70 +48,118 @@
               <option>C</option>
               <option>ASI</option>
             </select>
-            <label for='adapter' class="uk-form-label">Адаптер:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='adapter' class="uk-form-label">Адаптер:</label>
+          <div class="uk-form-controls">
             <input name='adapter' id='adapter' type="number" min="0" max="99"  value='0' class="uk-form-width-mini uk-form-small">
-            <label for='device' class="uk-form-label">Устройство:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='device' class="uk-form-label">Устройство:</label>
+          <div class="uk-form-controls">
             <input name='device' id='device' type="number" min="0" max="99"  value='0' class="uk-form-width-mini uk-form-small">
-            <label for='mac' class="uk-form-label">Mac:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='mac' class="uk-form-label">Mac:</label>
+          <div class="uk-form-controls">
             <input name='mac' id='mac' type="text" maxlength="50" class="uk-form-small">
-            <label for='budget' class="uk-form-label">Budget:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='budget' class="uk-form-label">Budget:</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="budget" id="budget" />
           </div>
         </div>
       </fieldset>
-      <fieldset data-uk-margin  id="dvbs">
+      <fieldset data-uk-margin  id="dvbs" class="uk-form-horizontal">
         <div class="uk-form-row">
+          <label for='frequency' class="uk-form-label">Частота:</label>
           <div class="uk-form-controls">
-            <label for='frequency' class="uk-form-label">Частота:</label>
             <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
-            <label for='polarization' class="uk-form-label">Поляризация:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='polarization' class="uk-form-label">Поляризация:</label>
+          <div class="uk-form-controls">
             <select name="polarization" id="polarization" onChange="set_lnb(this.value)" class="uk-form-small" >
               <option>H</option>
               <option>V</option>
               <option>R</option>
               <option>L</option>
             </select>
-            <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+          <div class="uk-form-controls">
             <input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="uk-form-small">
           </div>
         </div>
         <div class="uk-form-row">
+          <label for='lof1' class="uk-form-label">lof1:</label>
           <div class="uk-form-controls">
-            <label for='lof1' class="uk-form-label">lof1:</label>
             <input name='lof1' id='lof1' type="text" maxlength="10" class="uk-form-small">
-            <label for='lof2' class="uk-form-label">lof2:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='lof2' class="uk-form-label">lof2:</label>
+          <div class="uk-form-controls">
             <input name='lof2' id='lof2' type="text" maxlength="10" class="uk-form-small">
-            <label for='slof' class="uk-form-label">slof:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='slof' class="uk-form-label">slof:</label>
+          <div class="uk-form-controls">
             <input name='slof' id='slof' type="text" maxlength="10" class="uk-form-small">
           </div>
         </div>
         <div class="uk-form-row">
+          <label for='lnb_sharing' class="uk-form-label">Питание LNB:</label>
           <div class="uk-form-controls">
-            <label for='lnb_sharing' class="uk-form-label">Питание LNB:</label>
             <input type="checkbox" name="lnb_sharing" id="lnb_sharing" class=" uk-form-small" />
-            <label for='tone' class="uk-form-label">Тон 22кГц:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='tone' class="uk-form-label">Тон 22кГц:</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="tone" id="tone" class=" uk-form-small" />
-            <label for='diseqc' class="uk-form-label">DiSEqC:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='diseqc' class="uk-form-label">DiSEqC:</label>
+          <div class="uk-form-controls">
             <input name='diseqc' id='diseqc' type="number" min="0" max="99" maxlength="10" class="uk-form-width-mini uk-form-small">
           </div>
         </div>
       </fieldset>
-      <fieldset data-uk-margin  id="dvbc">
+      <fieldset data-uk-margin  id="dvbc" class="uk-form-horizontal">
         <div class="uk-form-row">
+          <label for='frequency' class="uk-form-label">Частота:</label>
           <div class="uk-form-controls">
-            <label for='frequency' class="uk-form-label">Частота:</label>
             <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
-            <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='symbolrate' class="uk-form-label">Симв.скорость:</label>
+          <div class="uk-form-controls">
             <input name='symbolrate' id='symbolrate' type="text" maxlength="10" class="uk-form-small">
           </div>
         </div>
       </fieldset>
-      <fieldset data-uk-margin  id="dvbt">
+      <fieldset data-uk-margin  id="dvbt" class="uk-form-horizontal">
         <div class="uk-form-row">
+          <label for='frequency' class="uk-form-label">Частота:</label>
           <div class="uk-form-controls">
-            <label for='frequency' class="uk-form-label">Частота:</label>
             <input name='frequency' id='frequency' type="text" maxlength="10" class="uk-form-small">
-            <label for='bandwidth' class="uk-form-label">Полоса:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='bandwidth' class="uk-form-label">Полоса:</label>
+          <div class="uk-form-controls">
             <select name='bandwidth' id='bandwidth' class="uk-form-small">
               <option></option>
               <option>AUTO</option>
@@ -115,13 +167,17 @@
               <option>7mhz</option>
               <option>6mhz</option>
             </select>
-            <label for='stream_id' class="uk-form-label">ID Потока:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='stream_id' class="uk-form-label">ID Потока:</label>
+          <div class="uk-form-controls">
             <input name='stream_id' id='stream_id' type="text" maxlength="10" class="uk-form-small">
           </div>
         </div>
         <div class="uk-form-row">
+          <label for='guardinterval' class="uk-form-label">Защ. интервал:</label>
           <div class="uk-form-controls">
-            <label for='guardinterval' class="uk-form-label">Защ. интервал:</label>
             <select name='guardinterval' id='guardinterval' class="uk-form-small">
               <option></option>
               <option>AUTO</option>
@@ -130,7 +186,11 @@
               <option>1/16</option>
               <option>1/32</option>
             </select>
-            <label for='transmitmode' class="uk-form-label">Размер БПФ:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='transmitmode' class="uk-form-label">Размер БПФ:</label>
+          <div class="uk-form-controls">
             <select name='transmitmode' id='transmitmode' class="uk-form-small">
               <option></option>
               <option>AUTO</option>
@@ -138,7 +198,11 @@
               <option>4K</option>
               <option>8Л</option>
             </select>
-            <label for='hierarchy' class="uk-form-label">Иерархия:</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='hierarchy' class="uk-form-label">Иерархия:</label>
+          <div class="uk-form-controls">
             <select name='hierarchy' id='hierarchy' class="uk-form-small">
               <option></option>
               <option>NONE</option>
@@ -150,16 +214,28 @@
           </div>
         </div>
       </fieldset>
-      <fieldset data-uk-margin >
+      <fieldset data-uk-margin class="uk-form-horizontal">
         <div class="uk-form-row">
+          <label for='no_sdt' class="uk-form-label">Убрать SDT</label>
           <div class="uk-form-controls">
-            <label for='no_sdt' class="uk-form-label">Убрать SDT</label>
             <input type="checkbox" name="no_sdt" id="no_sdt" />
-            <label for='no_eit' class="uk-form-label">Убрать EIT</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='no_eit' class="uk-form-label">Убрать EIT</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="no_eit" id="no_eit" />
-            <label for='pass_sdt' class="uk-form-label">Полный SDT</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='pass_sdt' class="uk-form-label">Полный SDT</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="pass_sdt" id="pass_sdt" />
-            <label for='pass_eit' class="uk-form-label">Полный EIT</label>
+          </div>
+        </div>
+        <div class="uk-form-row">
+          <label for='pass_eit' class="uk-form-label">Полный EIT</label>
+          <div class="uk-form-controls">
             <input type="checkbox" name="pass_eit" id="pass_eit" />
           </div>
         </div>

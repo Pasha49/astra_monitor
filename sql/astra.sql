@@ -229,6 +229,7 @@ CREATE TABLE `log` (
   `type` enum('input','dvb') NOT NULL DEFAULT 'input',
   `input_id` int(11) unsigned NOT NULL DEFAULT '0',
   `dvb_input_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `alert_is_sent` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `xmpp_is_sent` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `sms_is_sent` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `mail_is_sent` tinyint(3) unsigned NOT NULL DEFAULT '0',
@@ -403,4 +404,4 @@ CREATE TABLE `users` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2014-10-17 11:03:59
+-- Dump completed on 2014-10-17 12:54:38

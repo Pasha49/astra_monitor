@@ -6,7 +6,7 @@
 
         $lock_query->result("lock tables `lock` write");
 
-        $query->result("select *, channel.name as ch_name, dvb_input.name as dvb_name from log 
+        $query->result("select log.*, channel.name as ch_name, dvb_input.name as dvb_name from log 
             left join input using(input_id)
             left join channel using(channel_id)
             left join dvb_input on log.dvb_input_id = dvb_input.dvb_input_id
@@ -29,7 +29,7 @@
 
         while (is_array($log = $query->fetch_assoc()))
         {
-            $log['onair'] = $log['ready']?'Да - *OK*':'Нет - *HELP*';
+            $log['onair'] = $log['onair']?'Да - *OK*':'Нет - *HELP*';
             $log['scrambled'] = $log['scrambled']?'Да - ]:->':'Нет - 8-)';
 
             switch ($log['type'])
@@ -71,14 +71,14 @@
                 $conn->message(XMPPALERTJID, $message);
                 $update[] = $log['log_id'];
             }catch(XMPPHP_Exception $e) {
-                die($e->getMessage());
+                //die($e->getMessage());
             }
         }
 
         if (is_array($update)){
             foreach ($update as $log_id) {
                 $query->result("update log set xmpp_is_sent = 1 where log_id=".$log_id);
-                echo $query->error();
+                //echo $query->error();
             }
         }
 

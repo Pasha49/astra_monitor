@@ -33,7 +33,6 @@
           
   }
   
-  
   function plugin_channels_get_channels() {
           global $data, $lang;
           
