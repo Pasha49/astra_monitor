@@ -84,7 +84,7 @@ function make_output_url_short($output_id){
                 $input = 'dvb://dvb_'.$input_cfg['dvb_input_id'];
                 if ($input_cfg['no_sdt'] == 'true')
                 {
-                    $input = $input.$separator.'no_sdt';
+                    $input = $input.$separator.'no_sdt=true';
                     $separator = '&';
                 }
                 if ($input_cfg['no_eit'] == 'true')
@@ -152,6 +152,10 @@ function make_output_url_short($output_id){
         $input = $input.$separator.'pnr='.$input_cfg['pnr'];
         $separator = '&';
         
+        if($input_cfg['filter']!=''){
+            $input = $input.$separator.'filter='.$input_cfg['filter'];
+        }
+        
         if($input_cfg['shift']){
             $input = $input.$separator.'shift='.$input_cfg['shift'];
         }
@@ -176,18 +180,7 @@ function make_output_url_short($output_id){
                 $input = $input.$separator.'cas_data='.$input_cfg['cas_data'];
             }
         }
-
-        $filter_request->result("select * from filter where input_id=".$input_cfg['input_id']);
-        $filter='';
-        while (is_array($filter_cfg=$filter_request->fetch_assoc()))
-        {
-            $filter[]=$filter_cfg['pid'];
-        }
-        if (is_array($filter))
-        {
-           $filter = implode(',',$filter);
-           $input=$input.$separator.'filter='.$filter;
-        }
+       
         $input=$input.$separator.'id='.$input_cfg['input_id'];
         
         return $input;
@@ -208,11 +201,7 @@ function make_output_url_short($output_id){
                 {
                     $output = $output_cfg['interface'].'@'.$output;
                 }
-                if ($output_cfg['rtp'] == 'true')
-                {
-                    $output = $output.$separator.'rtp';
-                    $separator = '&';
-                }
+                
                 if ($output_cfg['ttl'])
                 {
                     $output = $output.$separator.'ttl='.$output_cfg['ttl'];
@@ -223,7 +212,14 @@ function make_output_url_short($output_id){
                     $output = $output.$separator.'socket_size='.$output_cfg['socket_size'];
                     $separator = '&';
                 }
-                $output = 'udp://'.$output;
+                
+                if ($output_cfg['rtp'] == 'true')
+                {
+                    $output = 'rtp://'.$output;
+                }else{
+                    $output = 'udp://'.$output;                    
+                }
+                
                 break;
             case 'file':
                 $output = 'file://'.$output_cfg['path'];
@@ -267,6 +263,11 @@ function make_output_url_short($output_id){
         if($output_cfg['sync'] == 'true' ) {
             $output = $output.$separator.'sync';
         }
+        
+        if($output_cfg['cbr'] > 0 ) {
+            $output = $output.$separator.'cbr='.$output_cfg['cbr'];
+        }
+
         
         return $output;        
   }

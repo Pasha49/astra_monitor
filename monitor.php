@@ -25,12 +25,20 @@
 		
 		if (isset($input_info['dvb_id'])) {
 		    $dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
-            $ret_dvb = $query->result("UPDATE `dvb_input` SET  `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
+            $ret_dvb = $query->result("UPDATE `dvb_input` set
+                                            `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
 									        `status` =  '".$query->escape($input_info['status'])."',
 									        `signal` =  '".$query->escape($input_info['signal'])."',
 									        `snr` =  '".$query->escape($input_info['snr'])."',
 									        `ber` =  '".$query->escape($input_info['ber'])."',
 									        `unc` =  '".$query->escape($input_info['unc'])."' WHERE  `dvb_input_id` =".$dvb_id.";");
 				}
+
+                //Сообщения через xmpp/jabber
+        if (defined('XMPPLOGIN')) {
+            require_once("includes/XMPPHP/XMPP.php");
+        }
+        require_once("includes/xmpp_alerts.php");                
+                
 ?>
 

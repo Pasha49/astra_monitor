@@ -7,7 +7,7 @@
     //
     define('LANG','ru');
 	//Рсккомментируйте и впишите сервер, если хотите получать уведомления.
-    //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
+    define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
     define('XMPPPASS','iptvpass'); // пароль
     define('XMPPDOMAIN','server.my');   // имя домена  
     define('XMPPHOST','xmpp.server.my');   //  сервер для подключения  

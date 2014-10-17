@@ -453,9 +453,14 @@
                     
               $query = new db_query();
               if ($data['cam']!='newcamd') $data['newcamd_id']=0;
+              if (!preg_match("/^\d[\d,]+?\d$/",$data['filter'],$matches) )
+              {
+                    $data['filter']='';
+              }
+              
               //$ret='alert('.intval($data['output_id']).');';
               
-              $output = $query->result("update input
+             $query->result("update input
                                                     set `type`='".$query->escape($data['type'])."', 
                                                     priority='".intval($data['priority'])."',
                                                     `loop`='".$query->escape($data['loop'])."',
@@ -471,6 +476,7 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
+                                                    filter='".$query->escape($data['filter'])."', 
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
@@ -514,6 +520,7 @@
                                                     password='".$query->escape($data['password'])."', 
                                                     pnr='".intval($data['pnr'])."',
                                                     set_pnr='".intval($data['set_pnr'])."',
+                                                    filter='".$query->escape($data['filter'])."', 
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     path='".$query->escape($data['path'])."', 
                                                     biss='".$query->escape($data['biss'])."',
@@ -595,6 +602,7 @@
                                                 ttl='".intval($data['ttl'])."',
                                                 rtp='".$query->escape($data['rtp'])."', 
                                                 sync='".$query->escape($data['sync'])."', 
+                                                cbr='".intval($data['cbr'])."',
                                                 path='".$query->escape($data['path'])."', 
                                                 m2ts='".$query->escape($data['m2ts'])."', 
                                                 biss='".$query->escape($data['biss'])."'");
@@ -623,6 +631,7 @@
                                                     ttl='".intval($data['ttl'])."',
                                                     rtp='".$query->escape($data['rtp'])."', 
                                                     sync='".$query->escape($data['sync'])."', 
+                                                    cbr='".intval($data['cbr'])."',
                                                     path='".$query->escape($data['path'])."', 
                                                     m2ts='".$query->escape($data['m2ts'])."', 
                                                     biss='".$query->escape($data['biss'])."'
