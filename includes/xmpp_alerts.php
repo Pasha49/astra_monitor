@@ -29,8 +29,8 @@
 
         while (is_array($log = $query->fetch_assoc()))
         {
-            $log['onair'] = $log['onair']?'Да - *OK*':'Нет - *HELP*';
-            $log['scrambled'] = $log['scrambled']?'Да - ]:->':'Нет - 8-)';
+            $log['onair'] = $log['onair']=='true'?'Да - *OK*':'Нет - *HELP*';
+            $log['scrambled'] = $log['scrambled']=='true'?'Да - ]:->':'Нет - 8-)';
 
             switch ($log['type'])
             {
