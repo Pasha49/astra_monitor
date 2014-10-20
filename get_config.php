@@ -60,7 +60,6 @@
             if ($cfg_data['mac']) $dvb['mac'] = $cfg_data['mac'];
             if ($cfg_data['budget'] == 'true' ) $dvb['budget'] = true;
             if ($cfg_data['event'] == 'true') $dvb['event'] = true; else $dvb['event'] = false;
-            if ($cfg_data['event'] == 'true') $dvb['event'] = true; else $dvb['event'] = false;
             if ($cfg_data['modulation'] ) $dvb['modulation'] = $cfg_data['modulation'];
             if ($cfg_data['fec'] ) $dvb['fec'] = $cfg_data['fec'];
             

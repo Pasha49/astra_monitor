@@ -101,7 +101,7 @@
 					// Bold the grade for all 'A' grade browsers
 					//alert(data[6]);
 					
-					$('td:eq(1)', row).html('<a href=\'#\' onclick="_open( \'?plugin=channels&action=play_channel&channel_id=' + data['channel_id'] + '&output_id=' + data['output_id'] + '\', 420 , 370 ); return false;">' + data['channel_name'] + '</a>');
+					$('td:eq(1)', row).html('<a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>');
 					
 					$('td:eq(2)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
 					if(data['input'] != null)

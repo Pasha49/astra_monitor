@@ -4,6 +4,8 @@
 
         $json_request = json_decode(file_get_contents('php://input'), true);
 
+	file_put_contents("/tmp/dump",$json_request,FILE_APPEND);
+
         $query = new db_query();
 
         $input_info = array_pop($json_request);		

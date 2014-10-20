@@ -35,6 +35,7 @@ function make_output_url_short($output_id){
       
       if(!$output_id) return;  
       $query = new db_query();
+      $output='';
       $output_cfg = $query->assoc_array("select * from output
                                                   where output_id=".$output_id);
       
@@ -70,7 +71,7 @@ function make_output_url_short($output_id){
   {
       if(!$input_id) return; 
       
-      $query = new db_query();
+       $query = new db_query();
        $filter_request = new db_query();
   
        $input_cfg = $query->assoc_array("select input.*, dvb_input.no_sdt, dvb_input.no_eit
@@ -197,6 +198,7 @@ function make_output_url_short($output_id){
   
         if(!$output_id) return;    
         $query = new db_query();
+        $output = '';
         $output_cfg = $query->assoc_array("select * from output
                                                   where output_id=".$output_id);
         $separator = '#';
