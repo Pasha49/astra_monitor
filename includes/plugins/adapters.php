@@ -46,6 +46,8 @@
               $adapter['status_sync'] = status_img($status[1]);
               $adapter['status_lock'] = status_img($status[0]);
 
+               $adapter['last_update'] = new_time(strtotime( $adapter['last_update']));
+              
               $adapter['adapter_buttons'] = template_parse('adapters/adapter_buttons.html', $adapter);;
               $json['data'][] = $adapter;
           }

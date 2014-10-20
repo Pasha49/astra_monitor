@@ -173,7 +173,6 @@
         $config['make_channel'][] = $channel;        
 
     }
-    //echo array_to_json($config);
 
     echo json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 

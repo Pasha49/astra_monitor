@@ -378,10 +378,10 @@
 					  $('td:eq(14)', row).css( "background-color" , 'red');
 					}
 					
+					$('td:eq(14)', row).html('<strong>' + data['last_update'] + '</strong>');
+					
 					$('td:eq(1)', row).html('<a href="#" onclick="edit_adapter_dialog(' + data['dvb_input_id'] + '); return false;">' + data['name'] + '</a>');
 					
-//					$('td:eq(10)', row).html("<table cellspacing=0 cellpadding=0 class='gradient_table' ><tr ><td class='gradient_progress' width='" + (data['signal'] + 1) + "%' ></td><td></td></tr></table>" );
-//					$('td:eq(11)', row).html("<table cellspacing=0 cellpadding=0 class='gradient_table' ><tr ><td class='gradient_progress' width='" + data['snr'] + "%' ></td><td></td></tr></table>");
 					$('td:eq(10)', row).html("<div><div class='gradient_progress' style='width: " + data['signal'] + '%' + "'></div><div class='space_progress'>" + data['signal'] + '%' + "</div></div>" );					
 					$('td:eq(11)', row).html("<div><div class='gradient_progress' style='width: " + data['snr'] + '%' + "'></div><div class='space_progress'>" + data['snr'] + '%' + "</div></div>" );					
 					

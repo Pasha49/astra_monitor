@@ -144,6 +144,8 @@
 					  $('td:eq(10)', row).css( "background-color" , 'red');
 					}
 					
+					$('td:eq(10)', row).html('<strong>' + data['last_update'] + '</strong>');
+					
 					if ( data['enable'] == "false" ) {
                      $('td:eq(5)', row).css( "background-color" , '#CCCCCC');
 					 $('td:eq(6)', row).css( "background-color" , '#CCCCCC');
