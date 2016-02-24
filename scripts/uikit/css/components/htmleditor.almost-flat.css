@@ -1,4 +1,4 @@
-/*! UIkit 2.11.0 | http://www.getuikit.com | (c) 2014 YOOtheme | MIT License */
+/*! UIkit 2.24.0 | http://www.getuikit.com | (c) 2014 YOOtheme | MIT License */
 /* ========================================================================
    Component: HTML editor
  ========================================================================== */
@@ -15,7 +15,7 @@
  */
 .uk-htmleditor-navbar:before,
 .uk-htmleditor-navbar:after {
-  content: " ";
+  content: "";
   display: table;
 }
 .uk-htmleditor-navbar:after {
@@ -38,7 +38,6 @@
  */
 .uk-htmleditor-navbar-nav > li > a {
   display: block;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
   text-decoration: none;
   /* 1 */
@@ -114,7 +113,7 @@
  */
 .uk-htmleditor-content:before,
 .uk-htmleditor-content:after {
-  content: " ";
+  content: "";
   display: table;
 }
 .uk-htmleditor-content:after {
@@ -144,7 +143,6 @@
  ========================================================================== */
 .uk-htmleditor-code,
 .uk-htmleditor-preview {
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 .uk-htmleditor-preview {
@@ -183,7 +181,6 @@
  ========================================================================== */
 .uk-htmleditor .CodeMirror {
   padding: 10px;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 /*
