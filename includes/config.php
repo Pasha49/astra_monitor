@@ -1,14 +1,12 @@
 <?php
-
-    require_once("conf.php");
-    define('SQL_HOST','localhost');
-    define('SQL_DB','astra');
-    define('SQL_USER','user');
-    define('SQL_PASSWORD','pas');
+	define('SQL_HOST','iptv.server.my');
+	define('SQL_DB','astra');
+	define('SQL_USER','asc_user');
+	define('SQL_PASSWORD','asc_password');
 
     //
     define('LANG','ru');
-    //Рсккомментируйте и впишите сервер, если хотите получать уведомления.
+	//Рсккомментируйте и впишите сервер, если хотите получать уведомления.
     //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
     define('XMPPPASS','iptvpass'); // пароль
     define('XMPPDOMAIN','server.my');   // имя домена  
@@ -23,14 +21,14 @@
     define('DEVINO_PHONE','+74957777777'); // Куда отправлять
     //Колическтво строк, хранящихся в логе
     define('LOG_LINES',300);
-
+    
     define('PAGE_RELOAD_TIME',60);//время автообновления страниц, секунды
-
+    
     //Поддержка udpxy для плеера
     //define('UDPXY_HOST','iptv2.server.my');
     //define('UDPXY_HOSTONSERVER',true);
     define('UDPXY_PORT','4050');
-
+    
 	setlocale (LC_ALL,'ru_RU.UTF-8');
 
 //-------System
@@ -53,5 +51,6 @@
           }
           $data['remote_ip'] = $_SERVER["REMOTE_ADDR"];
     }
+    
     
 ?>

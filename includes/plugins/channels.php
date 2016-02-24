@@ -1,5 +1,6 @@
 <?php
 
+
     if(isset($data['enable']) && $data['enable']) 
     {
         $data['enable']='true';
@@ -13,36 +14,6 @@
     }else{
         $data['event']='false';
     }
-
-    if(isset($data['keys_shar']) && $data['keys_shar']) 
-    {
-        $data['keys_shar']='true';
-    }else{
-        $data['keys_shar']='false';
-    }
-
-    if(isset($data['stalker_on']) && $data['stalker_on']) 
-    {
-        $data['stalker_on']='true';
-    }else{
-        $data['stalker_on']='false';
-    }
-
-    if(isset($data['stalker_on2']) && $data['stalker_on2']) 
-    {
-        $data['stalker_on2']='true';
-    }else{
-        $data['stalker_on2']='false';
-    }
-
-    if(isset($data['lumi_on']) && $data['lumi_on']) 
-    {
-        $data['lumi_on']='true';
-    }else{
-        $data['lumi_on']='false';
-    }
-
-
 
     function plugin_channels_main() {
         global $data, $lang;
@@ -66,11 +37,10 @@
         global $data, $lang;
 
         $query = new db_query();
-        $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr, name_rus, keys_shar, lumi_fr,
-            astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2,
+        $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr,
+            astra_instance.name as astra_name, enable, channel.event, astra_id,
             input.*, dvb_input.name,  output.output_id,
-            TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period,
-            TIME_TO_SEC(timediff(now(),input.last_problem)) as last_problem_period
+            TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period
             from channel
             left join astra_instance using(astra_id)
             left join output using(channel_id)
@@ -140,10 +110,6 @@
 
             $channel['enable_checked'] = $channel['enable'] == 'true'?'checked':'';
             $channel['event_checked'] = $channel['event'] == 'true'?'checked':'';
-            $channel['stalker_on_checked'] = $channel['stalker_on'] == 'true'?'checked':'';
-            $channel['stalker_on2_checked'] = $channel['stalker_on2'] == 'true'?'checked':'';
-            $channel['lumi_on_checked'] = $channel['lumi_on'] == 'true'?'checked':'';
-            $channel['keys_shar_checked'] = $channel['keys_shar'] == 'true'?'checked':'';
 
 
             $map_template_select = new web_select();
@@ -193,15 +159,9 @@
             $query = new db_query();
             $query->result("update channel set astra_id=".intval($data['astra_id']).",
                 name='".$query->escape($data['name'])."',
-                name_rus='".$query->escape($data['name_rus'])."',
-                lumi_fr='".$query->escape($data['lumi_fr'])."',
                 channel_pnr=".intval($data['channel_pnr']).",
                 `enable`='".$query->escape($data['enable'])."',
-                `event`='".$query->escape($data['event'])."',
-                `keys_shar`='".$query->escape($data['keys_shar'])."',
-                `stalker_on`='".$query->escape($data['stalker_on'])."',
-                `stalker_on2`='".$query->escape($data['stalker_on2'])."',
-                `lumi_on`='".$query->escape($data['lumi_on'])."'
+                `event`='".$query->escape($data['event'])."'
                 where channel_id=".intval($data['channel_id']));
 
             header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels&action=channel_info&channel_id='.intval($data['channel_id']),true, 303);

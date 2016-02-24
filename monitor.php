@@ -21,7 +21,8 @@
             bitrate = '".$query->escape($input_info['bitrate'])."',
             onair = '".$query->escape($input_info['onair'])."',
             last_update = now()
-            where channel_id = '".$query->escape($input_info['channel_id'])."'");
+            where channel_id = '".$query->escape($input_info['channel_id'])."'
+            and input_id = '".$query->escape($input_info['input_id'])."'");
     }
 
     if (isset($input_info['dvb_id'])) {
@@ -36,10 +37,10 @@
     }
 
     //Сообщения через xmpp/jabber
-//    if (defined('XMPPLOGIN')) {
-//        require_once("includes/XMPPHP/XMPP.php");
-//    }
-//    require_once("includes/xmpp_alerts.php");                
+    if (defined('XMPPLOGIN')) {
+        require_once("includes/XMPPHP/XMPP.php");
+    }
+    require_once("includes/xmpp_alerts.php");                
 
 ?>
 

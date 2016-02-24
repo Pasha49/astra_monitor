@@ -9,7 +9,7 @@
  */
 html {
   /* 1 */
-  font: normal 14px / 15px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: normal 14px / 20px "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* 2 */
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
@@ -844,7 +844,7 @@ iframe {
     width: 25%;
   }
   .uk-width-medium-3-4 {
-    width: 100%;
+    width: 75%;
   }
   /* Fifths */
   .uk-width-medium-1-5,

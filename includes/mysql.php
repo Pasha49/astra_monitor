@@ -74,9 +74,8 @@ class db_query {
             exit;
           }
 
-          mysqli_set_charset($this->link,"utf8");
           @mysqli_query($this->link, "SET NAMES 'utf8'");
-          //mysqli_query($this->link, "SET CHARACTER SET utf8");
+          @mysqli_query($this->link, "SET CHARACTER SET utf8");
     }
 
     function __construct($host = SQL_HOST, $user = SQL_USER, $password = SQL_PASSWORD, $db = SQL_DB) {

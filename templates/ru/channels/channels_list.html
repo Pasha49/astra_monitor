@@ -2,24 +2,16 @@
   <thead>
     <tr>
       <th >#</th>
-      <th >id</th>
       <th >Канал</th>
-      <th >Канал_rus</th>
-      <th >Keys</th>
-      <th >Stalker</th>
-      <th >Player</th>
-      <th >Lumi</th>
       <th >Astra</th>
       <th >Вход</th>
       <th >Выход</th>
-      <th >Lumi_fr</th>
-      <th align="center" >On</th>
-      <th align="center" >Open</th>
+      <th align="center" >Работает</th>
+      <th align="center" >Открыт</th>
       <th >Битрейт</th>
       <th >CC</th>
       <th >PES</th>
       <th >Обновлено</th>
-      <th >Проблемы</th>
       <th >&nbsp;</th>
     </tr>
   </thead>
@@ -93,125 +85,74 @@
 				],
 				"columns": [
 					{ "data": "num" },
-					{ "data": "channel_id" },
 					{ "data": "channel_name" },
-					{ "data": "name_rus" },
-					{ "data": "keys_shar" },
-					{ "data": "stalker_on" },
-					{ "data": "stalker_on2" },
-					{ "data": "lumi_on" },
 					{ "data": "astra_name" },
 					{ "data": "input" },
 					{ "data": "output" },
-					{ "data": "lumi_fr" },
 					{ "data": "onair", className: "align_center" },
 					{ "data": "scrambled", className: "align_center" },
 					{ "data": "bitrate" },
 					{ "data": "cc_error" },
 					{ "data": "pes_error" },
 					{ "data": "last_update" },
-					{ "data": "last_problem" },
 					{ "data": "channel_buttons" },
 				],
 				"rowCallback": function( row, data ) {
 					// Bold the grade for all 'A' grade browsers
-					//alert(data[11]);
+					//alert(data[6]);
 					
-					$('td:eq(1)', row).html(data['channel_id']);
-					$('td:eq(2)', row).html('<a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>');
-					$('td:eq(3)', row).html(data['name_rus']);
-					if(data['name_rus'].indexOf('HD') + 1)
-					{$('td:eq(3)', row).css( "color" , "#0000CD");}
-
-					$('td:eq(4)', row).html(data['keys_shar']);
-					if ( data['keys_shar'] == 'true' ) {
-					  $('td:eq(4)', row).html('<i class="uk-icon-check uk-icon-small" style="color: green" title="Есть"></i>');
-					// $('td:eq(4)', row).css( "background-color" , "#CCFFCC");
-					}else{$('td:eq(4)', row).html('<i class="uk-icon-remove uk-icon-small" style="color: #ffe0b2" title="Нет"></i>');}
-
-					$('td:eq(5)', row).html(data['stalker_on']);
-					if ( data['stalker_on'] == 'true' ) {
-					  $('td:eq(5)', row).html('<i class="uk-icon-check uk-icon-small" style="color: green" title="Есть"></i>');
-					// $('td:eq(5)', row).css( "background-color" , "#CCFFCC");
-					}else{$('td:eq(5)', row).html('<i class="uk-icon-remove uk-icon-small" style="color: gray" title="Нет"></i>');}
-
-					$('td:eq(6)', row).html(data['stalker_on2']);
-					if ( data['stalker_on2'] == 'true' ) {
-                                          $('td:eq(6)', row).html('<i class="uk-icon-check uk-icon-small" style="color: green" title="Есть"></i>');
-					//  $('td:eq(6)', row).css( "background-color" , "#CCFFCC");
-					}else{$('td:eq(6)', row).html('<i class="uk-icon-remove uk-icon-small" style="color: gray" title="Нет"></i>');}
-
-					$('td:eq(7)', row).html(data['lumi_on']);
-					if ( data['lumi_on'] == 'true' ) {
-                                          $('td:eq(7)', row).html('<i class="uk-icon-check uk-icon-small" style="color: green" title="Есть"></i>');
-					//  $('td:eq(7)', row).css( "background-color" , "#CCFFCC");
-					}else{$('td:eq(7)', row).html('<i class="uk-icon-remove uk-icon-small" style="color: gray" title="Нет"></i>');}
-
+					$('td:eq(1)', row).html('<a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>');
 					
-					$('td:eq(8)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
+					$('td:eq(2)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
 					if(data['input'] != null)
 					{
-						$('td:eq(9)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['input'] + '\').draw();"><strong>'+ data['input'] + '</strong></span>')					
+						$('td:eq(3)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['input'] + '\').draw();"><strong>'+ data['input'] + '</strong></span>')					
 					}
-
-					$('td:eq(11)', row).html(data['lumi_fr']);
-
+					
 					if ( data['onair'] == 'true' ) {
-						$('td:eq(12)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: green" title="Работает"></i>');
+						$('td:eq(5)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: green" title="Работает"></i>');
 					}else{
 						if ( data['scrambled'] == 'true' ) {
 							title = 'Нет канала на спутнике, или не верный номер канала';
 						}else{
 							title = 'Не работает';
 						}
-						$('td:eq(12)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: red" title="' + title + '"></i>');
-					    $('td:eq(12)', row).css( "background-color" , 'yellow');
-					    $('td:eq(17)', row).css( "background-color" , 'yellow');
+						$('td:eq(5)', row).html('<i class="uk-icon-power-off uk-icon-small" style="color: red" title="' + title + '"></i>');
+					    $('td:eq(5)', row).css( "background-color" , 'yellow');
 					}
 					
 					if ( data['scrambled_bgcolor'] == 'true' ) {
-						 $('td:eq(13)', row).html('<i class="uk-icon-lock uk-icon-small" style="color: red" title="Канал закодирован"></i>');
-						 $('td:eq(13)', row).css( "background-color" , 'orange');
+						 $('td:eq(6)', row).html('<i class="uk-icon-lock uk-icon-small" style="color: red" title="Канал закодирован"></i>');
+						 $('td:eq(6)', row).css( "background-color" , 'orange');
 					}else{
-						 $('td:eq(13)', row).html('<i class="uk-icon-unlock uk-icon-small" style="color: orange" title="Канал открыт"></i>');
+						 $('td:eq(6)', row).html('<i class="uk-icon-unlock uk-icon-small" style="color: orange" title="Канал открыт"></i>');
 					}
 
 					if ( data['bitrate'] < 100 ) {
-					  $('td:eq(14)', row).css( "background-color" , '#FDD');
+					  $('td:eq(7)', row).css( "background-color" , '#FDD');
 					}
-					$('td:eq(14)', row).html( data['bitrate'] + ' kBit');
+					$('td:eq(7)', row).html( data['bitrate'] + ' kBit');
 
 					if ( data['cc_error'] >5 ) {
-					  $('td:eq(15)', row).css( "background-color" , "#C4DEFF");
+					  $('td:eq(8)', row).css( "background-color" , "#C4DEFF");
 					}
 
 					if ( data['pes_error'] >5 ) {
-					  $('td:eq(16)', row).css( "background-color" , "#C4DEFF");
+					  $('td:eq(9)', row).css( "background-color" , "#C4DEFF");
 					}
 					if ( data['last_update_period'] > 30*60 ) {
-					  $('td:eq(17)', row).css( "background-color" , 'red');
+					  $('td:eq(10)', row).css( "background-color" , 'red');
 					}
 					
-					$('td:eq(17)', row).html('<strong>' + data['last_update'] + '</strong>');
-
-					if ( data['last_problem_period'] < 30*60 ) {
-					  $('td:eq(18)', row).css( "background-color" , 'orange');
-					}
-					if ( data['last_problem_period'] < 1 ) {
-					  $('td:eq(18)', row).css( "background-color" , '');
-					}
-					
-					$('td:eq(18)', row).html('<strong>' + data['last_problem'] + '</strong>');
-
+					$('td:eq(10)', row).html('<strong>' + data['last_update'] + '</strong>');
 					
 					if ( data['enable'] == "false" ) {
-                     $('td:eq(12)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(13)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(14)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(15)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(16)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(17)', row).css( "background-color" , '#CCCCCC');
-					 $('td:eq(18)', row).css( "background-color" , '#CCCCCC');
+                     $('td:eq(5)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(6)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(7)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(8)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(9)', row).css( "background-color" , '#CCCCCC');
+					 $('td:eq(10)', row).css( "background-color" , '#CCCCCC');
                    }
 				}
 			});

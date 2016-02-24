@@ -133,7 +133,7 @@
         $config['newcamd'][]=$cam;
     }
 
-    $config_request->result("select channel_id as id, name, channel_pnr, event, stalker_on, stalker_on2, lumi_on, enable from channel
+    $config_request->result("select channel_id as id, name, channel_pnr, event, enable from channel
         where astra_id='".intval($data['astra_id'])."'");
 
     $io_request = new db_query();
@@ -143,9 +143,6 @@
         $channel=$cfg_data;
         if ($cfg_data['enable'] == 'true') $channel['enable'] = true; else $channel['enable'] = false;
         if ($cfg_data['event'] == 'true') $channel['event'] = true; else $channel['event'] = false;
-        if ($cfg_data['stalker_on'] == 'true') $channel['stalker_on'] = true; else $channel['stalker_on'] = false;
-        if ($cfg_data['stalker_on2'] == 'true') $channel['stalker_on2'] = true; else $channel['stalker_on2'] = false;
-        if ($cfg_data['lumi_on'] == 'true') $channel['lumi_on'] = true; else $channel['lumi_on'] = false;
 
         $io_request->result("select input_id from input
             where channel_id=".$cfg_data['id'].' order by priority');
