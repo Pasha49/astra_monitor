@@ -10,7 +10,7 @@
         switch ($input_cfg['type'])
         {
             case 'dvb':
-                $input = 'dvb://dvb_'.$input_cfg['dvb_input_id']." (".$input_cfg['name'].")";
+                $input = ''.$input_cfg['dvb_input_id']." (".$input_cfg['name'].")";
                 break;
             case 'file':
                 #file://path

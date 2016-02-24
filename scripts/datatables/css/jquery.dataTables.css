@@ -203,7 +203,7 @@ table.dataTable.nowrap th, table.dataTable.nowrap td {
 }
 table.dataTable.compact thead th,
 table.dataTable.compact thead td {
-  padding: 5px 9px;
+  padding: 5px 1px;
 }
 table.dataTable.compact tfoot th,
 table.dataTable.compact tfoot td {
