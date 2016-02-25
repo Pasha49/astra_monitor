@@ -1,10 +1,10 @@
 <?php
 
     require_once("conf.php");
-    define('SQL_HOST','localhost');
-    define('SQL_DB','astra');
-    define('SQL_USER','user');
-    define('SQL_PASSWORD','pas');
+    //define('SQL_HOST','localhost');
+    //define('SQL_DB','astra');
+    //define('SQL_USER','user');
+    //define('SQL_PASSWORD','pas');
 
     //
     define('LANG','ru');

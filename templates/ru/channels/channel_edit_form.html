@@ -60,12 +60,6 @@
       </div>
     </div>
     <div class="uk-form-row">
-      <label class="uk-form-label" for="name">PNR:</label>
-      <div class="uk-form-controls">
-        <input name="channel_pnr" id="channel_pnr" value="{channel_pnr}" maxlength="8">&nbsp;&nbsp;(установка PNR для всех источников, 0 - не устанавливать)
-      </div>
-    </div>
-    <div class="uk-form-row">
       <div class="uk-form-controls">
         <button type="submit" class="uk-button uk-button-success" ><i class="uk-icon-save"></i> Сохранить</button>
       </div>
@@ -105,31 +99,6 @@
     <div class="uk-form-row">
       <div class="uk-form-controls">
         <button class="uk-button uk-button-primary" onclick="return add_output_dialog()" ><i class="uk-icon-plus"></i> Добавить</button>
-      </div>
-    </div>
-  </fieldset>
-  <fieldset data-uk-margin class="uk-form-horizontal">
-    <legend>Глобальное преобразования PID на выходе </legend>
-    <div class="uk-form-row">
-      <table width="100%" border="0" cellspacing="0" cellpadding="0" id="map_list" class="display compact nowrap">
-        <thead id="map_list_header">
-          <tr>
-            <th align="left">Входной PID</th>
-            <th align="left">Выходной PID</th>
-            <th>&nbsp;</th>
-            <th>&nbsp;</th>
-          </tr>
-        </thead>
-      </table>
-    </div>
-    <div class="uk-form-row">
-      <div class="uk-form-controls">
-        <button class="uk-button uk-button-primary" onclick="return add_map_dialog()"><i class="uk-icon-plus"></i> Добавить</button>
-        &nbsp;&nbsp;&nbsp;
-        Вставить из шаблона {map_template_select}
-        <button class="uk-button uk-button-primary" onclick="return add_map_template()"> <i class="uk-icon-copy"></i> </button>
-        &nbsp;&nbsp;&nbsp;
-        <button class="uk-button uk-button-danger" onclick="return delete_all_maps()"><i class="uk-icon-trash-o"></i> Удалить все</button>
       </div>
     </div>
   </fieldset>
@@ -725,49 +694,7 @@
 				return false;
 		}
 		
-		function add_map_dialog()
-		{
-				$('#map_submit_button').html('<i class="uk-icon-plus"></i> Добавить');
-				$.UIkit.modal("#map-edit-form").show();
-				$("#map-edit-form #input_pid").val("");
-				$("#map-edit-form #output_pid").val("");
-				$("#map-edit-form #action").val("add_map");
-				return false;
-		}
 
-	
-	function add_map_template(){
-		if (confirm("Добавить приобразования из шаблона?")) {
-			$.ajax({
-				url: "{php_self}",
-				type: "POST",
-				data: { plugin : "channels", action : 'add_map_template', channel_id : "{channel_id}", map_template_id : $('#map_template_id').val() },
-				async: true,
-				success: function(html){  
-					refresh_maps();
-				}  
-			});
-		}else{
-			return false;
-		}
-	}
-	
-	function delete_all_maps(){
-		if (confirm("Удалить все преобразования?")) {
-			$.ajax({
-					url: "{php_self}",
-					type: "POST",
-					data: { plugin : "channels", action : 'delete_all_maps', channel_id : "{channel_id}" },
-					async: true,
-					success: function(html){  
-						refresh_maps();
-					}  
-				});
-			}else{
-				return false;
-			}
-	}
-	
 	function delete_input(input_id)
 	{
 		if (confirm("Удалить вход?")) {
