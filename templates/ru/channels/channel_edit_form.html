@@ -729,23 +729,6 @@
 		}
 	}
 	
-	function delete_map(map_id)
-	{
-		if (confirm("Удалить преобразование?")) {
-			$.ajax({
-				url: "{php_self}",
-				type: "POST",
-				data: { plugin : "channels", action : 'delete_map', channel_id : "{channel_id}" , map_id : map_id },
-				async: true,
-				success: function(html){  
-					refresh_maps();
-				}  
-			});	
-		} else {
-			return false;
-		}
-	}
-	
 	function delete_filter(filter_id, input_id)
 	{
 		if (confirm("Удалить фильтр?")) {
