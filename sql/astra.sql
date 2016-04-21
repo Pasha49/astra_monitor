@@ -1,3 +1,18 @@
+/*
+Navicat MySQL Data Transfer
+
+Source Server         : ASTRA
+Source Server Version : 50546
+Source Host           : localhost:3306
+Source Database       : astra
+
+Target Server Type    : MYSQL
+Target Server Version : 50546
+File Encoding         : 65001
+
+Date: 2016-04-21 16:09:55
+*/
+
 SET FOREIGN_KEY_CHECKS=0;
 
 -- ----------------------------
@@ -16,7 +31,7 @@ PRIMARY KEY (`astra_id`)
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=60
+AUTO_INCREMENT=63
 
 ;
 
@@ -25,11 +40,12 @@ AUTO_INCREMENT=60
 -- ----------------------------
 DROP TABLE IF EXISTS `channel`;
 CREATE TABLE `channel` (
-`channel_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
+`channel_id`  int(11) UNSIGNED NOT NULL ,
 `astra_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `name_rus`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `lumi_fr`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
+`type`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `enable`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'true' ,
 `event`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'true' ,
 `current_input_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
@@ -44,26 +60,6 @@ INDEX `channel_astra_fk` (`astra_id`) USING BTREE
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=477
-
-;
-
--- ----------------------------
--- Table structure for `config`
--- ----------------------------
-DROP TABLE IF EXISTS `config`;
-CREATE TABLE `config` (
-`value_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`astra_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`value`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-PRIMARY KEY (`value_id`),
-FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-INDEX `config_astra_fk` (`astra_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
 
 ;
 
@@ -72,7 +68,7 @@ AUTO_INCREMENT=1
 -- ----------------------------
 DROP TABLE IF EXISTS `dvb_input`;
 CREATE TABLE `dvb_input` (
-`dvb_input_id`  int(11) NOT NULL AUTO_INCREMENT ,
+`dvb_input_id`  varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL ,
 `type`  enum('S','S2','T','T2','C','ASI') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'S' ,
 `name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `adapter`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
@@ -112,57 +108,6 @@ PRIMARY KEY (`dvb_input_id`)
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=53
-
-;
-
--- ----------------------------
--- Table structure for `filter`
--- ----------------------------
-DROP TABLE IF EXISTS `filter`;
-CREATE TABLE `filter` (
-`filter_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`input_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`pid`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-PRIMARY KEY (`filter_id`),
-FOREIGN KEY (`input_id`) REFERENCES `input` (`input_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-INDEX `filter_input_fk` (`input_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
-
-;
-
--- ----------------------------
--- Table structure for `filter_template`
--- ----------------------------
-DROP TABLE IF EXISTS `filter_template`;
-CREATE TABLE `filter_template` (
-`filter_template_id`  int(11) UNSIGNED NOT NULL ,
-`name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-UNIQUE INDEX `filter_template_id` (`filter_template_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-
-;
-
--- ----------------------------
--- Table structure for `filter_template_data`
--- ----------------------------
-DROP TABLE IF EXISTS `filter_template_data`;
-CREATE TABLE `filter_template_data` (
-`filter_template_data_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`filter_template_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`pid`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-PRIMARY KEY (`filter_template_data_id`),
-FOREIGN KEY (`filter_template_id`) REFERENCES `filter_template` (`filter_template_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-INDEX `filter_templ_data_fk` (`filter_template_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
 
 ;
 
@@ -171,9 +116,7 @@ AUTO_INCREMENT=1
 -- ----------------------------
 DROP TABLE IF EXISTS `input`;
 CREATE TABLE `input` (
-`input_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
 `channel_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`priority`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `type`  enum('dvb','udp','file','http') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'dvb' ,
 `loop`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `lock`  varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
@@ -183,8 +126,10 @@ CREATE TABLE `input` (
 `rtp`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `socket_size`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `renew`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`dvb_input_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
+`dvb_input_id`  varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '0' ,
+`input_0_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `path`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
+`input_0`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `buffer_size`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `login`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `password`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
@@ -202,123 +147,12 @@ CREATE TABLE `input` (
 `last_update`  timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ,
 `last_problem`  timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' ,
 `no_analyze`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
-`shift`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`filter`  varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL ,
-PRIMARY KEY (`input_id`, `cc_error`),
+PRIMARY KEY (`channel_id`),
 FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
 INDEX `channel_newcamd_fk` (`channel_id`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=504
-
-;
-
--- ----------------------------
--- Table structure for `map`
--- ----------------------------
-DROP TABLE IF EXISTS `map`;
-CREATE TABLE `map` (
-`map_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`channel_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`input_pid`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`output_pid`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-PRIMARY KEY (`map_id`),
-FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-UNIQUE INDEX `channel_output` (`channel_id`, `output_pid`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=4
-
-;
-
--- ----------------------------
--- Table structure for `map_template`
--- ----------------------------
-DROP TABLE IF EXISTS `map_template`;
-CREATE TABLE `map_template` (
-`map_template_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-PRIMARY KEY (`map_template_id`)
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
-
-;
-
--- ----------------------------
--- Table structure for `map_template_data`
--- ----------------------------
-DROP TABLE IF EXISTS `map_template_data`;
-CREATE TABLE `map_template_data` (
-`map_template_data_id`  int(11) NOT NULL AUTO_INCREMENT ,
-`map_template_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`input_pid`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`output_pid`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-PRIMARY KEY (`map_template_data_id`),
-FOREIGN KEY (`map_template_id`) REFERENCES `map_template` (`map_template_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-INDEX `map_templ_data_fk` (`map_template_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
-
-;
-
--- ----------------------------
--- Table structure for `mixaudio`
--- ----------------------------
-DROP TABLE IF EXISTS `mixaudio`;
-CREATE TABLE `mixaudio` (
-`mixaudio_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`output_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`pid`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`mode`  varchar(2) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-PRIMARY KEY (`mixaudio_id`),
-FOREIGN KEY (`output_id`) REFERENCES `output` (`output_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-INDEX `mixaudio_output_fk` (`output_id`) USING BTREE 
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
-
-;
-
--- ----------------------------
--- Table structure for `mpts`
--- ----------------------------
-DROP TABLE IF EXISTS `mpts`;
-CREATE TABLE `mpts` (
-`mpts_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-PRIMARY KEY (`mpts_id`)
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
-
-;
-
--- ----------------------------
--- Table structure for `newcamd`
--- ----------------------------
-DROP TABLE IF EXISTS `newcamd`;
-CREATE TABLE `newcamd` (
-`newcamd_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
-`name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`host`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`port`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-`timeout`  int(11) UNSIGNED NOT NULL DEFAULT 10 ,
-`user`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`pass`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`key`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '0102030405060708091011121314' ,
-`disable_emm`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
-PRIMARY KEY (`newcamd_id`)
-)
-ENGINE=InnoDB
-DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=1
 
 ;
 
@@ -327,7 +161,7 @@ AUTO_INCREMENT=1
 -- ----------------------------
 DROP TABLE IF EXISTS `output`;
 CREATE TABLE `output` (
-`output_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
+`output_id`  int(11) UNSIGNED NOT NULL ,
 `channel_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `type`  enum('udp','file','http') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'udp' ,
 `interface`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
@@ -338,20 +172,20 @@ CREATE TABLE `output` (
 `buffer_fill`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `buffer_prefill`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `ttl`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
+`output_0_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `rtp`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `sync`  enum('false','true') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `path`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
+`output_0`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `m2ts`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `biss`  varchar(16) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `keep_active`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `cbr`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
-PRIMARY KEY (`output_id`),
-FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+PRIMARY KEY (`channel_id`),
 INDEX `output_channel_fk` (`channel_id`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=471
 
 ;
 
@@ -375,72 +209,7 @@ AUTO_INCREMENT=5
 -- ----------------------------
 -- Auto increment value for `astra_instance`
 -- ----------------------------
-ALTER TABLE `astra_instance` AUTO_INCREMENT=60;
-
--- ----------------------------
--- Auto increment value for `channel`
--- ----------------------------
-ALTER TABLE `channel` AUTO_INCREMENT=477;
-
--- ----------------------------
--- Auto increment value for `config`
--- ----------------------------
-ALTER TABLE `config` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `dvb_input`
--- ----------------------------
-ALTER TABLE `dvb_input` AUTO_INCREMENT=53;
-
--- ----------------------------
--- Auto increment value for `filter`
--- ----------------------------
-ALTER TABLE `filter` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `filter_template_data`
--- ----------------------------
-ALTER TABLE `filter_template_data` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `input`
--- ----------------------------
-ALTER TABLE `input` AUTO_INCREMENT=504;
-
--- ----------------------------
--- Auto increment value for `map`
--- ----------------------------
-ALTER TABLE `map` AUTO_INCREMENT=4;
-
--- ----------------------------
--- Auto increment value for `map_template`
--- ----------------------------
-ALTER TABLE `map_template` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `map_template_data`
--- ----------------------------
-ALTER TABLE `map_template_data` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `mixaudio`
--- ----------------------------
-ALTER TABLE `mixaudio` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `mpts`
--- ----------------------------
-ALTER TABLE `mpts` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `newcamd`
--- ----------------------------
-ALTER TABLE `newcamd` AUTO_INCREMENT=1;
-
--- ----------------------------
--- Auto increment value for `output`
--- ----------------------------
-ALTER TABLE `output` AUTO_INCREMENT=471;
+ALTER TABLE `astra_instance` AUTO_INCREMENT=63;
 
 -- ----------------------------
 -- Auto increment value for `users`
