@@ -78,11 +78,6 @@
         </thead>
       </table>
     </div>
-    <div class="uk-form-row">
-      <div class="uk-form-controls">
-        <button class="uk-button uk-button-primary" onclick="return add_input_dialog()" ><i class="uk-icon-plus"></i> Добавить</button>
-      </div>
-    </div>
   </fieldset>
   <fieldset data-uk-margin class="uk-form-horizontal">
     <legend>Выходы </legend>
@@ -96,345 +91,11 @@
         </thead>
       </table>
     </div>
-    <div class="uk-form-row">
-      <div class="uk-form-controls">
-        <button class="uk-button uk-button-primary" onclick="return add_output_dialog()" ><i class="uk-icon-plus"></i> Добавить</button>
-      </div>
-    </div>
   </fieldset>
   <input type="hidden" name='plugin' id='plugin' value="channels">
   <input type="hidden" name='action' id='action' value="edit_channel">
   <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
 </form>
-<div id="map-edit-form" class="uk-modal">
-  <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
-    <form action="{php_self}" id="map-edit-form-f" class="uk-form">
-      <fieldset data-uk-margin class="uk-form-horizontal">
-        <legend>Преобразование PID</legend>
-        <div class="uk-form-row">
-          <label for='input_pid' class="uk-form-label">Входящий PID:</label>
-          <div class="uk-form-controls">
-            <input name='input_pid' id='input_pid' type="text" maxlength="50" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='output_pid' class="uk-form-label">Исходящий PID:</label>
-          <div class="uk-form-controls">
-            <input name='output_pid' id='output_pid' type="text" maxlength="50" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <div class="uk-form-controls">
-            <button type="submit" class="uk-button uk-button-success" id="map_submit_button">Добавить</button>
-            <input type="hidden" name='plugin' id='plugin' value="channels">
-            <input type="hidden" name='action' id='action' value="edit_map">
-            <input type="hidden" name='map_id' id='map_id' value="">
-            <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
-          </div>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-</div>
-<div id="output-edit-form" class="uk-modal">
-  <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
-    <form action="{php_self}" id="output-edit-form-f" method="get" class="uk-form">
-      <fieldset data-uk-margin class="uk-form-horizontal" >
-        <legend>Параметры выхода</legend>
-        <div class="uk-form-row">
-          <label for='type' class="uk-form-label">Тип:</label>
-          <div class="uk-form-controls">
-            <select name="type" id="type" onchange="show_output_type_table()">
-              <option>udp</option>
-              <option>http</option>
-              <option>file</option>
-            </select>
-          </div>
-        </div>
-        <div id="out_udp" class="uk-margin-top" style="display: none">
-          <div class="uk-form-row">
-            <label for='address' class="uk-form-label">Адрес:</label>
-            <div class="uk-form-controls">
-              <input id='address' name='address' type="text" maxlength="16" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='port' class="uk-form-label">Порт:</label>
-            <div class="uk-form-controls">
-              <input id='port' name='port' type="text" maxlength="16" class="uk-form-width-small">
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='interface' class="uk-form-label">Интерфейс</label>
-            <div class="uk-form-controls">
-              <input id='interface' name='interface' type="text" maxlength="16" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='rtp' class="uk-form-label">RTP:</label>
-            <div class="uk-form-controls">
-              <input id='rtp' name='rtp' type="checkbox"  />
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='sync' class="uk-form-label">Выровнять поток:</label>
-            <div class="uk-form-controls">
-              <input id='sync' name='sync' type="checkbox" />
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='cbr' class="uk-form-label">CBR:</label>
-            <div class="uk-form-controls">
-              <input id='cbr' name='cbr' type="text" maxlength="5"/> Мбит
-            </div>
-          </div>
-          
-          
-          <div class="uk-form-row">
-            <label for='ttl' class="uk-form-label">TTL:</label>
-            <div class="uk-form-controls">
-              <input id='ttl' name='ttl' type="text" maxlength="16" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='socket_size' class="uk-form-label">Буфер сокета, байт:</label>
-            <div class="uk-form-controls">
-              <input id='socket_size' name='socket_size' type="text" maxlength="16" >
-            </div>
-          </div>
-        </div>
-        <div id="out_http" style="display: none" class="uk-margin-top">
-          <div class="uk-form-row">
-            <label for='interface' class="uk-form-label">Интерфейс:</label>
-            <div class="uk-form-controls">
-              <input id='interface' name='interface' type="text" maxlength="16" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='port' class="uk-form-label">Порт:</label>
-            <div class="uk-form-controls">
-              <input id='port' name='port' type="text" maxlength="16" class="uk-form-width-small">
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='path' class="uk-form-label">Путь:</label>
-            <div class="uk-form-controls">
-              <input id='path' name='path' type="text" maxlength="512" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='keep_active' class="uk-form-label">Всегда активен:</label>
-            <div class="uk-form-controls">
-              <input id='keep_active' name='keep_active' type="checkbox" />
-            </div>
-          </div>
-        </div>
-        <div id="out_file" style="display: none" class="uk-margin-top">
-          <div class="uk-form-row">
-            <label for='path' class="uk-form-label">Путь:</label>
-            <div class="uk-form-controls">
-              <input id='path' name='path' type="text" maxlength="512" >
-            </div>
-          </div>
-          <div class="uk-form-row">
-            <label for='m2ts' class="uk-form-label">m2ts:</label>
-            <div class="uk-form-controls">
-              <input type="checkbox" name="m2ts" id="m2ts" />
-            </div>
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <div class="uk-form-controls">
-            <button type="submit" class="uk-button uk-button-success" id="output_submit_button">Добавить</button>
-            <input type="hidden" name='plugin' id='plugin' value="channels">
-            <input type="hidden" name='action' id='action' value="edit_output">
-            <input type="hidden" name='output_id' id='output_id' value="">
-            <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
-          </div>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-</div>
-<div id="input-edit-form" class="uk-modal">
-  <div class="uk-modal-dialog"> <a class="uk-modal-close uk-close" title="Закрыть"></a>
-    <form action="{php_self}" id="input-edit-form-f" method="get" class="uk-form">
-      <fieldset data-uk-margin class="uk-form-horizontal" >
-        <legend>Параметры входа</legend>
-        <div class="uk-form-row">
-          <label for='type' class="uk-form-label">Тип:</label>
-          <div class="uk-form-controls">
-            <select name="type" id="type" onchange="show_input_type_table()">
-              <option>dvb</option>
-              <option>udp</option>
-              <option>http</option>
-              <option>file</option>
-            </select>
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='priority' class="uk-form-label">Приоритет:</label>
-          <div class="uk-form-controls">
-            <input name='priority' id="priority" type="text" maxlength="5" >
-          </div>
-        </div>
-      </fieldset>
-      <fieldset data-uk-margin class="uk-form-horizontal" id="in_dvb" >
-        <div class="uk-form-row">
-          <label for='dvb_nput_id' class="uk-form-label">Адаптер</label>
-          <div class="uk-form-controls" id='dvb_input_select'> </div>
-        </div>
-      </fieldset>
-      <fieldset data-uk-margin class="uk-form-horizontal" id="in_udp" >
-        <div class="uk-form-row uk-margin-small-top">
-          <label for='address' class="uk-form-label">Адрес:</label>
-          <div class="uk-form-controls">
-            <input id='address' name='address' type="text" maxlength="16" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='port' class="uk-form-label">Порт:</label>
-          <div class="uk-form-controls">
-            <input id='port' name='port' type="text" maxlength="16" class="uk-form-width-small">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='interface' class="uk-form-label">Интерфейс</label>
-          <div class="uk-form-controls">
-            <input id='interface' name='interface' type="text" maxlength="16" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='rtp' class="uk-form-label">RTP:</label>
-          <div class="uk-form-controls">
-            <input id='rtp' name='rtp' type="checkbox"  />
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='renew' class="uk-form-label">Переподписка, сек:</label>
-          <div class="uk-form-controls">
-            <input id='renew' name='renew' type="text" maxlength="6"  />
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='socket_size' class="uk-form-label">Буфер сокета, байт:</label>
-          <div class="uk-form-controls">
-            <input id='socket_size' name='socket_size' type="text" maxlength="16" >
-          </div>
-        </div>
-      </fieldset>
-      <fieldset data-uk-margin class="uk-form-horizontal" id="in_http" >
-        <div class="uk-form-row">
-          <label for='address' class="uk-form-label">Адрес:</label>
-          <div class="uk-form-controls">
-            <input id='address' name='address' type="text" maxlength="16" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='port' class="uk-form-label">Порт:</label>
-          <div class="uk-form-controls">
-            <input id='port' name='port' type="text" maxlength="16" class="uk-form-width-small">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='path' class="uk-form-label">Путь:</label>
-          <div class="uk-form-controls">
-            <input id='path' name='path' type="text" maxlength="512" >
-          </div>
-        </div>
-          <div class="uk-form-row">
-            <label for='sync' class="uk-form-label">Буферизация потока:</label>
-            <div class="uk-form-controls">
-              <input id='sync' name='sync' type="checkbox" />
-            </div>
-          </div>
-        
-      </fieldset>
-      <fieldset data-uk-margin class="uk-form-horizontal" id="in_file" >
-        <div class="uk-form-row">
-          <label for='path' class="uk-form-label">Путь:</label>
-          <div class="uk-form-controls">
-            <input id='path' name='path' type="text" maxlength="512" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='lock' class="uk-form-label">Файл для сохранения позиции:</label>
-          <div class="uk-form-controls">
-            <input id='lock' name='lock' type="text" maxlength="512" >
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='loop' class="uk-form-label">Повтор:</label>
-          <div class="uk-form-controls">
-            <input id='loop' name='loop' type="checkbox"  />
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='buffer_size' class="uk-form-label">Размер буфера, МБ</label>
-          <div class="uk-form-controls">
-            <input id='buffer_size' name='buffer_size' type="text" maxlength="4" >
-          </div>
-        </div>
-      </fieldset>
-      <fieldset data-uk-margin class="uk-form-horizontal" >
-        <div class="uk-form-row">
-          <label for='pnr' class="uk-form-label">PNR:</label>
-          <div class="uk-form-controls">
-            <input id='pnr' name='pnr' type="text" maxlength="16" class="">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='set_pnr' class="uk-form-label">Уст. PNR</label>
-          <div class="uk-form-controls">
-            <input id='set_pnr' name='set_pnr' type="text" maxlength="16" class="">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='filter' class="uk-form-label">Фильтр PID (через запятую):</label>
-          <div class="uk-form-controls">
-            <input id='filter' name='filter' type="text" maxlength="50" class="">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='cam' class="uk-form-label">CAM:</label>
-          <div class="uk-form-controls">
-            <select name="cam" id="cam" onchange="">
-              <option value=''>Нет</option>
-              <option value='hardware'>Аппаратный</option>
-              <option value='newcamd'>Newcamd</option>
-              <option value='biss'>BISS</option>
-            </select>
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='newcamd_id' class="uk-form-label">Аккаунт newcamd:</label>
-          <div class="uk-form-controls" id='newcamd_select'> </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='cas_data' class="uk-form-label">Параметры SoftCam:</label>
-          <div class="uk-form-controls">
-            <input id='cas_data' name='cas_data' type="text" maxlength="30" class="">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='biss' class="uk-form-label">Ключ BISS:</label>
-          <div class="uk-form-controls">
-            <input id='biss' name='biss' type="text" maxlength="30" class="">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <div class="uk-form-controls">
-            <button type="submit" class="uk-button uk-button-success" id="input_submit_button">Добавить</button>
-            <input type="hidden" name='plugin' id='plugin' value="channels">
-            <input type="hidden" name='action' id='action' value="edit_input">
-            <input type="hidden" name='input_id' id='input_id' value="">
-            <input type="hidden" name='channel_id' id='channel_id' value="{channel_id}">
-          </div>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-</div>
 <script type="text/javascript">
 		
 		function channel_reload_astra()
@@ -729,22 +390,6 @@
 		}
 	}
 	
-	function delete_filter(filter_id, input_id)
-	{
-		if (confirm("Удалить фильтр?")) {
-			$.ajax({
-				url: "{php_self}",
-				type: "POST",
-				data: { plugin : "channels", action : 'delete_filter', input_id : input_id , filter_id : filter_id },
-				async: true,
-				success: function(html){  
-					refresh_filters();
-				}  
-			});	
-		} else {
-			return false;
-		}
-	}
 	
 	function refresh_inputs()
 	{
@@ -756,20 +401,10 @@
 		outputsTable.ajax.reload();
 	}
 	
-	function refresh_maps()
-	{
-		mapsTable.ajax.reload();
-	}
 	
-	function refresh_filters()
-	{
-		filtersTable.ajax.reload();
-	}
 	
 	var inputsTable;
 	var outpusTable;
-	var mapsTable;
-	var filtersTable;
 	
 	$(document).ready(function() {
 		//refresh_inputs();
@@ -784,7 +419,7 @@
 				"info": false,
 				"autoWidth": false,
 				"stateSave": false,
-				"ajax": "{php_self}?plugin=channels&action=get_inputs&channel_id={channel_id}",
+				"ajax": "{php_self}?plugin=channels&action=get_inputs",
 				"language": {
                 	"url": "scripts/datatables/i18n/Russian.lang"
             	},
@@ -811,24 +446,6 @@
 				],
 			});
 	
-		mapsTable = $('#map_list').DataTable( {
-				"paging": false,
-				"lengthChange": false,
-				"searching": false,
-				"ordering": false,
-				"info": false,
-				"autoWidth": false,
-				"stateSave": false,
-				"ajax": "{php_self}?plugin=channels&action=get_maps&channel_id={channel_id}",
-				"language": {
-                	//"url": "scripts/datatables/i18n/Russian.lang"
-            	},
-				"columnDefs": [
-					  { "width": "100px", "targets": [ 0 ] },
-					  { "width": "100px", "targets": [ 1 ] },
-					  { "width": "100px", "targets": [ 3 ] },
-				],
-			});
 		
 	})
 </script> 

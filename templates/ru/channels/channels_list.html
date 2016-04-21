@@ -101,8 +101,8 @@
 					{ "data": "stalker_on2" },
 					{ "data": "lumi_on" },
 					{ "data": "astra_name" },
-					{ "data": "input" },
-					{ "data": "output" },
+					{ "data": "input_crop" },
+					{ "data": "output_0" },
 					{ "data": "lumi_fr" },
 					{ "data": "onair", className: "align_center" },
 					{ "data": "scrambled", className: "align_center" },
@@ -148,10 +148,10 @@
 					}else{$('td:eq(7)', row).html('<i class="uk-icon-remove uk-icon-small" style="color: gray" title="Нет"></i>');}
 
 					
-					$('td:eq(8)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + ' (<strong>'+ data['astra_id'] + '</strong>)</a>');
+					$('td:eq(8)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['astra_name'] + '\').draw();">'+ data['astra_name'] + '</a>');
 					if(data['input'] != null)
 					{
-						$('td:eq(9)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['input'] + '\').draw();"><strong>'+ data['input'] + '</strong></span>')					
+						$('td:eq(9)', row).html('<span style="cursor:pointer" onClick="channelsTable.search(\''+ data['input_crop'] + '\').draw();"><strong>'+ data['input_crop'] + '</strong></span>')					
 					}
 
 					$('td:eq(11)', row).html(data['lumi_fr']);

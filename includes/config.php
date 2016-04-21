@@ -1,12 +1,17 @@
 <?php
 
-    require_once("conf.php");
+
+if (file_exists("conf.php")) {
+    include_once("conf.php");
+} else {
     define('SQL_HOST','localhost');
     define('SQL_DB','astra');
     define('SQL_USER','user');
     define('SQL_PASSWORD','pas');
+}
+    //Длина вывода input
+    define('LEN_INPUT','30');
 
-    //
     define('LANG','ru');
     //Рсккомментируйте и впишите сервер, если хотите получать уведомления.
     //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя

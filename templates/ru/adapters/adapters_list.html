@@ -3,16 +3,17 @@
     <tr>
       <th >ID</th>
       <th >Название</th>
+      <th >Параметры</th>
       <th >Тип</th>
-      <th >Адаптер</th>
-      <th >Устройство</th>
-      <th >Signal</th>
-      <th >Carrier</th>
-      <th >FEC</th>
-      <th >Sync</th>
-      <th >Lock</th>
-      <th >Сигнал</th>
-      <th >SNR</th>
+      <th title="Adapter">Ad-r</th>
+      <th title="Device">De-e</th>
+      <th title="Device">MAC</th>
+      <th title="Signa">S</th>
+      <th title="Carrier">C</th>
+      <th title="FEC">F</th>
+      <th title="Sync">S</th>
+      <th title="Loc">L</th>
+      <th >Сигнал/SNR</th>
       <th >BER</th>
       <th >UNC</th>
       <th >Обновлено</th>
@@ -350,16 +351,17 @@
 				"columns": [
 					{ "data": "dvb_input_id" },
 					{ "data": "name" },
+					{ "data": "frequency" },
 					{ "data": "type" },
 					{ "data": "adapter" },
 					{ "data": "device" },
+					{ "data": "mac" },
 					{ "data": "status_sig" },
 					{ "data": "status_carr" },
 					{ "data": "status_fec" },
 					{ "data": "status_sync" },
 					{ "data": "status_lock" },
 					{ "data": "signal" },
-					{ "data": "snr" },
 					{ "data": "ber" },
 					{ "data": "unc" },
 					{ "data": "last_update" },
@@ -369,22 +371,22 @@
 				"rowCallback": function( row, data ) {
 					// Bold the grade for all 'A' grade browsers
 					//alert(data[6]);
+					$('td:eq(2)', row).html('<strong>' + data['frequency'] + '-' + data['polarization'] + '-' + data['symbolrate'] + '</strong>');
 					if ( data['ber'] > 0 ) {
-						 $('td:eq(12)', row).css( "background-color" , '#C4DEFF');
-					}
-					if ( data['unc'] > 0 ) {
 						 $('td:eq(13)', row).css( "background-color" , '#C4DEFF');
 					}
+					if ( data['unc'] > 0 ) {
+						 $('td:eq(14)', row).css( "background-color" , '#C4DEFF');
+					}
 					if ( data['last_update_period'] > 30*60 ) {
-					  $('td:eq(14)', row).css( "background-color" , 'red');
+					  $('td:eq(15)', row).css( "background-color" , 'red');
 					}
 					
-					$('td:eq(14)', row).html('<strong>' + data['last_update'] + '</strong>');
+					$('td:eq(15)', row).html('<strong>' + data['last_update'] + '</strong>');
 					
 					$('td:eq(1)', row).html('<a href="#" onclick="edit_adapter_dialog(' + data['dvb_input_id'] + '); return false;">' + data['name'] + '</a>');
 					
-					$('td:eq(10)', row).html("<div><div class='gradient_progress' style='width: " + data['signal'] + '%' + "'></div><div class='space_progress'>" + data['signal'] + '%' + "</div></div>" );					
-					$('td:eq(11)', row).html("<div><div class='gradient_progress' style='width: " + data['snr'] + '%' + "'></div><div class='space_progress'>" + data['snr'] + '%' + "</div></div>" );					
+					$('td:eq(12)', row).html("<div><div class='gradient_progress' style='width: " + data['signal'] + '%' + "'></div><div title='Signal' class='space_progress'>" + data['signal'] + '%' + "</div></div><div><div class='gradient_progress' style='width: " + data['snr'] + '%' + "'></div><div title='SNR' class='space_progress2'>" + data['snr'] + '%' + "</div></div>" );
 					
 
 				},

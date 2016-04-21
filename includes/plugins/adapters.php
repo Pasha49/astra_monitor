@@ -16,7 +16,7 @@
           global $data;
           
           $query = new db_query();
-          $query->result("select dvb_input.*, input_id, TIME_TO_SEC(timediff(now(),dvb_input.last_update)) as last_update_period
+          $query->result("select dvb_input.*, TIME_TO_SEC(timediff(now(),dvb_input.last_update)) as last_update_period
                                  from dvb_input left join input on dvb_input.dvb_input_id = input.dvb_input_id and input.type='dvb' group by dvb_input_id");
           
           $num = 0;
@@ -28,7 +28,7 @@
           {
               $num++;  
               $adapter['num'] = $num;
-              $adapter['delete_display'] = $adapter['input_id']?'display: none':'';
+              //$adapter['delete_display'] = $adapter['input_id']?'display: none':'';
               
               //Transform to %
               $adapter['signal'] = round($adapter['signal']*100/65535);

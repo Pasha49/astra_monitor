@@ -67,7 +67,7 @@
 
         $query = new db_query();
         $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr, name_rus, keys_shar, lumi_fr,
-            astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2,
+            astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2, channel.type, LEFT(`input_0`, ".LEN_INPUT.") as input_crop, output_0,
             input.*, dvb_input.name,  output.output_id,
             TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period,
             TIME_TO_SEC(timediff(now(),input.last_problem)) as last_problem_period
@@ -76,7 +76,7 @@
             left join output using(channel_id)
             left join input on (channel.channel_id = input.channel_id)
             left join dvb_input using(dvb_input_id)
-            order by channel.name,channel.channel_id, input.input_id, output.output_id, onair, priority,input_id
+            order by channel.name,channel.channel_id, output.output_id, onair
         ");
 
         $num = 0;
@@ -88,14 +88,18 @@
             $num++;  
             $channel['num'] = $num;
 
+            if ($channel['channel_id'] == '0') {continue 1;}
+
+            if (strlen($channel['input_crop']) == LEN_INPUT) {$channel['input_crop'].="...";}
+
             $channel['channel_id'] = $channel['chid'];
             //htmlspecialchars_array($channel);
 
             $channel['output'] = make_output_url_short($channel['output_id']);
-            $channel['input'] = make_input_url_short($channel['input_id']);
+            //$channel['input'] = make_input_url_short($channel['input_id']);
 
             $channel['bitrate'] = intval($channel['bitrate']);
-            $channel['last_update'] = new_time(strtotime($channel['last_update']));
+            //$channel['last_update'] = new_time(strtotime($channel['last_update']));
             
             $channel['channel_buttons'] = template_parse('channels/channel_buttons.html',$channel);
 
@@ -223,15 +227,15 @@
                 where channel_id=".intval($data['channel_id']));
 
             $query->result("select * from input
-                where channel_id=".intval($data['channel_id']).' order by priority');
+                where channel_id=".intval($data['channel_id']));
 
             while(is_array($input = $query->fetch_assoc())) 
             {
-                $input['url'] = make_input_url($input['input_id'], $channel_cfg);
+                //$input['url'] = make_input_url($input['input_id'], $channel_cfg);
                 //htmlspecialchars_array($input);
                 //echo json_encode($input, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
                 unset($tmp);
-                $tmp[] = $input['priority'];
+                //$tmp[] = $input['priority'];
                 $tmp[] = $input['url'];
                 $tmp[] = template_parse("channels/input_line.html", $input);
 
@@ -245,18 +249,18 @@
 
     }
 
-    function plugin_channels_delete_input() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['input_id']))
-        {
-            $query->result("delete from input
-                where input_id=".intval($data['input_id']));
-        }
-        exit;
-
-    }
+//    function plugin_channels_delete_input() {
+//        global $data;
+//        $query = new db_query();
+//
+//        if (intval($data['input_id']))
+//        {
+//            $query->result("delete from input
+//                where input_id=".intval($data['input_id']));
+//        }
+//        exit;
+//
+//    }
 
 
     function plugin_channels_get_maps() {
@@ -281,89 +285,6 @@
             }
         }
         echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
-        exit;
-    }
-
-    function plugin_channels_delete_map() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['map_id']))
-        {
-            $query->result("delete from map
-                where map_id=".intval($data['map_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_delete_all_maps() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['channel_id']))
-        {
-            $query->result("delete from map
-                where channel_id=".intval($data['channel_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_edit_map() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['map_id']))
-        {
-            $query->result("update map set input_pid='".$query->escape($data['input_pid'])."',
-                output_pid='".intval($data['output_pid'])."'
-                where map_id=".intval($data['map_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_add_map() {
-        global $data;
-        $query = new db_query();
-        if (intval($data['channel_id']))
-        {
-            $query->result("insert into map set input_pid='".$query->escape($data['input_pid'])."',
-                output_pid='".intval($data['output_pid'])."',
-                channel_id=".intval($data['channel_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_add_map_template()
-    {
-        global $data;
-        $query = new db_query();
-        if (intval($data['channel_id']) && intval($data['map_template_id']))
-        { 
-            $query->result("insert into map select 0,".intval($data['channel_id']).', input_pid, output_pid
-                from map_template_data
-                where map_template_id='.intval($data['map_template_id']));
-
-        }
-        exit;
-    }
-
-
-    function plugin_channels_get_filters() {
-        global $data;
-        $query = new db_query();
-        $json['data'] = array();
-
-        if (intval($data['channel_id']))
-        {
-            $query->result("select * from filter
-                where channel_id=".intval($data['channel_id']));
-
-            while(is_array($filter = $query->fetch_assoc())) 
-            {
-                htmlspecialchars_array($filter);
-                echo template_parse("channels/filter_line.html", $filter);
-            }
-        }
         exit;
     }
 
@@ -463,7 +384,7 @@
         $query = new db_query();
         //$ret='alert('.intval($data['input_id']).');';
 
-        $input = $query->assoc_array("select * from input where input_id=".intval($data['input_id']));
+        //$input = $query->assoc_array("select * from input where input_id=".intval($data['input_id']));
         $ret='';
         if(is_array($input))
         {
@@ -489,129 +410,6 @@
         exit;
     }
 
-    function plugin_channels_edit_input() {
-        global $data;
-
-        $data['rtp']=isset($data['rtp'])?'true':'false';
-        $data['loop']=isset($data['loop'])?'true':'false';
-        $data['no_analyze']=isset($data['no_analyze'])?'true':'false';
-
-        if (intval($data['input_id']))
-        {
-
-            $query = new db_query();
-            if ($data['cam']!='newcamd') $data['newcamd_id']=0;
-            if (!preg_match("/^\d[\d,]+?\d$/",$data['filter'],$matches) )
-            {
-                $data['filter']='';
-            }
-
-            //$ret='alert('.intval($data['output_id']).');';
-
-            $query->result("update input
-                set `type`='".$query->escape($data['type'])."', 
-                priority='".intval($data['priority'])."',
-                `loop`='".$query->escape($data['loop'])."',
-                `lock`='".$query->escape($data['lock'])."',
-                interface='".$query->escape($data['interface'])."', 
-                address='".$query->escape($data['address'])."', 
-                port='".intval($data['port'])."',
-                socket_size='".intval($data['socket_size'])."',
-                renew='".intval($data['renew'])."',
-                dvb_input_id='".intval($data['dvb_input_id'])."',
-                buffer_size = '".intval($data['buffer_size'])."',
-                login='".$query->escape($data['login'])."', 
-                password='".$query->escape($data['password'])."', 
-                pnr='".intval($data['pnr'])."',
-                set_pnr='".intval($data['set_pnr'])."',
-                filter='".$query->escape($data['filter'])."', 
-                rtp='".$query->escape($data['rtp'])."', 
-                path='".$query->escape($data['path'])."', 
-                biss='".$query->escape($data['biss'])."',
-                no_analyze='".$query->escape($data['no_analyze'])."',
-                shift='".$query->escape($data['shift'])."',
-                cam='".$query->escape($data['cam'])."',
-                cas_data='".$query->escape($data['cas_data'])."',
-                newcamd_id='".intval($data['newcamd_id'])."'
-                where input_id=".intval($data['input_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_add_input() {
-        global $data;
-
-        $data['rtp']=isset($data['rtp'])?'true':'false';
-        $data['loop']=isset($data['loop'])?'true':'false';
-        $data['no_analyze']=isset($data['no_analyze'])?'true':'false';
-
-        if (intval($data['channel_id']))
-        {
-
-            $query = new db_query();
-            //$ret='alert('.intval($data['output_id']).');';
-
-            $query->result("insert into input
-                set `type`='".$query->escape($data['type'])."', 
-                channel_id='".intval($data['channel_id'])."',
-                priority='".intval($data['priority'])."',
-                `loop`='".$query->escape($data['loop'])."',
-                `lock`='".$query->escape($data['lock'])."',
-                interface='".$query->escape($data['interface'])."', 
-                address='".$query->escape($data['address'])."', 
-                port='".intval($data['port'])."',
-                socket_size='".intval($data['socket_size'])."',
-                renew='".intval($data['renew'])."',
-                dvb_input_id='".intval($data['dvb_input_id'])."',
-                buffer_size = '".intval($data['buffer_size'])."',
-                login='".$query->escape($data['login'])."', 
-                password='".$query->escape($data['password'])."', 
-                pnr='".intval($data['pnr'])."',
-                set_pnr='".intval($data['set_pnr'])."',
-                filter='".$query->escape($data['filter'])."', 
-                rtp='".$query->escape($data['rtp'])."', 
-                path='".$query->escape($data['path'])."', 
-                biss='".$query->escape($data['biss'])."',
-                no_analyze='".$query->escape($data['no_analyze'])."',
-                shift='".$query->escape($data['shift'])."',
-                cam='".$query->escape($data['cam'])."',
-                cas_data='".$query->escape($data['cas_data'])."',
-                newcamd_id='".intval($data['newcamd_id'])."'");
-        }
-        exit;
-    }
-
-
-    function plugin_channels_get_dvb_input_select() {
-        global $data;
-        $query = new db_query();
-        //$ret='alert('.intval($data['input_id']).');';
-
-        $input = $query->result("select * from dvb_input order by name");
-        $select = new web_select();
-        //$select->options_only = true;
-        $select->name="dvb_input_id";
-        $select->title_column='name';
-        $select->value_column='dvb_input_id';
-        echo $select->get_from_sql($input);
-        exit;
-    }
-
-    function plugin_channels_get_newcamd_select() {
-        global $data;
-        $query = new db_query();
-        //$ret='alert('.intval($data['input_id']).');';
-
-        $newcamd = $query->result("select * from newcamd order by name");
-        $select = new web_select();
-        //$select->options_only = true;
-        $select->name = "newcamd_id";
-        $select->title_column = 'name';
-        $select->value_column = 'newcamd_id';
-        $select->select_first = false;
-        echo $select->get_from_sql($newcamd);
-        exit;
-    }
 
     function plugin_channels_get_astra_select() {
         global $data;
@@ -629,64 +427,6 @@
         exit;
     }
 
-
-    function plugin_channels_add_output() {
-        global $data;
-
-        $data['rtp']=isset($data['rtp'])?'true':'false';
-        $data['m2ts']=isset($data['m2ts'])?'true':'false';           
-        $data['sync']=isset($data['sync'])?'true':'false';
-
-        $query = new db_query();
-        //$ret='alert('.intval($data['output_id']).');';
-
-        $output = @$query->result("insert into output
-            set channel_id='".intval($data['channel_id'])."', 
-            `type`='".$query->escape($data['type'])."', 
-            interface='".$query->escape($data['interface'])."', 
-            address='".$query->escape($data['address'])."', 
-            port='".intval($data['port'])."',
-            socket_size='".intval($data['socket_size'])."',
-            ttl='".intval($data['ttl'])."',
-            rtp='".$query->escape($data['rtp'])."', 
-            sync='".$query->escape($data['sync'])."', 
-            cbr='".intval($data['cbr'])."',
-            path='".$query->escape($data['path'])."', 
-            m2ts='".$query->escape($data['m2ts'])."', 
-            biss='".$query->escape($data['biss'])."'");
-        exit;
-    }
-
-    function plugin_channels_edit_output() {
-        global $data;
-
-        $data['rtp']=isset($data['rtp'])?'true':'false';
-        $data['m2ts']=isset($data['m2ts'])?'true':'false';           
-        $data['sync']=isset($data['sync'])?'true':'false';
-
-        if (intval($data['output_id']))
-        {
-
-            $query = new db_query();
-            //$ret='alert('.intval($data['output_id']).');';
-
-            $output = @$query->result("update output
-                set `type`='".$query->escape($data['type'])."', 
-                interface='".$query->escape($data['interface'])."', 
-                address='".$query->escape($data['address'])."', 
-                port='".intval($data['port'])."',
-                socket_size='".intval($data['socket_size'])."',
-                ttl='".intval($data['ttl'])."',
-                rtp='".$query->escape($data['rtp'])."', 
-                sync='".$query->escape($data['sync'])."', 
-                cbr='".intval($data['cbr'])."',
-                path='".$query->escape($data['path'])."', 
-                m2ts='".$query->escape($data['m2ts'])."', 
-                biss='".$query->escape($data['biss'])."'
-                where output_id=".intval($data['output_id']));
-        }
-        exit;
-    }
 
 
 ?>

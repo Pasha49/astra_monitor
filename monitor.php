@@ -8,11 +8,86 @@
 
     $query = new db_query();
 
-    $input_info = array_pop($json_request);		
-
+    $input_info = array_pop($json_request);
+if (isset($input_info['scrambled'])) {
     $input_info['scrambled']=$input_info['scrambled']?'true':'false';
+}
+if (isset($input_info['onair'])) {
     $input_info['onair']=$input_info['onair']?'true':'false';
+}
 
+
+//$results = print_r($input_info, true);
+//exec ("echo '$results' >> /tmp/112233");
+
+
+//Автоматическое добавление каналов
+if (isset($input_info['channel'])) {
+    if (!isset($input_info['channel']['input']['0'])) { $input_info['channel']['input']['0'] = 'nil';}
+    if (!isset($input_info['channel']['output']['0'])) { $input_info['channel']['output']['0'] = 'nil';}
+
+    $ret_channel = $query->result("insert into `channel` set
+        `name` = '".$query->escape($input_info['channel']['name'])."',
+        `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+        `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `type` = '".$query->escape($input_info['channel']['type'])."',
+        `astra_id` = '0'
+        ON DUPLICATE KEY UPDATE
+        `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+        `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `type` = '".$query->escape($input_info['channel']['type'])."'
+        ");
+
+    $ret_input = $query->result("insert into `input` set
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `input_0` = '".$query->escape($input_info['channel']['input']['0'])."',
+        `input_0_id` = '0'
+        ON DUPLICATE KEY UPDATE
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `input_0` = '".$query->escape($input_info['channel']['input']['0'])."',
+        `input_0_id` = '0'
+        ");
+
+    $ret_output = $query->result("insert into `output` set
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `output_0` = '".$query->escape($input_info['channel']['output']['0'])."',
+        `output_0_id` = '0'
+        ON DUPLICATE KEY UPDATE
+        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+        `output_0` = '".$query->escape($input_info['channel']['output']['0'])."',
+        `output_0_id` = '0'
+        ");
+
+    }
+
+//Автоматическое добавление dvb
+if (isset($input_info['dvb'])) {
+    $ret_dvb = $query->result("insert into `dvb_input` set
+        `dvb_input_id` = '".$query->escape($input_info['dvb']['id'])."',
+        `symbolrate` = '".$query->escape($input_info['dvb']['symbolrate'])."',
+        `adapter` = '".$query->escape($input_info['dvb']['adapter'])."',
+        `mac` = '".$query->escape($input_info['dvb']['mac'])."',
+        `type` = '".$query->escape($input_info['dvb']['type'])."',
+        `polarization` = '".$query->escape($input_info['dvb']['polarization'])."',
+        `name` = '".$query->escape($input_info['dvb']['name'])."',
+        `device` = '".$query->escape($input_info['dvb']['device'])."',
+        `frequency` = '".$query->escape($input_info['dvb']['frequency'])."'
+        ON DUPLICATE KEY UPDATE
+        `symbolrate` = '".$query->escape($input_info['dvb']['symbolrate'])."',
+        `adapter` = '".$query->escape($input_info['dvb']['adapter'])."',
+        `mac` = '".$query->escape($input_info['dvb']['mac'])."',
+        `type` = '".$query->escape($input_info['dvb']['type'])."',
+        `polarization` = '".$query->escape($input_info['dvb']['polarization'])."',
+        `name` = '".$query->escape($input_info['dvb']['name'])."',
+        `device` = '".$query->escape($input_info['dvb']['device'])."',
+        `frequency` = '".$query->escape($input_info['dvb']['frequency'])."'
+        ");
+
+}
+
+//статистика
     if (isset($input_info['channel_id'])) {
         $ret = $query->result("update input set
             scrambled = '".$query->escape($input_info['scrambled'])."',
@@ -24,22 +99,29 @@
             where channel_id = '".$query->escape($input_info['channel_id'])."'");
     }
 
+    if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "1" or $input_info['pes_error'] > "1" )) {
+        $ret = $query->result("update input set
+            last_problem = now()
+            where channel_id = '".$query->escape($input_info['channel_id'])."'");
+    }
+
+
     if (isset($input_info['dvb_id'])) {
-        $dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
+//        $dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
         $ret_dvb = $query->result("UPDATE `dvb_input` set
             `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
             `status` =  '".$query->escape($input_info['status'])."',
             `signal` =  '".$query->escape($input_info['signal'])."',
             `snr` =  '".$query->escape($input_info['snr'])."',
             `ber` =  '".$query->escape($input_info['ber'])."',
-            `unc` =  '".$query->escape($input_info['unc'])."' WHERE  `dvb_input_id` =".$dvb_id.";");
+            `unc` =  '".$query->escape($input_info['unc'])."' WHERE  `dvb_input_id` ='".$query->escape($input_info['dvb_id'])."';");
     }
 
-    //Сообщения через xmpp/jabber
+//    Сообщения через xmpp/jabber
 //    if (defined('XMPPLOGIN')) {
 //        require_once("includes/XMPPHP/XMPP.php");
 //    }
-//    require_once("includes/xmpp_alerts.php");                
+//    require_once("includes/xmpp_alerts.php");
 
 ?>
 
