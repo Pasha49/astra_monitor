@@ -90,12 +90,15 @@
 
             if ($channel['channel_id'] == '0') {continue 1;}
 
+            if ($channel['channel_name'] == $channel['name_rus']) {$channel['name_rus'] = '';}
+            else {$channel['name_rus'] = "/".$channel['name_rus'];}
+
             if (strlen($channel['input_crop']) == LEN_INPUT) {$channel['input_crop'].="...";}
 
             $channel['channel_id'] = $channel['chid'];
             //htmlspecialchars_array($channel);
 
-            $channel['output'] = make_output_url_short($channel['output_id']);
+            $channel['output'] = make_output_url_short($channel['channel_id']);
             //$channel['input'] = make_input_url_short($channel['input_id']);
 
             $channel['bitrate'] = intval($channel['bitrate']);
@@ -175,9 +178,11 @@
         if (intval($data['astra_id']))
         {
             $query = new db_query();
+            $channel_id_min = $query->assoc_array("SELECT MIN(channel_id)+1 FROM channel AS t1 WHERE (SELECT COUNT(*) FROM channel AS t2 WHERE t2.channel_id=t1.channel_id+1)=0");
+            $query = new db_query();
             $query->result("insert into channel set
                 astra_id=".intval($data['astra_id']).",
-                channel_pnr=".intval($data['channel_pnr']).",
+                channel_id=".$channel_id_min['MIN(channel_id)+1'].",
                 name='".$query->escape($data['name'])."',
                 `enable`='".$query->escape($data['enable'])."',
                 `event`='".$query->escape($data['event'])."'");
