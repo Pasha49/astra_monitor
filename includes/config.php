@@ -10,7 +10,7 @@ if (file_exists("conf.php")) {
     define('SQL_PASSWORD','pas');
 }
     //Длина вывода input
-    define('LEN_INPUT','30');
+    define('LEN_INPUT','25');
 
     define('LANG','ru');
     //Рсккомментируйте и впишите сервер, если хотите получать уведомления.
