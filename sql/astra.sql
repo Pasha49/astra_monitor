@@ -31,7 +31,7 @@ PRIMARY KEY (`astra_id`)
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
-AUTO_INCREMENT=63
+AUTO_INCREMENT=1
 
 ;
 
@@ -209,7 +209,7 @@ AUTO_INCREMENT=5
 -- ----------------------------
 -- Auto increment value for `astra_instance`
 -- ----------------------------
-ALTER TABLE `astra_instance` AUTO_INCREMENT=63;
+ALTER TABLE `astra_instance` AUTO_INCREMENT=1;
 
 -- ----------------------------
 -- Auto increment value for `users`

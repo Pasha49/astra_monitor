@@ -26,18 +26,32 @@ if (isset($input_info['channel'])) {
     if (!isset($input_info['channel']['input']['0'])) { $input_info['channel']['input']['0'] = 'nil';}
     if (!isset($input_info['channel']['output']['0'])) { $input_info['channel']['output']['0'] = 'nil';}
 
+    $astra_id_in_in = '0';
+    if (isset($input_info['channel']['groups']['monitor'])) {
+        $astra_id_in = $query->assoc_array("SELECT * from astra_instance WHERE astra_instance.name='".$query->escape($input_info['channel']['groups']['monitor'])."'");
+        $astra_id_in_in = $astra_id_in['astra_id'];
+        if (!isset($astra_id_in_in)) {
+            $ret_astra = $query->result("insert into `astra_instance` set
+                `name` = '".$query->escape($input_info['channel']['groups']['monitor'])."',
+                `control_server_addr` = '".$query->escape($input_info['hostname'])."'
+                ");
+            }
+        }
+
+
     $ret_channel = $query->result("insert into `channel` set
         `name` = '".$query->escape($input_info['channel']['name'])."',
         `name_rus` = '".$query->escape($input_info['channel']['name'])."',
         `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
         `channel_id` = '".$query->escape($input_info['channel']['id'])."',
         `type` = '".$query->escape($input_info['channel']['type'])."',
-        `astra_id` = '0'
+        `astra_id` = '".$astra_id_in_in."'
         ON DUPLICATE KEY UPDATE
         `name_rus` = '".$query->escape($input_info['channel']['name'])."',
         `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
         `channel_id` = '".$query->escape($input_info['channel']['id'])."',
-        `type` = '".$query->escape($input_info['channel']['type'])."'
+        `type` = '".$query->escape($input_info['channel']['type'])."',
+        `astra_id` = '".$astra_id_in_in."'
         ");
 
     $ret_input = $query->result("insert into `input` set
