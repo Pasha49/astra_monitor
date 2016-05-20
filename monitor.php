@@ -36,23 +36,37 @@ if (isset($input_info['channel'])) {
                 `control_server_addr` = '".$query->escape($input_info['hostname'])."'
                 ");
             }
+
+        $ret_channel = $query->result("insert into `channel` set
+            `name` = '".$query->escape($input_info['channel']['name'])."',
+            `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+            `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+            `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+            `type` = '".$query->escape($input_info['channel']['type'])."',
+            `astra_id` = '".$astra_id_in_in."'
+            ON DUPLICATE KEY UPDATE
+            `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+            `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+            `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+            `type` = '".$query->escape($input_info['channel']['type'])."',
+            `astra_id` = '".$astra_id_in_in."'
+            ");
         }
-
-
-    $ret_channel = $query->result("insert into `channel` set
-        `name` = '".$query->escape($input_info['channel']['name'])."',
-        `name_rus` = '".$query->escape($input_info['channel']['name'])."',
-        `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
-        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
-        `type` = '".$query->escape($input_info['channel']['type'])."',
-        `astra_id` = '".$astra_id_in_in."'
-        ON DUPLICATE KEY UPDATE
-        `name_rus` = '".$query->escape($input_info['channel']['name'])."',
-        `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
-        `channel_id` = '".$query->escape($input_info['channel']['id'])."',
-        `type` = '".$query->escape($input_info['channel']['type'])."',
-        `astra_id` = '".$astra_id_in_in."'
-        ");
+    else {
+        $ret_channel = $query->result("insert into `channel` set
+            `name` = '".$query->escape($input_info['channel']['name'])."',
+            `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+            `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+            `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+            `type` = '".$query->escape($input_info['channel']['type'])."',
+            `astra_id` = '".$astra_id_in_in."'
+            ON DUPLICATE KEY UPDATE
+            `name_rus` = '".$query->escape($input_info['channel']['name'])."',
+            `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
+            `channel_id` = '".$query->escape($input_info['channel']['id'])."',
+            `type` = '".$query->escape($input_info['channel']['type'])."'
+            ");
+        }
 
     $ret_input = $query->result("insert into `input` set
         `channel_id` = '".$query->escape($input_info['channel']['id'])."',
