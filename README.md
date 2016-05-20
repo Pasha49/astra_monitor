@@ -41,3 +41,9 @@
 ![Screenshot2.png](https://bitbucket.org/repo/obdkzd/images/1933842591-Screenshot2.png)
 ![Screenshot3.png](https://bitbucket.org/repo/obdkzd/images/3647043767-Screenshot3.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
+
+ToDo:
+
+* Уведомления в Telegram
+* Уведомления в Pushbullet
+* Интеграция с http://scansat.info/
