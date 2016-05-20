@@ -30,6 +30,13 @@
 Каналы и экземпляры астры так же можно добавлять вручную, но без входов и выходов.
 
 ---
+Для рисования графиков:
+
+* Установить пакет "rrdtool"
+* Создать каталог "/var/rrd"
+* В скриптах /rrdtool/rrd_read_all.sh и /rrdtool/rrd_update.sh прописать параметры подключения к базе, и проверить путь в "graph_path" до папки с графиками в папке с мониторингом.
+* Добавить в cron запуск скрипта "rrd_read_all.sh" с периодичностью примерно 1-10 минут.
+---
 
 ![Screenshot2.png](https://bitbucket.org/repo/obdkzd/images/1933842591-Screenshot2.png)
 ![Screenshot3.png](https://bitbucket.org/repo/obdkzd/images/3647043767-Screenshot3.png)
