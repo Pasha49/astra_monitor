@@ -31,38 +31,44 @@
         return $input;
     }
 
-    function make_output_url_short($output_id){
+    function make_output_url_short($channel_id){
 
-        if(!$output_id) return;  
+        if(!$channel_id) return;  
         $query = new db_query();
         $output='';
         $output_cfg = $query->assoc_array("select * from output
-            where output_id=".$output_id);
+            where channel_id=".$channel_id);
 
-        switch ($output_cfg['type'])
-        {
-            case 'udp':
-                $output = $output_cfg['address'].':'.$output_cfg['port'];
-
-                if ($output_cfg['rtp'] == 'true')
-                {
-                    $output = 'rtp://@'.$output;    
-                    $separator = '&';
-                }else{
-                    $output = 'udp://@'.$output;    
-                    $separator = '&';
-                }
-                break;
-            case 'file':
-                $output = 'file://'.$output_cfg['path'];
-                break;
-            case 'http:':
-                $output = $output_cfg['interface'].':'.$output_cfg['port'];
-                if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
-                $output = 'http://'.$output.'/'.$output_cfg['path'];
-
-                break;
+        $output = $output_cfg['output_0'];
+        if (strpos($output, 'udp') !== false) {
+            $output = preg_replace('/udp.*\@/', 'udp://@', $output);
+            $output = preg_replace('/\#.*$/', '', $output);
         }
+
+//        switch ($output_cfg['output_0'])
+//        {
+//            case 'udp':
+//                $output = $output_cfg['address'].':'.$output_cfg['port'];
+//
+//                if ($output_cfg['rtp'] == 'true')
+//                {
+//                    $output = 'rtp://@'.$output;    
+//                    $separator = '&';
+//                }else{
+//                    $output = 'udp://@'.$output;    
+//                    $separator = '&';
+//                }
+//                break;
+//            case 'file':
+//                $output = 'file://'.$output_cfg['path'];
+//                break;
+//            case 'http:':
+//                $output = $output_cfg['interface'].':'.$output_cfg['port'];
+//                if( $output_cfg['path'][0]=='/' ) $output_cfg['path'] = substr($output_cfg['path'],1 );
+//                $output = 'http://'.$output.'/'.$output_cfg['path'];
+//
+//                break;
+//        }
         return $output;
     }
 
