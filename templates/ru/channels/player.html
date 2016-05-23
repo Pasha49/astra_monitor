@@ -12,17 +12,6 @@ img{
 	border: 0px;
 }
 
-a {
-	text-decoration: none;
-	color: black;
-	font-weight: bold;
-}
-
-a:hover {
-	text-decoration: underline;
-	color: black;
-	font-weight: bold;
-}
 </style>
 
 </head>
@@ -31,7 +20,7 @@ a:hover {
 
 <table width="100%" border="0" cellspacing="0" cellpadding="4">
   <tr>
-    <td align="center" style="font-size:16px; font-weight:bold">{name} {output}</td>
+    <td align="center" style="font-size:14px; font-weight:bold">{name} {output}<br/><a href="includes/plugins/playlist.php?play={output_encode}" color="blue" title="Воспроизвести при помощи локального плеера"> Плейлист</a></td>
   </tr>
   <tr>
     <td>
