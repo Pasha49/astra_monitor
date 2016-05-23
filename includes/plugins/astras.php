@@ -23,18 +23,23 @@
           
           $astras = Array();
           $astras['list'] = '';
-          
+
           while (is_array($astra = $query->fetch_assoc()))
           {
+              $query2 = new db_query();
+              $query2->result("SELECT COUNT(*) FROM `channel` WHERE `astra_id`='$astra[astra_id]'");
+              $channels_count_array = $query2->fetch_assoc();
+              $astra['channels_count'] = $channels_count_array['COUNT(*)'];
+
               $astra['astra_buttons'] = template_parse('astras/astra_buttons.html', $astra);
               $json['data'][] = $astra;
           }
           echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
           exit;
-        
+
   }
-  
-  
+
+
   function plugin_astras_delete_astra() {
           global $data;
           

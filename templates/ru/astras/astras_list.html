@@ -5,6 +5,7 @@
       <th>Название</th>
       <th>Сервер</th>
       <th>Порт</th>
+      <th>Каналов</th>
       <th>&nbsp;</th>
     </tr>
   </thead>
@@ -67,14 +68,15 @@
 				"ajax": "{php_self}?plugin=astras&action=get_astras",
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
-					  { "width": "100px", "targets": [ 4 ] },
-					  { 'sortable': false, 'targets': [ 4 ] }
+					  { "width": "50px", "targets": [ 5 ] },
+					  { 'sortable': false, 'targets': [ 5 ] }
 				],
 				"columns": [
 					{ "data": "astra_id" },
 					{ "data": "name" },
 					{ "data": "control_server_addr" },
 					{ "data": "control_server_port" },
+					{ "data": "channels_count" },
 					{ "data": "astra_buttons" },
 				],
 				"rowCallback": function( row, data ) {
