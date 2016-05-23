@@ -304,9 +304,11 @@
         {
             //http://x.x.x.x:4050/udp/224.0.90.183:1234
             $host = defined('UDPXY_HOSTONSERVER')?$channel["server"]:UDPXY_HOST;
-            $channel['output'] =  make_output_url_short(intval($data['output_id']));
+            $channel['output'] = 'http://'.UDPXY_HOST.':'.UDPXY_PORT.'/'.preg_replace('/:\/\/\@/', '/', make_output_url_short(intval($data['output_id'])));
+            $channel['output_encode'] = urlencode($channel['output']);
         }else{
-            $channel['output'] =  make_output_url_short(intval($data['output_id']));
+            $channel['output'] = make_output_url_short(intval($data['output_id']));
+            $channel['output_encode'] = urlencode($channel['output']);
         }
 
         echo template_parse("channels/player.html", $channel);
