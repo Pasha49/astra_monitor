@@ -3,8 +3,7 @@
     {
         if(!$input_id) return;
         $query = new db_query();
-        $input_cfg = $query->assoc_array("select input.*, dvb_input.name from input
-            left join dvb_input using(dvb_input_id)
+        $input_cfg = $query->assoc_array("select input.* from input
             where input_id=".$input_id);
 
         switch ($input_cfg['type'])
@@ -80,8 +79,7 @@
         $query = new db_query();
         $filter_request = new db_query();
 
-        $input_cfg = $query->assoc_array("select input.*, dvb_input.no_sdt, dvb_input.no_eit
-            from input left join dvb_input using(dvb_input_id)
+        $input_cfg = $query->assoc_array("select input.*
             where input_id=".$input_id);
         //INPUT
         $separator = '#';
@@ -258,30 +256,30 @@
                 break;
         }
 
-        $mixaudio_request = new db_query();
-        $mixaudio_request->result("select * from mixaudio where output_id='".$output_cfg['output_id']."'");
-        $mixaudio='';
-        while (is_array($mixaudio_cfg=$mixaudio_request->fetch_assoc()))
-        {
-            $mixaudio[]='mixaudio='.$mixaudio_cfg['pid'].'/'.$mixaudio_cfg['mode'];
-        }
-        if (is_array($mixaudio))
-        {
-            $mixaudio = implode('&',$mixaudio);
-            $output=$output.$separator.$mixaudio;
-        }
-
-        if($output_cfg['biss']) {
-            $output = $output.$separator.'biss='.$output_cfg['biss'];
-        }
-
-        if($output_cfg['sync'] == 'true' ) {
-            $output = $output.$separator.'sync';
-        }
-
-        if($output_cfg['cbr'] > 0 ) {
-            $output = $output.$separator.'cbr='.$output_cfg['cbr'];
-        }
+//        $mixaudio_request = new db_query();
+//        $mixaudio_request->result("select * from mixaudio where output_id='".$output_cfg['output_id']."'");
+//        $mixaudio='';
+//        while (is_array($mixaudio_cfg=$mixaudio_request->fetch_assoc()))
+//        {
+//            $mixaudio[]='mixaudio='.$mixaudio_cfg['pid'].'/'.$mixaudio_cfg['mode'];
+//        }
+//        if (is_array($mixaudio))
+//        {
+//            $mixaudio = implode('&',$mixaudio);
+//            $output=$output.$separator.$mixaudio;
+//        }
+//
+//        if($output_cfg['biss']) {
+//            $output = $output.$separator.'biss='.$output_cfg['biss'];
+//        }
+//
+//        if($output_cfg['sync'] == 'true' ) {
+//            $output = $output.$separator.'sync';
+//        }
+//
+//        if($output_cfg['cbr'] > 0 ) {
+//            $output = $output.$separator.'cbr='.$output_cfg['cbr'];
+//        }
 
 
         return $output;        

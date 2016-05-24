@@ -17,7 +17,7 @@
           
           $query = new db_query();
           $query->result("select dvb_input.*, TIME_TO_SEC(timediff(now(),dvb_input.last_update)) as last_update_period
-                                 from dvb_input left join input on dvb_input.dvb_input_id = input.dvb_input_id and input.type='dvb' group by dvb_input_id");
+                                 from dvb_input group by dvb_input_id");
           
           $num = 0;
           
@@ -69,11 +69,7 @@
           $query = new db_query();
           
           
-          if (!is_array($query->assoc_array("select intput_id from input
-                                                    where type='dvb' and dvb_input_id=".intval($data['dvb_input_id']))))
-          {
-                $query->result("delete from dvb_input where dvb_input_id=".intval($data['dvb_input_id']));    
-          }
+          $query->result("delete from dvb_input where dvb_input_id=".intval($data['dvb_input_id']));    
           
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=adapters',true, 303);
           exit;

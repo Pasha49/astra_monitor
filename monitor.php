@@ -139,7 +139,7 @@ if (isset($input_info['dvb'])) {
             where channel_id = '".$query->escape($input_info['channel_id'])."'");
     }
 
-    if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "1" or $input_info['pes_error'] > "1" )) {
+    if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "0" or $input_info['pes_error'] > "0" )) {
         $ret = $query->result("update input set
             last_problem = now()
             where channel_id = '".$query->escape($input_info['channel_id'])."'");

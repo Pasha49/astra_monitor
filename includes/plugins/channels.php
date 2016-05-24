@@ -68,15 +68,14 @@
         $query = new db_query();
         $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr, name_rus, keys_shar, lumi_fr,
             astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2, channel.type, LEFT(`input_0`, ".LEN_INPUT.") as input_crop, output_0,
-            input.*, dvb_input.name,  output.output_id,
+            input.*,
             TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period,
             TIME_TO_SEC(timediff(now(),input.last_problem)) as last_problem_period
             from channel
             left join astra_instance using(astra_id)
             left join output using(channel_id)
             left join input on (channel.channel_id = input.channel_id)
-            left join dvb_input using(dvb_input_id)
-            order by channel.name,channel.channel_id, output.output_id, onair
+            order by channel.name,channel.channel_id, onair
         ");
 
         $num = 0;
@@ -98,7 +97,7 @@
             $channel['channel_id'] = $channel['chid'];
             //htmlspecialchars_array($channel);
 
-            $channel['output'] = make_output_url_short($channel['channel_id']);
+            //$channel['output'] = make_output_url_short($channel['channel_id']);
             //$channel['input'] = make_input_url_short($channel['input_id']);
 
             $channel['bitrate'] = intval($channel['bitrate']);
@@ -153,16 +152,16 @@
             $channel['keys_shar_checked'] = $channel['keys_shar'] == 'true'?'checked':'';
 
 
-            $map_template_select = new web_select();
-            $map_template_select->name='map_template_id';
-            $map_template_select->title_column='name';
-            $map_template_select->value_column='map_template_id';
+//            $map_template_select = new web_select();
+//            $map_template_select->name='map_template_id';
+//            $map_template_select->title_column='name';
+//            $map_template_select->value_column='map_template_id';
 
 
             $query->result("select * from astra_instance order by name");
             $channel['astra_select'] = $astra_select->get_from_sql($query);
-            $query->result("select * from map_template order by name");
-            $channel['map_template_select'] = $map_template_select->get_from_sql($query);
+//            $query->result("select * from map_template order by name");
+//            $channel['map_template_select'] = $map_template_select->get_from_sql($query);
 
             $data['page'] = template_parse('channels/channel_edit_form.html',$channel);
 
@@ -228,17 +227,18 @@
 
         if (intval($data['channel_id']))
         {
-            $channel_cfg = $query->assoc_array("select * from channel
-                where channel_id=".intval($data['channel_id']));
+//            $channel_cfg = $query->assoc_array("select * from channel
+//                where channel_id=".intval($data['channel_id']));
 
             $query->result("select * from input
                 where channel_id=".intval($data['channel_id']));
 
-            while(is_array($input = $query->fetch_assoc())) 
+            while(is_array($input = $query->fetch_assoc()))
             {
                 //$input['url'] = make_input_url($input['input_id'], $channel_cfg);
                 //htmlspecialchars_array($input);
                 //echo json_encode($input, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+                $input['url'] = $input['input_0'];
                 unset($tmp);
                 //$tmp[] = $input['priority'];
                 $tmp[] = $input['url'];
@@ -254,44 +254,44 @@
 
     }
 
-//    function plugin_channels_delete_input() {
-//        global $data;
-//        $query = new db_query();
-//
-//        if (intval($data['input_id']))
-//        {
-//            $query->result("delete from input
-//                where input_id=".intval($data['input_id']));
-//        }
-//        exit;
-//
-//    }
-
-
-    function plugin_channels_get_maps() {
+    function plugin_channels_delete_input() {
         global $data;
         $query = new db_query();
-        $json['data'] = array();
 
         if (intval($data['channel_id']))
         {
-            $query->result("select * from map
+            $query->result("delete from input
                 where channel_id=".intval($data['channel_id']));
-
-            while(is_array($map = $query->fetch_assoc())) 
-            {
-                unset($tmp);
-                $tmp[] = $map['input_pid'];
-                $tmp[] = $map['output_pid'];
-                $tmp[] = '';
-                $tmp[] = template_parse("channels/map_line.html", $map);
-
-                $json['data'][] = $tmp;
-            }
         }
-        echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
         exit;
+
     }
+
+
+//    function plugin_channels_get_maps() {
+//        global $data;
+//        $query = new db_query();
+//        $json['data'] = array();
+//
+//        if (intval($data['channel_id']))
+//        {
+//            $query->result("select * from map
+//                where channel_id=".intval($data['channel_id']));
+//
+//            while(is_array($map = $query->fetch_assoc())) 
+//            {
+//                unset($tmp);
+//                $tmp[] = $map['input_pid'];
+//                $tmp[] = $map['output_pid'];
+//                $tmp[] = '';
+//                $tmp[] = template_parse("channels/map_line.html", $map);
+//
+//                $json['data'][] = $tmp;
+//            }
+//        }
+//        echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
+//        exit;
+//    }
 
 
     function plugin_channels_play_channel() {
@@ -327,7 +327,7 @@
 
             while(is_array($output = $query->fetch_assoc())) 
             {
-                $output['url'] = make_output_url($output['output_id']);
+                $output['url'] = $output['output_0'];
 
                 unset($tmp);
                 $tmp[] = $output['url'];
@@ -347,10 +347,10 @@
         global $data;
         $query = new db_query();
 
-        if (intval($data['output_id']))
+        if (intval($data['channel_id']))
         {
             $query->result("delete from output
-                where output_id=".intval($data['output_id']));
+                where channel_id=".intval($data['channel_id']));
         }
         exit;
     }
@@ -361,7 +361,7 @@
         $query = new db_query();
         //$ret='alert('.intval($data['output_id']).');';
 
-        $output = $query->assoc_array("select * from output where output_id=".intval($data['output_id']));
+        $output = $query->assoc_array("select * from output where channel_id=".intval($data['channel_id']));
         $ret='';
         if(is_array($output))
         {
