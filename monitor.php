@@ -54,7 +54,7 @@ if (isset($input_info['channel'])) {
         }
     else {
         //если нету астры с id=0, то содать её. ToDo: переделать
-        $astra_id_test = $query->assoc_array("SELECT astra_id from astra_instance WHERE astra_instance.astra_id='0'");
+        $astra_id_test = $query->assoc_array("SELECT astra_id from astra_instance WHERE astra_instance.astra_id='0' or astra_instance.name='autoscan'");
         $astra_id_test2 = $astra_id_test['astra_id'];
         if (!isset($astra_id_test2)) {
             $ret_astra = $query->result("insert into `astra_instance` set
