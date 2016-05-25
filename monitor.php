@@ -139,15 +139,37 @@ if (isset($input_info['dvb'])) {
             where channel_id = '".$query->escape($input_info['channel_id'])."'");
     }
 
-    if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "0" or $input_info['pes_error'] > "0" )) {
+//Уведомление срабатывает при повторной интерации в течении 5 минут. Проблемой считается любая ошибка или отсутствие сигнала.
+    if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "0" or $input_info['pes_error'] > "0" ) and ($input_info['channel_id'] != 0)) {
+        $last_status_date = $query->assoc_array("SELECT last_problem from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
+
         $ret = $query->result("update input set
             last_problem = now()
             where channel_id = '".$query->escape($input_info['channel_id'])."'");
+
+        $timediff = strtotime("now") - strtotime($last_status_date['last_problem']);
+        if ($timediff < 300) { //если была проблема менее чем 5 минут назад
+            $channel_status_problem = $query->assoc_array("SELECT alert_status from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
+            if ($channel_status_problem['alert_status'] == "false") {//если инпут с проблемным статусом
+                $channel_name_problem = $query->assoc_array("SELECT name from channel where channel_id = '".$query->escape($input_info['channel_id'])."'");
+                $problem = $query->result("update input set alert_status='true' where channel_id = '".$query->escape($input_info['channel_id'])."'");
+                //exec ("echo 'Меньше 5 минут между проблемами у канала $channel_name_problem[name]'  >> /tmp/0000011");
+                require_once("includes/alerts.php");
+            }
+        }
+    }
+    else if (isset($input_info['channel_id'])) {
+    $channel_status_problem = $query->assoc_array("SELECT alert_status from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
+        if ($channel_status_problem['alert_status'] == "true") {
+            $problem = $query->result("update input set alert_status='false' where channel_id = '".$query->escape($input_info['channel_id'])."'");
+            $channel_name_ok = $query->assoc_array("SELECT name from channel where channel_id = '".$query->escape($input_info['channel_id'])."'");
+            //exec ("echo 'Канал восстановлен'  >> /tmp/0000011");
+            require_once("includes/alerts.php");
+        }
     }
 
 
     if (isset($input_info['dvb_id'])) {
-//        $dvb_id = preg_replace("/[^0-9]/", '', $query->escape($input_info['dvb_id']));
         $ret_dvb = $query->result("UPDATE `dvb_input` set
             `last_update` = FROM_UNIXTIME('".$query->escape($input_info['timestamp'])."'),
             `status` =  '".$query->escape($input_info['status'])."',
@@ -162,6 +184,9 @@ if (isset($input_info['dvb'])) {
 //        require_once("includes/XMPPHP/XMPP.php");
 //    }
 //    require_once("includes/xmpp_alerts.php");
+
+//        $results = print_r($last_status, true);
+//        exec ("echo '$results' >> /tmp/0000011");
 
 ?>
 

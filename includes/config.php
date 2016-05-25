@@ -1,9 +1,10 @@
 <?php
 
-
+//Можно создать conf.php, в который поместить данные для авторизауии в базе, для более удобного обновления.
 if (file_exists("conf.php")) {
     include_once("conf.php");
 } else {
+    //Параметры для подключения к базе
     define('SQL_HOST','localhost');
     define('SQL_DB','astra');
     define('SQL_USER','user');
@@ -12,8 +13,13 @@ if (file_exists("conf.php")) {
     //Длина вывода input
     define('LEN_INPUT','25');
 
+    //API_KEY для отправки уведомлений в pushbullet. Раскомментировать для отправки.
+    //define('API_KEY','123123123qweqweqwe');
+
+    //Язык для выбора шаблона
     define('LANG','ru');
-    //Рсккомментируйте и впишите сервер, если хотите получать уведомления.
+
+    //Рскомментируйте и впишите сервер, если хотите получать уведомления.
     //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
     define('XMPPPASS','iptvpass'); // пароль
     define('XMPPDOMAIN','server.my');   // имя домена  
