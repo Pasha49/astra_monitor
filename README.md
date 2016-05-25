@@ -6,6 +6,7 @@
 
 * Импортировать структуру базы из "sql/astra.sql"
 * Заполнить параметры подключения к базе, в файле "includes/config.php"
+
 ---
 
 Для автоматического добавления каналов в мониторинг, необходимо в веб интерфейсе астры:
@@ -27,6 +28,7 @@
 Если каналы не появляются в мониторинге, то не выполнено какой-то из обязательных условий, описаных выше.
 
 Каналы и экземпляры астры так же можно добавлять вручную, но без входов и выходов.
+
 ---
 
 Для рисования графиков:
@@ -35,18 +37,22 @@
 * Создать каталог "/var/rrd"
 * В скриптах /rrdtool/rrd_read_all.sh и /rrdtool/rrd_update.sh прописать параметры подключения к базе, и проверить путь в "graph_path" до папки с графиками в папке с мониторингом.
 * Добавить в cron запуск скрипта "rrd_read_all.sh" с периодичностью примерно 1-10 минут.
+
 ---
 
 Для уведомлений:
 
-* Установить php5-curl
+* Установить php5-curl (для pushbullet)
 * Указать в конфиге мониторинга параметры для уведомлений
+
 ---
 
 ![Screenshot2.png](https://bitbucket.org/repo/obdkzd/images/1933842591-Screenshot2.png)
 ![Screenshot3.png](https://bitbucket.org/repo/obdkzd/images/3647043767-Screenshot3.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
 ![Screenshot5.png](https://bitbucket.org/repo/obdkzd/images/4169017172-Screenshot5.png)
+
+---
 
 ToDo:
 
