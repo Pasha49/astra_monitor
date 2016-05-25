@@ -68,7 +68,6 @@ CREATE TABLE `dvb_input` (
 `lof1`  int(11) UNSIGNED NOT NULL DEFAULT 10750 COMMENT 'S/S2' ,
 `lof2`  int(11) UNSIGNED NOT NULL DEFAULT 10750 COMMENT 'S/S2' ,
 `slof`  int(11) UNSIGNED NOT NULL DEFAULT 10750 COMMENT 'S/S2' ,
-
 `lnb_sharing`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' COMMENT 'S/S2' ,
 `diseqc`  int(11) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'S/S2' ,
 `tone`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' COMMENT 'S/S2' ,
@@ -107,6 +106,7 @@ CREATE TABLE `input` (
 `onair`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `bitrate`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `scrambled`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
+`alert_status`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `cc_error`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `pes_error`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `last_update`  timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ,

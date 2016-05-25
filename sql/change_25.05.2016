@@ -1,0 +1,1 @@
+ALTER TABLE `input` ADD COLUMN `alert_status`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' AFTER `scrambled`;"
