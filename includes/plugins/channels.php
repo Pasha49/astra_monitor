@@ -56,6 +56,12 @@
             $channels['show_add_dialog'] = '';
         }
 
+        $channels['opt1'] = OPT_1;
+        $channels['opt2'] = OPT_2;
+        $channels['opt3'] = OPT_3;
+        $channels['opt4'] = OPT_4;
+        $channels['str1'] = STR_1;
+
         $channels['page_reload_time'] = PAGE_RELOAD_TIME*1000;
         $data['page'] = template_parse('channels/channels_list.html',$channels);
 
@@ -151,17 +157,14 @@
             $channel['lumi_on_checked'] = $channel['lumi_on'] == 'true'?'checked':'';
             $channel['keys_shar_checked'] = $channel['keys_shar'] == 'true'?'checked':'';
 
-
-//            $map_template_select = new web_select();
-//            $map_template_select->name='map_template_id';
-//            $map_template_select->title_column='name';
-//            $map_template_select->value_column='map_template_id';
-
+            $channel['opt1'] = OPT_1;
+            $channel['opt2'] = OPT_2;
+            $channel['opt3'] = OPT_3;
+            $channel['opt4'] = OPT_4;
+            $channel['str1'] = STR_1;
 
             $query->result("select * from astra_instance order by name");
             $channel['astra_select'] = $astra_select->get_from_sql($query);
-//            $query->result("select * from map_template order by name");
-//            $channel['map_template_select'] = $map_template_select->get_from_sql($query);
 
             $data['page'] = template_parse('channels/channel_edit_form.html',$channel);
 

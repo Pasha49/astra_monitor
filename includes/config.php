@@ -16,6 +16,13 @@ if (file_exists("conf.php")) {
     //API_KEY для отправки уведомлений в pushbullet. Раскомментировать для отправки.
     //define('API_KEY','123123123qweqweqwe');
 
+    //Названия для кастомизирования столбцов
+    define('OPT_1','custom 1');
+    define('OPT_2','custom 2');
+    define('OPT_3','{opt 3}');
+    define('OPT_4','{opt 4}');
+    define('STR_1','{str 1}');
+
     //Язык для выбора шаблона
     define('LANG','ru');
 
