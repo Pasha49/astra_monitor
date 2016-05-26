@@ -13,7 +13,7 @@
       <th >Выход</th>
       <th >dvb-c fr</th>
       <th align="center" >On</th>
-      <th align="center" >Open</th>
+      <th align="center" >Alert</th>
       <th >Битрейт</th>
       <th >CC</th>
       <th >PES</th>
@@ -85,8 +85,8 @@
 				"ajax": "{php_self}?plugin=channels&action=get_channels",
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
-					  { "width": "80px", "targets": [ 11 ] },
-					  { 'sortable': false, 'targets': [ 11 ] },
+					  { "width": "80px", "targets": [ 18 ] },
+					  { 'sortable': false, 'targets': [ 18 ] },
 				      { "type": "natural", "targets": [ 1, 2, 3, 4 ] },
 					  
 				],
@@ -166,11 +166,11 @@
 					    $('td:eq(16)', row).css( "background-color" , 'yellow');
 					}
 					
-					if ( data['scrambled_bgcolor'] == 'true' ) {
-						 $('td:eq(12)', row).html('<i class="uk-icon-lock uk-icon-small" style="color: red" title="Канал закодирован"></i>');
-						 $('td:eq(12)', row).css( "background-color" , 'orange');
+					if ( data['event'] == 'false' ) {
+						 $('td:eq(12)', row).html('<i class="uk-icon-warning uk-icon-small" style="color: orange" title="Отключены уведомления"></i>');
+						// $('td:eq(12)', row).css( "background-color" , 'orange');
 					}else{
-						 $('td:eq(12)', row).html('<i class="uk-icon-unlock uk-icon-small" style="color: orange" title="Канал открыт"></i>');
+						 $('td:eq(12)', row).html('<i class="uk-icon-warning uk-icon-small" style="color: green" title="Включены уведомления"></i>');
 					}
 
 					if ( data['bitrate'] < 100 ) {
