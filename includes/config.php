@@ -1,53 +1,61 @@
 <?php
 
-//Можно создать conf.php, в который поместить данные для авторизауии в базе, для более удобного обновления.
+//Можно создать conf.php в корне мониторинга, в который поместить любые из настроек, для более удобного обновления.
+//При добавлении в него настроек, заменить "def" на "define".
 if (file_exists("conf.php")) {
     include_once("conf.php");
-} else {
-    //Параметры для подключения к базе
-    define('SQL_HOST','localhost');
-    define('SQL_DB','astra');
-    define('SQL_USER','user');
-    define('SQL_PASSWORD','pas');
 }
-    //Длина вывода input
-    define('LEN_INPUT','25');
 
-    //API_KEY для отправки уведомлений в pushbullet. Раскомментировать для отправки.
-    //define('API_KEY','123123123qweqweqwe');
+function def($const,$value) {
+    if (!defined($const)) {
+        define($const, $value);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////
+
+    //Параметры для подключения к базе
+    def('SQL_HOST','localhost');
+    def('SQL_DB','astra');
+    def('SQL_USER','user');
+    def('SQL_PASSWORD','pas');
+
+    //API_KEY для отправки уведомлений в pushbullet. Раскомментировать для отправки (должен быть установлен php5-curl)
+    //def('API_KEY','123123123qweqweqwe');
+
+    //Внешний вид
+    def('LEN_INPUT','25');//Длина строки "Вход" в таблице
+    def('LANG','ru');//Язык для выбора шаблона
+    def('PAGE_RELOAD_TIME',60);//Время автообновления страниц, секунды
 
     //Названия для кастомизирования столбцов
-    define('OPT_1','custom 1');
-    define('OPT_2','custom 2');
-    define('OPT_3','{opt 3}');
-    define('OPT_4','{opt 4}');
-    define('STR_1','{str 1}');
+    def('OPT_1','custom 1');
+    def('OPT_2','custom 2');
+    def('OPT_3','{opt 3}');
+    def('OPT_4','{opt 4}');
+    def('STR_1','{str 1}');
 
-    //Язык для выбора шаблона
-    define('LANG','ru');
+    //Поддержка udpxy(relay) для плеера
+    //def('UDPXY_HOST','iptv2.server.my');
+    //def('UDPXY_HOSTONSERVER',true);
+    //def('UDPXY_PORT','4050');
+
 
     //Раскомментируйте и впишите сервер, если хотите получать уведомления.
-    //define('XMPPLOGIN','iptv@server.my'); // Имя пользователя
-    define('XMPPPASS','iptvpass'); // пароль
-    define('XMPPDOMAIN','server.my');   // имя домена  
-    define('XMPPHOST','xmpp.server.my');   //  сервер для подключения  
-    define('XMPPPORT','5222');   // порт
-    define('XMPPALERTJID','your_jid@server.my'); // адрес назначения куда слать уведомления
+    //def('XMPPLOGIN','iptv@server.my'); // Имя пользователя
+    def('XMPPPASS','iptvpass'); // пароль
+    def('XMPPDOMAIN','server.my');   // имя домена  
+    def('XMPPHOST','xmpp.server.my');   //  сервер для подключения  
+    def('XMPPPORT','5222');   // порт
+    def('XMPPALERTJID','your_jid@server.my'); // адрес назначения куда слать уведомления
 
     //Смс через через devinotele.com (в php необходима поддержка soap):
-    //define('DEVINO_LOGIN','devinologin'); // логин для devinotele.com
-    define('DEVINO_PASSWORD','devinopassword'); // пароль для devinotele.com
-    define('DEVINO_FROM','IPTVMONITOR'); // Отправитель sms
-    define('DEVINO_PHONE','+74957777777'); // Куда отправлять
-    //Колическтво строк, хранящихся в логе
-    define('LOG_LINES',300);
+    //def('DEVINO_LOGIN','devinologin'); // логин для devinotele.com
+    def('DEVINO_PASSWORD','devinopassword'); // пароль для devinotele.com
+    def('DEVINO_FROM','IPTVMONITOR'); // Отправитель sms
+    def('DEVINO_PHONE','+74957777777'); // Куда отправлять
 
-    define('PAGE_RELOAD_TIME',60);//время автообновления страниц, секунды
-
-    //Поддержка udpxy для плеера
-    //define('UDPXY_HOST','iptv2.server.my');
-    //define('UDPXY_HOSTONSERVER',true);
-    define('UDPXY_PORT','4050');
+////////////////////////////////////////////////////////////////////////////
 
 	setlocale (LC_ALL,'ru_RU.UTF-8');
 
