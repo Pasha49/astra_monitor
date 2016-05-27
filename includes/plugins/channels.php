@@ -74,7 +74,7 @@
         $query = new db_query();
         $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr, name_rus, keys_shar, lumi_fr,
             astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2, channel.type, LEFT(`input_0`, ".LEN_INPUT.") as input_crop, output_0,
-            input.*,
+            input.*, astra_instance.event_request as event_request,
             TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period,
             TIME_TO_SEC(timediff(now(),input.last_problem)) as last_problem_period
             from channel
@@ -101,14 +101,10 @@
             if (strlen($channel['input_crop']) == LEN_INPUT) {$channel['input_crop'].="...";}
 
             $channel['channel_id'] = $channel['chid'];
-            //htmlspecialchars_array($channel);
-
-            //$channel['output'] = make_output_url_short($channel['channel_id']);
-            //$channel['input'] = make_input_url_short($channel['input_id']);
-
             $channel['bitrate'] = intval($channel['bitrate']);
-            //$channel['last_update'] = new_time(strtotime($channel['last_update']));
-            
+
+            if (!isset($channel['event_request'])) {$channel['event_request'] = '0';}
+
             $channel['channel_buttons'] = template_parse('channels/channel_buttons.html',$channel);
 
             $json['data'][] = $channel;

@@ -116,7 +116,15 @@
 					//alert(data[11]);
 					
 					$('td:eq(1)', row).html(data['channel_id']);
+					//if ( data['event_request'] !== "" ) {
+					//$('td:eq(1)', row).html('<a href=\'' + data['event_request'] + '/#/stream/' +  data['channel_id'] + '\'>' + data['channel_id'] + '</a>');
+					//}else {$('td:eq(1)', row).html(data['channel_id']);}
+
+					if ( data['event_request'] !== "" ) {
+					$('td:eq(2)', row).html('<a class="uk-icon-wrench uk-icon-small" style="color: blue" title="Настройка канала в Астре" href=\'' + data['event_request'] + '/#/stream/' +  data['channel_id'] + '\'></a> <a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
+					}else {
 					$('td:eq(2)', row).html('<a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
+					}
 					if(data['channel_name'].indexOf('HD') + 1)
 					{$('td:eq(2)', row).css( "color", "blue");}
 
