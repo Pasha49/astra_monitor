@@ -4,8 +4,8 @@
       <th>ID</th>
       <th>Название</th>
       <th>Сервер</th>
-      <th>Порт</th>
       <th>Каналов</th>
+      <th>URL управления Astra</th>
       <th>&nbsp;</th>
     </tr>
   </thead>
@@ -24,12 +24,6 @@
           <label for='control_server_addr'  class="uk-form-label">Cервера с Astra</label>
           <div class="uk-form-controls">
             <input name='control_server_addr' id='control_server_addr' type="text" maxlength="50">
-          </div>
-        </div>
-        <div class="uk-form-row">
-          <label for='control_server_port'  class="uk-form-label">Порт</label>
-          <div class="uk-form-controls">
-            <input name='control_server_port' id='control_server_port' type="text" maxlength="6">
           </div>
         </div>
         <div class="uk-form-row">
@@ -75,15 +69,17 @@
 					{ "data": "astra_id" },
 					{ "data": "name" },
 					{ "data": "control_server_addr" },
-					{ "data": "control_server_port" },
 					{ "data": "channels_count" },
+					{ "data": "event_request" },
 					{ "data": "astra_buttons" },
 				],
 				"rowCallback": function( row, data ) {
 					// Bold the grade for all 'A' grade brows
 						$('td:eq(1)', row).html('<strong>' + data['name'] + '</strong>');
 						if ( data['event_request'] != '' ) {
-						$('td:eq(2)', row).html('<a href=\'' + data['event_request'] + '\'>' + data['control_server_addr'] + '</a>');}
+						$('td:eq(2)', row).html('<strong>' + data['control_server_addr'] + '</strong>');
+						$('td:eq(4)', row).html('<a href=\'' + data['event_request'] + '\'>' + data['event_request'] + '</a>');
+						}
 						else{$('td:eq(2)', row).html(data['control_server_addr']);}
 				},
 				
@@ -109,7 +105,6 @@
 		{
 				$("#astra-edit-form-f #name").val("");
 				$("#astra-edit-form-f #control_server_addr").val("");
-				$("#astra-edit-form-f #control_server_port").val("");
 				$("#astra-edit-form-f #event_request").val("");
 				$("#astra-edit-form-f #action").val("add_astra");
 				$('#astra-submit-button').html('<i class="uk-icon-plus"></i> Добавить');

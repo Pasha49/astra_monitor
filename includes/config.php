@@ -29,11 +29,11 @@ function def($const,$value) {
     def('PAGE_RELOAD_TIME',60);//Время автообновления страниц, секунды
 
     //Названия для кастомизирования столбцов
-    def('OPT_1','custom 1');
-    def('OPT_2','custom 2');
-    def('OPT_3','{opt 3}');
-    def('OPT_4','{opt 4}');
-    def('STR_1','{str 1}');
+    def('OPT_1','Измените');
+    def('OPT_2','столбцы');
+    def('OPT_3','через');
+    def('OPT_4','конфиг');
+    def('STR_1','Строка');
 
     //Поддержка udpxy(relay) для плеера
     //def('UDPXY_HOST','iptv2.server.my');
