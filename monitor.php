@@ -151,7 +151,8 @@ if (isset($input_info['dvb'])) {
         if ($timediff < 300) { //если была проблема менее чем 5 минут назад
             $channel_status_problem = $query->assoc_array("SELECT alert_status from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
             if ($channel_status_problem['alert_status'] == "false") {//если инпут с проблемным статусом
-                $channel_name_problem = $query->assoc_array("SELECT * from channel where channel_id = '".$query->escape($input_info['channel_id'])."'");
+                $channel_name_problem = $query->assoc_array("SELECT channel.`name`,channel.`event`,astra_instance.`name` as astraname FROM astra_instance 
+                INNER JOIN channel ON astra_instance.astra_id = channel.astra_id WHERE channel.channel_id = '".$query->escape($input_info['channel_id'])."'");
                 if ($channel_name_problem['event'] == "true") {
                     $problem = $query->result("update input set alert_status='true' where channel_id = '".$query->escape($input_info['channel_id'])."'");
                     //exec ("echo 'Меньше 5 минут между проблемами у канала $channel_name_problem[name]'  >> /tmp/0000011");
@@ -164,7 +165,8 @@ if (isset($input_info['dvb'])) {
     $channel_status_problem = $query->assoc_array("SELECT alert_status from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
         if ($channel_status_problem['alert_status'] == "true") {
             $problem = $query->result("update input set alert_status='false' where channel_id = '".$query->escape($input_info['channel_id'])."'");
-            $channel_name_ok = $query->assoc_array("SELECT name from channel where channel_id = '".$query->escape($input_info['channel_id'])."'");
+            $channel_name_ok = $query->assoc_array("SELECT channel.`name`,astra_instance.`name` as astraname FROM astra_instance 
+            INNER JOIN channel ON astra_instance.astra_id = channel.astra_id WHERE channel.channel_id = '".$query->escape($input_info['channel_id'])."'");
             //exec ("echo 'Канал восстановлен'  >> /tmp/0000011");
             require_once("includes/alerts.php");
         }
