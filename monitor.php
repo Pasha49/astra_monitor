@@ -75,7 +75,6 @@ if (isset($input_info['channel'])) {
             ON DUPLICATE KEY UPDATE
             `name_rus` = '".$query->escape($input_info['channel']['name'])."',
             `channel_pnr` = '".$query->escape($input_info['channel']['channel_pnr'])."',
-            `channel_id` = '".$query->escape($input_info['channel']['id'])."',
             `type` = '".$query->escape($input_info['channel']['type'])."'
             ");
         }
