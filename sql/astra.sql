@@ -6,7 +6,7 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ----------------------------
 DROP TABLE IF EXISTS `astra_instance`;
 CREATE TABLE `astra_instance` (
-`astra_id`  int(11) UNSIGNED NOT NULL ,
+`astra_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
 `name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `control_server_addr`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `control_server_iface`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
@@ -17,6 +17,7 @@ PRIMARY KEY (`astra_id`)
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
+AUTO_INCREMENT=1
 
 ;
 
@@ -40,7 +41,8 @@ CREATE TABLE `channel` (
 `stalker_on2`  enum('false','true') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `keys_shar`  enum('false','true') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 PRIMARY KEY (`channel_id`),
-FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON DELETE RESTRICT ON UPDATE CASCADE
+FOREIGN KEY (`astra_id`) REFERENCES `astra_instance` (`astra_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+INDEX `channel_astra_fk` (`astra_id`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
@@ -112,7 +114,8 @@ CREATE TABLE `input` (
 `last_update`  timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ,
 `last_problem`  timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' ,
 PRIMARY KEY (`channel_id`),
-FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE
+FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+INDEX `channel_newcamd_fk` (`channel_id`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
@@ -127,7 +130,8 @@ CREATE TABLE `output` (
 `channel_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `output_0_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `output_0`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-PRIMARY KEY (`channel_id`)
+PRIMARY KEY (`channel_id`),
+INDEX `output_channel_fk` (`channel_id`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
@@ -139,32 +143,24 @@ DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
 -- ----------------------------
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
-`user_id`  int(11) UNSIGNED NOT NULL ,
+`user_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
 `user`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `password`  varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-PRIMARY KEY (`user_id`)
+PRIMARY KEY (`user_id`),
+UNIQUE INDEX `user_password` (`user`, `password`) USING BTREE 
 )
 ENGINE=InnoDB
 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
+AUTO_INCREMENT=1
 
 ;
 
 -- ----------------------------
--- Indexes structure for table channel
+-- Auto increment value for `astra_instance`
 -- ----------------------------
-CREATE INDEX `channel_astra_fk` ON `channel`(`astra_id`) USING BTREE ;
+ALTER TABLE `astra_instance` AUTO_INCREMENT=1;
 
 -- ----------------------------
--- Indexes structure for table input
+-- Auto increment value for `users`
 -- ----------------------------
-CREATE INDEX `channel_newcamd_fk` ON `input`(`channel_id`) USING BTREE ;
-
--- ----------------------------
--- Indexes structure for table output
--- ----------------------------
-CREATE INDEX `output_channel_fk` ON `output`(`channel_id`) USING BTREE ;
-
--- ----------------------------
--- Indexes structure for table users
--- ----------------------------
-CREATE UNIQUE INDEX `user_password` ON `users`(`user`, `password`) USING BTREE ;
+ALTER TABLE `users` AUTO_INCREMENT=1;

@@ -103,8 +103,6 @@
             $channel['channel_id'] = $channel['chid'];
             $channel['bitrate'] = intval($channel['bitrate']);
 
-            if (!isset($channel['event_request'])) {$channel['event_request'] = '0';}
-
             $channel['channel_buttons'] = template_parse('channels/channel_buttons.html',$channel);
 
             $json['data'][] = $channel;
