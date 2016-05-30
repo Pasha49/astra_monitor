@@ -1,7 +1,8 @@
 <?php
   
     //$plugins = array('channels','adapters','users', 'playlist', 'camservers');
-    $plugins = array('channels','users', 'camservers', 'adapters','astras','alerts');
+    //$plugins = array('channels','users', 'camservers', 'adapters','astras','alerts');
+    $plugins = array('channels','users', 'camservers', 'adapters','astras');
     
     foreach ($plugins as $plugin)
     {

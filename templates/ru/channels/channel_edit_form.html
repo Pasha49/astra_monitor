@@ -71,7 +71,6 @@
       <table width="100%" border="0" cellspacing="0" cellpadding="0" id="input_list" class="display compact nowrap">
         <thead id="input_list_header">
           <tr>
-            <th align="left">Приоритет</th>
             <th align="left">Адрес</th>
             <th>&nbsp;</th>
           </tr>
@@ -330,24 +329,6 @@
 				}
 		}
 		
-		
-		
-		var map_frm = $('#map-edit-form-f');
-		map_frm.submit(function (ev) {
-			$.ajax({
-				type: map_frm.attr('method'),
-				url: map_frm.attr('action'),
-				data: map_frm.serialize(),
-				success: function (data) {
-					refresh_maps();
-				}
-			});
-			$.UIkit.modal("#map-edit-form").hide();
-			ev.preventDefault();
-		});
-		
-
-
 	function delete_input(input_id)
 	{
 		if (confirm("Удалить вход?")) {
@@ -385,7 +366,7 @@
 	
 	function refresh_inputs()
 	{
-		inputsTable.ajax.reload();	
+		inputsTable.ajax.reload();
 	}
 	
 	function refresh_outputs()
@@ -411,13 +392,12 @@
 				"info": false,
 				"autoWidth": false,
 				"stateSave": false,
-				"ajax": "{php_self}?plugin=channels&action=get_inputs",
+				"ajax": "{php_self}?plugin=channels&action=get_inputs&channel_id={channel_id}",
 				"language": {
                 	"url": "scripts/datatables/i18n/Russian.lang"
             	},
 				"columnDefs": [
-					  { "width": "10px", "targets": [ 0 ] },
-					  { "width": "100px", "targets": [ 2 ] },
+					  { "width": "100px", "targets": [ 1 ] },
 				],
 			});
 			

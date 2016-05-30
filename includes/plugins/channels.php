@@ -123,7 +123,7 @@
         if (intval($data['channel_id']))
         {
             $query->result("delete from channel where channel_id=".intval($data['channel_id']));
-        } 
+        }
         header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
         exit;
     }
@@ -213,13 +213,12 @@
         }else{
             header('Location: '.$_SERVER['PHP_SELF'].'?plugin=channels',true, 303);
         }
-    }  
+    }
 
 
     function plugin_channels_get_inputs() {
         global $data;
         $query = new db_query();
-
         $json['data'] = array();
 
         if (intval($data['channel_id']))
@@ -227,7 +226,7 @@
 //            $channel_cfg = $query->assoc_array("select * from channel
 //                where channel_id=".intval($data['channel_id']));
 
-            $query->result("select * from input
+            $query->result("select input_0 from input
                 where channel_id=".intval($data['channel_id']));
 
             while(is_array($input = $query->fetch_assoc()))
@@ -237,7 +236,6 @@
                 //echo json_encode($input, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
                 $input['url'] = $input['input_0'];
                 unset($tmp);
-                //$tmp[] = $input['priority'];
                 $tmp[] = $input['url'];
                 $tmp[] = template_parse("channels/input_line.html", $input);
 
@@ -250,46 +248,6 @@
         exit;
 
     }
-
-    function plugin_channels_delete_input() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['channel_id']))
-        {
-            $query->result("delete from input
-                where channel_id=".intval($data['channel_id']));
-        }
-        exit;
-
-    }
-
-
-//    function plugin_channels_get_maps() {
-//        global $data;
-//        $query = new db_query();
-//        $json['data'] = array();
-//
-//        if (intval($data['channel_id']))
-//        {
-//            $query->result("select * from map
-//                where channel_id=".intval($data['channel_id']));
-//
-//            while(is_array($map = $query->fetch_assoc())) 
-//            {
-//                unset($tmp);
-//                $tmp[] = $map['input_pid'];
-//                $tmp[] = $map['output_pid'];
-//                $tmp[] = '';
-//                $tmp[] = template_parse("channels/map_line.html", $map);
-//
-//                $json['data'][] = $tmp;
-//            }
-//        }
-//        echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  
-//        exit;
-//    }
-
 
     function plugin_channels_play_channel() {
         global $data;
@@ -319,7 +277,7 @@
 
         if (intval($data['channel_id']))
         {
-            $query->result("select * from output
+            $query->result("select output_0 from output
                 where channel_id=".intval($data['channel_id']));
 
             while(is_array($output = $query->fetch_assoc())) 
@@ -339,81 +297,6 @@
         exit;
 
     }
-
-    function plugin_channels_delete_output() {
-        global $data;
-        $query = new db_query();
-
-        if (intval($data['channel_id']))
-        {
-            $query->result("delete from output
-                where channel_id=".intval($data['channel_id']));
-        }
-        exit;
-    }
-
-    function plugin_channels_get_output_params() {
-        global $data;
-
-        $query = new db_query();
-        //$ret='alert('.intval($data['output_id']).');';
-
-        $output = $query->assoc_array("select * from output where channel_id=".intval($data['channel_id']));
-        $ret='';
-        if(is_array($output))
-        {
-            foreach($output as $key => $value )
-            {
-                if($value=='true' || $value=='false')
-                {
-                    if ($value == 'true') {
-                        $ret.="\$('#output-edit-form #".$key."').prop('checked', true);\n";    
-                    }else{
-                        $ret.="\$('#output-edit-form #".$key."').prop('checked', false);\n";    
-                    }
-                }else{
-                    $ret.="\$('#output-edit-form #".$key."').val('".$value."');\n";    
-                }
-                //$ret.='alert("'.$key.'");';
-            }
-        }
-        echo $ret;
-        exit;
-    }
-
-
-    function plugin_channels_get_input_params() {
-        global $data;
-
-        $query = new db_query();
-        //$ret='alert('.intval($data['input_id']).');';
-
-        //$input = $query->assoc_array("select * from input where input_id=".intval($data['input_id']));
-        $ret='';
-        if(is_array($input))
-        {
-            if ($input['cam']!='newcamd') $input['newcamd_id']='';
-            if (!$input['set_pnr']) $input['set_pnr']='';
-
-            foreach($input as $key => $value )
-            {
-                if($value=='true' || $value=='false')
-                {
-                    if ($value == 'true') {
-                        $ret.="\$('#input-edit-form #".$key."').prop('checked', true);\n";    
-                    }else{
-                        $ret.="\$('#input-edit-form #".$key."').prop('checked', false);\n";    
-                    }
-                }else{
-                    $ret.="\$('#input-edit-form #".$key."').val('".$value."');\n";    
-                }
-                //$ret.='alert("'.$key.'");';
-            }
-        }
-        echo $ret;
-        exit;
-    }
-
 
     function plugin_channels_get_astra_select() {
         global $data;

@@ -16,7 +16,7 @@ class db_query {
         }
 
         //       echo ($query);
-        $this->res = mysqli_query($this->link, $query);
+        $this->res = mysqli_query($this->link, $query) or trigger_error(mysql_error()." in ". $query);;
         return $this->res;
     }
     
