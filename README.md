@@ -74,9 +74,10 @@ git pull origin
 ---
 
 ![Screenshot2.png](https://bitbucket.org/repo/obdkzd/images/1933842591-Screenshot2.png)
-![Screenshot1.png](https://bitbucket.org/repo/obdkzd/images/3829588760-Screenshot1.png)
+![Screenshot_channels.png](https://bitbucket.org/repo/obdkzd/images/4194765104-Screenshot_channels.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
-![Screenshot5.png](https://bitbucket.org/repo/obdkzd/images/4169017172-Screenshot5.png)
+![Screenshot_player.png](https://bitbucket.org/repo/obdkzd/images/3143601968-Screenshot_player.png)
+![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)
 
 ---
 
