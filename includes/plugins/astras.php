@@ -55,10 +55,8 @@
           $query = new db_query();
           $query->result("insert into astra_instance set name = '".$query->escape($data['name'])."',
                                                  control_server_addr = '".$query->escape($data['control_server_addr'])."',
-                                                 control_server_iface = '".$query->escape($data['control_server_iface'])."',
-                                                 control_server_port = '".$query->escape($data['control_server_port'])."',
                                                  event_request = '".$query->escape($data['event_request'])."',
-                                                 event_request_interval = '".$query->escape($data['event_request_interval'])."'");
+                                                 astra_mask = '".$query->escape($data['astra_mask'])."'");
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);
           exit;
   }
@@ -69,10 +67,19 @@
               $query = new db_query();
               $query->result("update astra_instance set name = '".$query->escape($data['name'])."',
                                                      control_server_addr = '".$query->escape($data['control_server_addr'])."',
-                                                     control_server_iface = '".$query->escape($data['control_server_iface'])."',
-                                                     control_server_port = '".$query->escape($data['control_server_port'])."',
                                                      event_request = '".$query->escape($data['event_request'])."',
-                                                     event_request_interval = '".$query->escape($data['event_request_interval'])."'
+                                                     astra_mask = '".$query->escape($data['astra_mask'])."'
+                                                     where astra_id=".intval($data['astra_id']));
+          }
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);
+          exit;
+  }
+  
+    function plugin_astras_edit_api() {
+          global $data;
+          if(intval($data['astra_id'])) {
+              $query = new db_query();
+              $query->result("update astra_instance set auth_api = '".$query->escape($data['auth_api'])."'
                                                      where astra_id=".intval($data['astra_id']));
           }
           header('Location: '.$_SERVER['PHP_SELF '].'?plugin=astras',true, 303);

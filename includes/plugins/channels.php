@@ -74,7 +74,7 @@
         $query = new db_query();
         $query->result("select channel.`name` as channel_name, channel.channel_id as chid, channel_pnr, name_rus, keys_shar, lumi_fr,
             astra_instance.name as astra_name, enable, channel.event, astra_id, stalker_on, lumi_on, stalker_on2, channel.type, LEFT(`input_0`, ".LEN_INPUT.") as input_crop, output_0,
-            input.*, astra_instance.event_request as event_request,
+            input.*, astra_instance.event_request as event_request, astra_instance.astra_mask as astra_mask,
             TIME_TO_SEC(timediff(now(),input.last_update)) as last_update_period,
             TIME_TO_SEC(timediff(now(),input.last_problem)) as last_problem_period
             from channel

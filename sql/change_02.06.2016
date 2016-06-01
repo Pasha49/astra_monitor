@@ -1,0 +1,8 @@
+SET FOREIGN_KEY_CHECKS=0;
+ALTER TABLE `astra_instance` ADD COLUMN `astra_mask`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' AFTER `event_request`;
+ALTER TABLE `astra_instance` ADD COLUMN `auth_api`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' AFTER `astra_mask`;
+ALTER TABLE `astra_instance` DROP COLUMN `control_server_iface`;
+ALTER TABLE `astra_instance` DROP COLUMN `control_server_port`;
+ALTER TABLE `astra_instance` DROP COLUMN `event_request_interval`;
+ALTER TABLE `output` ADD CONSTRAINT `output_ibfk_1` FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+SET FOREIGN_KEY_CHECKS=1;

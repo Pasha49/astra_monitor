@@ -9,10 +9,9 @@ CREATE TABLE `astra_instance` (
 `astra_id`  int(11) UNSIGNED NOT NULL AUTO_INCREMENT ,
 `name`  varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 `control_server_addr`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`control_server_iface`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`control_server_port`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `event_request`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
-`event_request_interval`  int(11) UNSIGNED NOT NULL DEFAULT 30 ,
+`astra_mask`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
+`auth_api`  varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 PRIMARY KEY (`astra_id`)
 )
 ENGINE=InnoDB
@@ -131,6 +130,7 @@ CREATE TABLE `output` (
 `output_0_id`  int(11) UNSIGNED NOT NULL DEFAULT 0 ,
 `output_0`  varchar(512) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT '' ,
 PRIMARY KEY (`channel_id`),
+FOREIGN KEY (`channel_id`) REFERENCES `channel` (`channel_id`) ON DELETE CASCADE ON UPDATE CASCADE,
 INDEX `output_channel_fk` (`channel_id`) USING BTREE 
 )
 ENGINE=InnoDB

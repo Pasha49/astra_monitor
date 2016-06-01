@@ -1,34 +1,31 @@
 <?php
-  
+
 function reload_astra($astra_id)
 {
     $query = new db_query();
     $astra = $query->assoc_array("select * from astra_instance where astra_id=".intval($astra_id));
-    
-    $cmd=array('reload' => true );
-    
-    post_json('http://'.$astra['control_server_addr'].':'.$astra['control_server_port'].'/control/',$cmd);
+
+    if (isset($astra['auth_api'])) {
+        $astra['event_request'] = preg_replace('/http:\/\//', 'http://'.$astra['auth_api'].'@', $astra['event_request']);
+    }
+    post_json($astra['event_request'].'/control/');
 }
 
 
-
-function post_json( $url, $json)
+function post_json($url)
 {
-        $options = array(
-          'http' => array(
-            'method'  => 'POST',
-            'content' => json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
-            'header'=>  "Content-Type: application/json\r\n" .
-                        "Accept: application/json\r\n"
-            )
-        );
-
-        $context  = stream_context_create( $options );
-        $result = file_get_contents( $url, false, $context );
-        $response = json_decode( $result );
-        return $response;
+    if (extension_loaded('curl')) {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, "$url");
+        curl_setopt($ch, CURLOPT_HEADER, 1);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, '{"cmd":"restart"}');
+        curl_exec($ch);
+        curl_close($ch);
+    }
+    else{
+        exec ("curl -X POST -d '{\"cmd\":\"restart\"}' '$url'");
+    }
 }
 
-
-  
 ?>

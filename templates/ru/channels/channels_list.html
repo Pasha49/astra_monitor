@@ -121,7 +121,11 @@
 					//}else {$('td:eq(1)', row).html(data['channel_id']);}
 
 					if ( data['event_request'] !== "" ) {
-					$('td:eq(2)', row).html('<a class="uk-icon-wrench uk-icon-small" style="color: blue" title="Настройка канала в Астре" href=\'' + data['event_request'] + '/#/stream/' +  data['channel_id'] + '\'></a> <a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
+					if ( data['astra_mask'] !== "" ) {
+					$('td:eq(2)', row).html('<a class="uk-icon-wrench uk-icon-small" style="color: blue" title="Настройка канала в Астре" href=\'' + data['event_request'] + data['astra_mask'] + data['channel_id'] + '\'></a> <a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
+					}else {
+					$('td:eq(2)', row).html('<a class="uk-icon-wrench uk-icon-small" style="color: grey" title="Для полной ссылки до настройки канала укажите маску" href=\'' + data['event_request'] + '\'></a> <a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
+					}
 					}else {
 					$('td:eq(2)', row).html('<a href=\'?plugin=channels&action=channel_info&channel_id=' + data['channel_id'] + '\'>' + data['channel_name'] + '</a>' + data['name_rus']);
 					}
