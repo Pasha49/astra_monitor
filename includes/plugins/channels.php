@@ -314,6 +314,15 @@
         exit;
     }
 
+  function plugin_channels_reload_channel() {
+          global $data;
+          if(intval($data['astra_id']) && intval($data['channel_id']))
+          {
+                reload_channel($data['astra_id'], intval($data['channel_id']));
+          }
+          header('Location: '.$_SERVER['PHP_SELF '].'?plugin=channels',true,303);
+          //exit;
+  }
 
 
 ?>

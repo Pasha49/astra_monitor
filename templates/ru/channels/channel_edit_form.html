@@ -15,7 +15,7 @@
     </div>
     <div class="uk-form-row">
       <label class="uk-form-label" for="name">Astra:</label>
-      <div class="uk-form-controls"> {astra_select}<a href="" style="margin-left: 20px" onclick="return channel_reload_astra();"><i class="uk-icon-refresh uk-icon-small" style="color:green" title="Перезагрузить"></i></a></div>
+      <div class="uk-form-controls"> {astra_select}<a href="" style="margin-left: 20px" onclick="return channel_reload_astra();"><i class="uk-icon-refresh uk-icon-small" style="color:green" title="Перезагрузить астру"></i></a></div>
     </div>
     <div class="uk-form-row">
       <label class="uk-form-label" for="name">Включен:</label>
@@ -100,7 +100,7 @@
 		function channel_reload_astra()
 		{
 				astra_id = $("#astra_id").val();
-				if (confirm('Перезагрузить?'))
+				if (confirm('Перезагрузить астру?'))
 				{
 					$.ajax({
 						  url: "{php_self}",
