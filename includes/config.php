@@ -20,8 +20,8 @@ function def($const,$value) {
     def('SQL_USER','user');
     def('SQL_PASSWORD','pas');
 
-    //API_KEY для отправки уведомлений в pushbullet. Раскомментировать для отправки (должен быть установлен php5-curl)
-    //def('API_KEY','123123123qweqweqwe');
+    //API_KEY для отправки уведомлений в pushbullet. Если больше одного, указывать через пробел. Раскомментировать для отправки (должен быть установлен php5-curl)
+    //def('API_KEY','123123123qweqweqwe F.D78sadsdf98d7f');
 
     //Внешний вид
     def('LEN_INPUT','25');//Длина строки "Вход" в таблице
