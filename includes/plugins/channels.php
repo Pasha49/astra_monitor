@@ -90,11 +90,12 @@
 
         while (is_array($channel = $query->fetch_assoc()))
         {
-            $num++;  
+            $num++;
             $channel['num'] = $num;
 
             if ($channel['channel_id'] == '0') {continue 1;}
 
+            $channel['time_res'] = TIME_RESP;
             if ($channel['channel_name'] == $channel['name_rus']) {$channel['name_rus'] = '';}
             else {$channel['name_rus'] = "/".$channel['name_rus'];}
 
@@ -107,7 +108,6 @@
 
             $json['data'][] = $channel;
 
-            //$channels['list'] .= template_parse('channels/channel.html',$channel);
         }
 
         echo json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);  

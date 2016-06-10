@@ -197,7 +197,7 @@
 					if ( data['pes_error'] >5 ) {
 					  $('td:eq(15)', row).css( "background-color" , "#C4DEFF");
 					}
-					if ( data['last_update_period'] > 30*60 ) {
+					if ( data['last_update_period'] > parseInt(data['time_res'], 10) ) {
 					  $('td:eq(16)', row).css( "background-color" , 'red');
 					}
 					
