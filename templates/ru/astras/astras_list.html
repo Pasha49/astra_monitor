@@ -6,6 +6,7 @@
       <th>Сервер</th>
       <th>Каналов</th>
       <th>URL управления Astra</th>
+      <th>Маска адреса канала</th>
 <!--      <th>API</th> -->
       <th>&nbsp;</th>
     </tr>
@@ -94,8 +95,8 @@
 				"ajax": "{php_self}?plugin=astras&action=get_astras",
 				"columnDefs": [
 					  { "width": "25px", "targets": [ 0 ] },
-					  { "width": "50px", "targets": [ 5 ] },
-					  { 'sortable': false, 'targets': [ 5 ] }
+					  { "width": "50px", "targets": [ 6 ] },
+					  { 'sortable': false, 'targets': [ 6 ] }
 				],
 				"columns": [
 					{ "data": "astra_id" },
@@ -103,6 +104,7 @@
 					{ "data": "control_server_addr" },
 					{ "data": "channels_count" },
 					{ "data": "event_request" },
+					{ "data": "astra_mask" },
 					//{ "data": "auth_api" },
 					{ "data": "astra_buttons" },
 				],
