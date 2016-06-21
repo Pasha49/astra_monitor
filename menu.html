@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Панель управления</title>
+</head>
+<body>
+<link rel="stylesheet" href="scripts/uikit/css/uikit.min.css" />
+<script src="scripts/jquery/jquery.js"></script>
+<script src="scripts/uikit/js/uikit.min.js"></script>
+<script src="scripts/uikit/js/components/grid.js"></script>
+
+
+
+<!--Верхнее меню-->
+<nav class="uk-navbar">
+<ul class="uk-navbar-nav">
+<button class="uk-button" data-uk-offcanvas="{target:'#offcanvas-1'}"><i class="uk-icon-television"></i> Город 1</button>
+<button class="uk-button" data-uk-offcanvas="{target:'#offcanvas-2'}"><i class="uk-icon-television"></i> Город 2</button>
+<button class="uk-button" data-uk-offcanvas="{target:'#offcanvas-3'}"><i class="uk-icon-globe"></i> Инет ресурсы</button>
+<!--<a href="#offcanvas-1" data-uk-offcanvas>Test</a>-->
+</ul>
+</nav>
+
+
+
+
+
+<!--Боковое меню 1-->
+<div id="offcanvas-1" class="uk-offcanvas">
+ <div class="uk-offcanvas-bar">
+  <ul class="uk-nav uk-nav-side uk-nav-offcanvas uk-nav-parent-icon" data-uk-nav>
+   <li class="uk-active"><a href="#offcanvas-1">Город 1</a></li>
+
+   <li><a href="http://127.0.0.1/index.php" target="content"><i class="uk-icon-bar-chart"></i> Мониторинг</a></li>
+
+   <li class="uk-nav-divider"></li>
+
+   <li class="uk-parent">
+    <a href="#"><i class="uk-icon-cog"></i> Astra управление</a>
+    <ul class="uk-nav-sub uk-h6">
+      IPTV-0
+      <ul>
+       <li><a href="http://127.0.0.1:11900" target="content">НТВ_36 11900 R</a></li>
+       <li><a href="http://127.0.0.1:11977" target="content">НТВ_36 11977 R</a></li>
+       <li><a href="http://127.0.0.1:12130" target="content">НТВ_36 12130 R</a></li>
+       <li><a href="http://127.0.0.1:12207" target="content">НТВ_36 12207 R</a></li>
+       <li><a href="http://127.0.0.1:12322" target="content">НТВ_36 12322 R</a></li>
+       <li><a href="http://127.0.0.1:12245" target="content">НТВ_36 12245 R</a></li>
+       <li><a href="http://127.0.0.1:11823" target="content">НТВ_36 11823 R</a></li>
+       <li><a href="http://127.0.0.1:11785" target="content">НТВ_36 11785 R</a></li>
+       <li><a href="http://127.0.0.1:20023" target="content">http потоки</a></li>
+      </ul>
+      IPTV-3
+      <ul>
+       <li><a href="http://127.0.0.1:20020" target="content">ABS2_75 11665 V</a></li>
+       <li><a href="http://127.0.0.1:20030" target="content">ABS2_75 11605 V</a></li>
+       <li><a href="http://127.0.0.1:20031" target="content">ABS2_75 12093 V</a></li>
+       <li><a href="http://127.0.0.1:20034" target="content">ABS2_75 11733 V</a></li>
+       <li><a href="http://127.0.0.1:20021" target="content">НТВ_36 12437 R</a></li>
+       <li><a href="http://127.0.0.1:20022" target="content">НТВ_36 11996 L</a></li>
+       <li><a href="http://127.0.0.1:20023" target="content">НТВ_36 12092 R</a></li>
+       <li><a href="http://127.0.0.1:20024" target="content">НТВ_36 12341 L</a></li>
+      </ul>
+     IPTV-4
+     <ul>
+      <li><a href="http://127.0.0.1:20001" target="content">Конт_85 11960 H</a></li>
+      <li><a href="http://127.0.0.1:20007" target="content">Конт_85 11920 H</a></li>
+      <li><a href="http://127.0.0.1:20010" target="content">Конт_85 12120 H</a></li>
+      <li><a href="http://127.0.0.1:12160" target="content">Конт_85 12160 H</a></li>
+      <li><a href="http://127.0.0.1:20012" target="content">Конт_85 11760 H</a></li>
+      </ul>
+     </li>
+    </ul>
+   </li>
+   <li class="uk-parent">
+    <a href="#"><i class="uk-icon-area-chart"></i> Графики сигнала</a>
+    <ul class="uk-nav-sub uk-h6">
+     IPTV-0
+      <ul>
+<!--      <ul class="uk-grid uk-grid-width-1-2 uk-grid-width-medium-1-2 uk-grid-width-large-1-2 uk-grid-small uk-grid-collapse">-->
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_11.png" target="content">НТВ_36 11900 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_12.png" target="content">НТВ_36 11977 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_7.png" target="content">НТВ_36 12130 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_8.png" target="content">НТВ_36 12207 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_3.png" target="content">НТВ_36 12322 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_5.png" target="content">НТВ_36 12245 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_1.png" target="content">НТВ_36 11823 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_6.png" target="content">НТВ_36 11785 R</a></li>
+      </ul>
+<!--      <ul class="uk-grid uk-grid-width-1-2 uk-grid-width-medium-1-2 uk-grid-width-large-1-2 uk-grid-small uk-grid-collapse">-->
+      IPTV-3
+      <ul>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_19.png" target="content">ABS2_75 11665 V</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_20.png" target="content">ABS2_75 11605 V</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_31.png" target="content">ABS2_75 12093 V</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_28.png" target="content">ABS2_75 11733 V</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_48.png" target="content">НТВ_36 12437 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_16.png" target="content">НТВ_36 11996 L</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_17.png" target="content">НТВ_36 12092 R</a></li>
+       <li><a href="http://127.0.0.1/rrdtool/graph/graph_day_18.png" target="content">НТВ_36 12341 L</a></li>
+     </ul>
+    </ul>
+   </li>
+
+   <li class="uk-nav-divider"></li>
+
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-bar-chart"></i> Luminato</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-image"></i> Мозаика</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-plug"></i> Приставки</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-lock"></i> OSCAM cards</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-lock"></i> OSCAM proxy</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-line-chart"></i> Рейтинги каналов</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-sitemap"></i> Схема IPTV0</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-sitemap"></i> Схема IPTV3</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-sitemap"></i> Схема IPTV4</a></li>
+
+  </ul>
+ </div>
+</div>
+
+
+
+<!--Боковое меню 2-->
+<div id="offcanvas-2" class="uk-offcanvas">
+ <div class="uk-offcanvas-bar">
+  <ul class="uk-nav uk-nav-side uk-nav-offcanvas uk-nav-parent-icon" data-uk-nav>
+   <li class="uk-active"><a href="#offcanvas-2">Город 2</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-bar-chart"></i> Мониторинг</a></li>
+   <li class="uk-nav-divider"></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-bar-chart"></i> Luminato</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-image"></i> Мозаика</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-sitemap"></i> Схема IPTV</a></li>
+   <li><a href="http://example.com/" target="content"><i class="uk-icon-sitemap"></i> Схема LAN</a></li>
+  </ul>
+ </div>
+</div>
+
+
+
+
+<!--Боковое меню 3-->
+<div id="offcanvas-3" class="uk-offcanvas">
+ <div class="uk-offcanvas-bar">
+  <ul class="uk-nav uk-nav-side uk-nav-offcanvas uk-nav-parent-icon" data-uk-nav>
+   <li class="uk-active"><a href="#offcanvas-3">Полезные ресурсы</a></li>
+
+   <li><a href="http://www.scansat.info" target="content"><i class="uk-icon-list"></i> Scansat.info</a></li>
+   <li><a href="http://veg.by/meteoradar/minsk/" target="content"><i class="uk-icon-map"></i> Метеорадар</a></li>
+
+   <li class="uk-nav-divider"></li>
+
+   <li class="uk-parent">
+    <a href="#"><i class="uk-icon-cog"></i> Таблицы транспондеров</a>
+    <ul class="uk-nav-sub">
+       <li><a href="http://www.lyngsat.com/" target="content"><i class="uk-icon-list"></i> Lyngsat.com</a></li>
+       <li><a href="http://www.flysat.com/" target="content"><i class="uk-icon-list"></i> Flysat.com</a></li>
+       <li><a href="http://www.frosat.net/" target="content"><i class="uk-icon-list"></i> Frosat.net</a></li>
+       <li><a href="http://www.uzsat.net/topic/12171-transpondernye-i-drugie-sputnikovye-novosti/?view=getnewpost" target="content"><i class="uk-icon-list"></i> Uzsat.net</a></li>
+    </ul>
+   </li>
+  </ul>
+ </div>
+</div>
+
+
+
+<!--Главная страница-->
+<div class="uk-cover uk-width-medium-10-10" style="margin:0px;padding:0px;overflow:hidden">
+    <iframe src="http://example.com/" width="100%" height="95%" frameborder="0" style="height:95vh;" allowfullscreen scrolling="auto" name="content"></iframe>
+</div>
+
+
+</body>
+</html>
+
