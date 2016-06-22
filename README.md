@@ -1,6 +1,7 @@
 # README #
 
 ## Мониторинг для астры 5.x+ (без управления). Форк мониторинга от altlc. ##
+Демка: http://***REMOVED***/
 
 Основные возможности:
 
@@ -12,6 +13,7 @@
 * Кастомизируемые дополнительные поля (удобно для учета и сортировки).
 * Переход на страницу настройки канала в астре из мониторинга (требуется указание маски на вкладке с астрами, для разных версий астры).
 * Перезапуск астры и каналов (требуется указание логина и пароля на вкладке с астрами, если включена авторизация в астре)
+* Боковое меню по адресу menu.html, мониторинг по адресу index.php
 
 ---
 
@@ -89,11 +91,16 @@ end
 
 ---
 
+Если нужно только боковое меню, то используйте "menu.html" и папку "scripts"
+
+---
+
 ![Screenshot2.png](https://bitbucket.org/repo/obdkzd/images/1933842591-Screenshot2.png)
 ![Screenshot_channels.png](https://bitbucket.org/repo/obdkzd/images/4194765104-Screenshot_channels.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
 ![Screenshot_player.png](https://bitbucket.org/repo/obdkzd/images/3143601968-Screenshot_player.png)
 ![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)
+![Screenshot6.png](https://bitbucket.org/repo/obdkzd/images/3249003685-Screenshot6.png)
 
 ---
 
