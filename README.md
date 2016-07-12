@@ -26,6 +26,11 @@ git clone https://bitbucket.org/pasha_49/astra_monitor
 ```
 
 * Импортировать структуру базы из "sql/astra.sql"
+```
+mysql -uuser -ppass
+create database astra DEFAULT CHARACTER SET UTF8;
+mysql -uuser -ppass astra < /var/www/astra_monitor/sql/astra.sql
+```
 * Установить php5-curl (для уведомлений или перезапуска астры)
 * Заполнить параметры подключения к базе, в файле "includes/config.php" или скопировать нужные в "conf.php"
 * Для обновления можно использовать git (и проверяйте файлы изменений базы в папке sql)
