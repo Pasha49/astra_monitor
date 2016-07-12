@@ -1,35 +1,8 @@
 <ul class="uk-tab" data-uk-tab>
-  <li data-uk-dropdown="{mode:'click'}" id='channels_dropdown'> <a href="{php_self}?plugin=channels" >Каналы</a>
-    <div class="uk-dropdown uk-dropdown-small">
-      <ul class="uk-nav uk-nav-dropdown">
-        <li class="list"><a href="{php_self}?plugin=channels" onClick="menu_on_click(this);">Список каналов</a></li>
-        <li class="add"><a href="" onClick="return show_add_dialog('add_channel_dialog','{php_self}?plugin=channels&show_add_dialog=Y')">Добавить канал</a></li>
-      </ul>
-    </div>
-  </li>
-  <li  data-uk-dropdown="{mode:'click'}" id='adapters_dropdown'><a href="{php_self}?plugin=adapters" >DVB-Адаптеры</a>
-    <div class="uk-dropdown uk-dropdown-small">
-      <ul class="uk-nav uk-nav-dropdown">
-        <li class="list"><a href="{php_self}?plugin=adapters" onClick="menu_on_click(this);">Список DVB-Адаптеров</a></li>
-      </ul>
-    </div>
-  </li>
-  <li  data-uk-dropdown="{mode:'click'}" id='astras_dropdown'><a href="{php_self}?plugin=astras" >Astra</a>
-    <div class="uk-dropdown uk-dropdown-small">
-      <ul class="uk-nav uk-nav-dropdown">
-        <li class="list"><a href="{php_self}?plugin=astras" onClick="menu_on_click(this);">Список экземпяров ASTRA</a></li>
-        <li class="add"><a href="" onClick="return show_add_dialog('add_astra_dialog','{php_self}?plugin=astras&show_add_dialog=Y')">Добавить экземпяр ASTRA</a></li>
-      </ul>
-    </div>
-  </li>
-  <li  data-uk-dropdown="{mode:'click'}" id='users_dropdown'> <a href="{php_self}?plugin=users" >Пользователи</a>
-    <div class="uk-dropdown uk-dropdown-small">
-      <ul class="uk-nav uk-nav-dropdown">
-        <li class="list"><a href="{php_self}?plugin=users" onClick="menu_on_click(this);">Список пользователей</a></li>
-        <li class="add"><a href="" onClick="return show_add_dialog('add_user_dialog','{php_self}?plugin=users&show_add_dialog=Y')">Добавить пользователя</a></li>
-      </ul>
-    </div>
-  </li>
+  <li data-uk-dropdown="{mode:'click'}" id='channels_dropdown'><a href="{php_self}?plugin=channels" onClick="menu_on_click(this);" >Каналы</a></li>
+  <li data-uk-dropdown="{mode:'click'}" id='adapters_dropdown'><a href="{php_self}?plugin=adapters" onClick="menu_on_click(this);">DVB-Адаптеры</a></li>
+  <li data-uk-dropdown="{mode:'click'}" id='astras_dropdown'><a href="{php_self}?plugin=astras" onClick="menu_on_click(this);">Astra</a></li>
+  <li data-uk-dropdown="{mode:'click'}" id='users_dropdown'><a href="{php_self}?plugin=users" onClick="menu_on_click(this);">Пользователи</a></li>
 
     <li class="uk-parent" data-uk-dropdown>
         <a>Легенда</a>
