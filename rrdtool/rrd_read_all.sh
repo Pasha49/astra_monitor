@@ -1,9 +1,8 @@
 #!/bin/bash
-my_user="user"
-my_pass="pas"
-my_db="astra"
-rrd_update_path="/var/www/astra_monitor/rrdtool"
-result=`mysql -u$my_user -p$my_pass $my_db -e "select dvb_input_id as '' from dvb_input;"`
+
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. $SCRIPT_PATH/config.sh
+result=`mysql -u$my_user -h$my_host -p$my_pass $my_db -e "select dvb_input_id as '' from dvb_input;"`
 for i in ${result[@]}
-    do `$rrd_update_path/rrd_update.sh $i > /dev/null`
+    do `$SCRIPT_PATH/rrd_update.sh $i > /dev/null`
 done

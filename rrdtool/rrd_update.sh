@@ -1,18 +1,21 @@
 #!/bin/bash
-my_user="user"
-my_pass="pas"
-my_db="astra"
+
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. $SCRIPT_PATH/config.sh
+
 id=$1
-db_path="/var/rrd/"
-graph_path="/var/www/astra_monitor/rrdtool/graph"
 adapter_id=$id
-adapter_name=`mysql -u$my_user -p$my_pass $my_db -e "select name as '' from dvb_input where dvb_input_id=$id"`
-DB_SNR=`mysql -u$my_user -p$my_pass $my_db -e "select snr as '' from dvb_input where dvb_input_id=$1;"`
+adapter_name=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select name as '' from dvb_input where dvb_input_id=$id"`
+#DB_SNR=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select snr as '' from dvb_input where dvb_input_id=$1;" | grep '[0-9]'`
+DB_SNR=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select snr as '' from dvb_input where dvb_input_id=$1;"`
 let "SNR=$DB_SNR*100/65535"
-DB_SIG=`mysql -u$my_user -p$my_pass $my_db -e "select dvb_input.signal as '' from dvb_input where dvb_input_id=$1;"`
+#DB_SIG=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select dvb_input.signal as '' from dvb_input where dvb_input_id=$1;" | grep '[0-9]'`
+DB_SIG=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select dvb_input.signal as '' from dvb_input where dvb_input_id=$1;"`
 let "SIG=$DB_SIG*100/65535"
-UNC=`mysql -u$my_user -p$my_pass $my_db -e "select unc as '' from dvb_input where dvb_input_id=$1;"`
-BER=`mysql -u$my_user -p$my_pass $my_db -e "select ber as '' from dvb_input where dvb_input_id=$1;"`
+#UNC=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select unc as '' from dvb_input where dvb_input_id=$1;" | grep '[0-9]'`
+#BER=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select ber as '' from dvb_input where dvb_input_id=$1;" | grep '[0-9]'`
+UNC=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select unc as '' from dvb_input where dvb_input_id=$1;"`
+BER=`mysql -u$my_user -p$my_pass -h$my_host $my_db -e "select ber as '' from dvb_input where dvb_input_id=$1;"`
 
 DB=`echo $db_path$adapter_id.rrd | tr -d ' '`
 
