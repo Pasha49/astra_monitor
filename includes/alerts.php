@@ -6,6 +6,13 @@ else if (isset($channel_name_ok['name'])) {
     if (defined('API_KEY')) {alert_pushbullet($channel_name_ok['name'], $channel_name_ok['astraname'], "работает");}
 }
 
+if (isset($channel_name_problem['name'])) {
+    if (defined('TELEGRAM')) {alert_telegram($channel_name_problem['name'], $channel_name_problem['astraname'], "проблемы", "\xE2\x9D\x97");}
+}
+else if (isset($channel_name_ok['name'])) {
+    if (defined('TELEGRAM')) {alert_telegram($channel_name_ok['name'], $channel_name_ok['astraname'], "работает", "\xE2\x9C\x85");}
+}
+
 
 
 function alert_pushbullet($alert_channel, $alert_astra, $text) {
@@ -24,9 +31,13 @@ $api_array = explode(" ", API_KEY);
             curl_close($ch);
         }
         else{
-            exec ("curl https://api.pushbullet.com/v2/pushes -u '$api_key': -d type=note -d title='$alert_channel' -d body='$alert_astra' -X POST --max-time 5");
+            exec ("curl https://api.pushbullet.com/v2/pushes -u '$api_key': -d type=note -d title='$alert_channel $text' -d body='$alert_astra' -X POST --max-time 5");
         }
     }
+}
+
+function alert_telegram($alert_channel, $alert_astra, $text, $smile) {
+    exec ("includes/telegam/send.py '$smile' '$alert_channel' '($alert_astra)' '$text'");
 }
 
 ?>
