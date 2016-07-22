@@ -93,7 +93,7 @@ end
 * Установить php5-curl (для pushbullet)
 * Указать в конфиге мониторинга параметры для уведомлений
 * Проверить, что бы в настройках канала в мониторинге были включены "Уведомления". По умолчанию включены.
-* Для Telegram установить telepot и получить token бота: http://telepot.readthedocs.io/en/latest/. Настройки в includes/telegam/config.py
+* Для Telegram. Как установить telepot и получить token бота: http://telepot.readthedocs.io/en/latest/. Настройки в includes/telegam/config.py
 
 ---
 
@@ -105,14 +105,14 @@ end
 ![Screenshot_channels.png](https://bitbucket.org/repo/obdkzd/images/4194765104-Screenshot_channels.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
 ![Screenshot_player.png](https://bitbucket.org/repo/obdkzd/images/3143601968-Screenshot_player.png)
-![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)
+![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)![Screenshot7.png](https://bitbucket.org/repo/obdkzd/images/3679888596-Screenshot7.png)
 ![Screenshot6.png](https://bitbucket.org/repo/obdkzd/images/3249003685-Screenshot6.png)
+
 
 ---
 
 ToDo:
 
-* Уведомления в Telegram.
 * Интеграция с http://scansat.info/
 * Отображение нескольких входов и выходов. Выпадающий список.
 * Настройка времени отправки уведомлений.
