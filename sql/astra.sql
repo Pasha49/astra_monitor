@@ -2,7 +2,7 @@
 SET FOREIGN_KEY_CHECKS=0;
 
 -- ----------------------------
--- Table structure for `astra_instance`
+-- Table structure for astra_instance
 -- ----------------------------
 DROP TABLE IF EXISTS `astra_instance`;
 CREATE TABLE `astra_instance` (
@@ -21,7 +21,7 @@ AUTO_INCREMENT=1
 ;
 
 -- ----------------------------
--- Table structure for `channel`
+-- Table structure for channel
 -- ----------------------------
 DROP TABLE IF EXISTS `channel`;
 CREATE TABLE `channel` (
@@ -49,7 +49,7 @@ DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
 ;
 
 -- ----------------------------
--- Table structure for `dvb_input`
+-- Table structure for dvb_input
 -- ----------------------------
 DROP TABLE IF EXISTS `dvb_input`;
 CREATE TABLE `dvb_input` (
@@ -70,6 +70,7 @@ CREATE TABLE `dvb_input` (
 `lof2`  int(11) UNSIGNED NOT NULL DEFAULT 10750 COMMENT 'S/S2' ,
 `slof`  int(11) UNSIGNED NOT NULL DEFAULT 10750 COMMENT 'S/S2' ,
 `lnb_sharing`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' COMMENT 'S/S2' ,
+`alert_status_dvb`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' ,
 `diseqc`  int(11) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'S/S2' ,
 `tone`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' COMMENT 'S/S2' ,
 `rolloff`  enum('35','20','25','AUTO') CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'S2' ,
@@ -89,6 +90,7 @@ CREATE TABLE `dvb_input` (
 `ber`  int(11) NOT NULL DEFAULT 0 COMMENT 'monitoring' ,
 `unc`  int(11) NOT NULL DEFAULT 0 COMMENT 'monitoring' ,
 `event`  enum('false','true') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'true' ,
+`last_problem_dvb`  timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' ,
 PRIMARY KEY (`dvb_input_id`)
 )
 ENGINE=InnoDB
@@ -97,7 +99,7 @@ DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
 ;
 
 -- ----------------------------
--- Table structure for `input`
+-- Table structure for input
 -- ----------------------------
 DROP TABLE IF EXISTS `input`;
 CREATE TABLE `input` (
@@ -122,7 +124,7 @@ DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
 ;
 
 -- ----------------------------
--- Table structure for `output`
+-- Table structure for output
 -- ----------------------------
 DROP TABLE IF EXISTS `output`;
 CREATE TABLE `output` (
@@ -139,7 +141,7 @@ DEFAULT CHARACTER SET=utf8 COLLATE=utf8_general_ci
 ;
 
 -- ----------------------------
--- Table structure for `users`
+-- Table structure for users
 -- ----------------------------
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
@@ -156,11 +158,11 @@ AUTO_INCREMENT=1
 ;
 
 -- ----------------------------
--- Auto increment value for `astra_instance`
+-- Auto increment value for astra_instance
 -- ----------------------------
 ALTER TABLE `astra_instance` AUTO_INCREMENT=1;
 
 -- ----------------------------
--- Auto increment value for `users`
+-- Auto increment value for users
 -- ----------------------------
 ALTER TABLE `users` AUTO_INCREMENT=1;

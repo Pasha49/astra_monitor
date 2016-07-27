@@ -138,7 +138,7 @@ if (isset($input_info['dvb'])) {
             where channel_id = '".$query->escape($input_info['channel_id'])."'");
     }
 
-//Уведомление срабатывает при повторной интерации в течении 5 минут. Проблемой считается любая ошибка или отсутствие сигнала.
+//Уведомление для канала срабатывает при повторной интерации в течении 5 минут. Проблемой считается любая ошибка или отсутствие сигнала.
     if (isset($input_info['channel_id']) and ($input_info['onair'] == "false" or $input_info['cc_error'] > "0" or $input_info['pes_error'] > "0" ) and ($input_info['channel_id'] != 0)) {
         $last_status_date = $query->assoc_array("SELECT last_problem from input where channel_id = '".$query->escape($input_info['channel_id'])."'");
 
@@ -167,6 +167,32 @@ if (isset($input_info['dvb'])) {
             $channel_name_ok = $query->assoc_array("SELECT channel.`name`,astra_instance.`name` as astraname FROM astra_instance 
             INNER JOIN channel ON astra_instance.astra_id = channel.astra_id WHERE channel.channel_id = '".$query->escape($input_info['channel_id'])."'");
             //exec ("echo 'Канал восстановлен'  >> /tmp/0000011");
+            require_once("includes/alerts.php");
+        }
+    }
+
+//Уведомление для dvb срабатывает при повторной интерации в течении 5 минут. Проблемой считается любая ошибка или отсутствие сигнала.
+    if (isset($input_info['dvb_id']) and ($input_info['status'] != "31" or $input_info['ber'] > "0" or $input_info['unc'] > "0" ) and ($input_info['dvb_id'] != 0)) {
+        $dvb_status = $query->assoc_array("SELECT alert_status_dvb,last_problem_dvb from dvb_input where dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+        if ($dvb_status['alert_status_dvb'] == "false") { //если ранее не было проблем, регистрируем проблему и дату
+            $ret = $query->result("update dvb_input set last_problem_dvb = now(), alert_status_dvb='true' where dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+            }
+        else if ($dvb_status['alert_status_dvb'] == "true") { //если проблема повторяется, проверяем когда она началась
+            $timediff = strtotime("now") - strtotime($dvb_status['last_problem_dvb']);
+            if ($timediff > 120) { //если проблема длится более 120 сек
+                $dvb_name_problem = $query->assoc_array("SELECT dvb_input.`name` FROM dvb_input 
+                    WHERE dvb_input.dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+                require_once("includes/alerts.php");
+                }
+            }
+        }
+    else if (isset($input_info['dvb_id'])) {
+    $dvb_status_problem = $query->assoc_array("SELECT alert_status_dvb from dvb_input where dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+        if ($dvb_status_problem['alert_status_dvb'] == "true") { //если были проблемы, регистрируем их отсутствие
+            $problem = $query->result("update dvb_input set alert_status_dvb='false' where dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+            $dvb_name_ok = $query->assoc_array("SELECT dvb_input.`name` FROM dvb_input 
+            WHERE dvb_input.dvb_input_id = '".$query->escape($input_info['dvb_id'])."'");
+            //exec ("echo 'dvb ok'  >> /tmp/00000112");
             require_once("includes/alerts.php");
         }
     }

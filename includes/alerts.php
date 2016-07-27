@@ -7,11 +7,17 @@ else if (isset($channel_name_ok['name'])) {
 }
 
 if (isset($channel_name_problem['name'])) {
-    if (defined('TELEGRAM')) {alert_telegram($channel_name_problem['name'], $channel_name_problem['astraname'], "проблемы", "\xE2\x9D\x97");}
+    if (defined('TELEGRAM')) {alert_telegram_msg($channel_name_problem['name'], $channel_name_problem['astraname'], "проблемы", "\xE2\x9D\x97");}
 }
 else if (isset($channel_name_ok['name'])) {
-    if (defined('TELEGRAM')) {alert_telegram($channel_name_ok['name'], $channel_name_ok['astraname'], "работает", "\xE2\x9C\x85");}
+    if (defined('TELEGRAM')) {alert_telegram_msg($channel_name_ok['name'], $channel_name_ok['astraname'], "работает", "\xE2\x9C\x85");}
 }
+
+if (isset($dvb_name_problem['name'])) {
+    if (defined('TELEGRAM')) {alert_telegram_graph($input_info['dvb_id'], $dvb_name_problem['name'], $input_info['status'], $input_info['ber'], $input_info['unc']);}
+}
+
+
 
 
 
@@ -36,8 +42,12 @@ $api_array = explode(" ", API_KEY);
     }
 }
 
-function alert_telegram($alert_channel, $alert_astra, $text, $smile) {
-    exec ("includes/telegam/send.py '$smile' '$alert_channel' '($alert_astra)' '$text'");
+function alert_telegram_msg($alert_channel, $alert_astra, $text, $smile) {
+    exec ("includes/telegam/send_msg.py '$smile' '<b>$alert_channel</b>' '($alert_astra)' '$text'");
+}
+
+function alert_telegram_graph($dvb_id, $dvb_name, $dvb_status, $dvb_ber, $dvb_unc) {
+    exec ("includes/telegam/send_img.py '$dvb_id' '$dvb_name,' 'status: $dvb_status,' 'ber: $dvb_ber,' 'unc: $dvb_unc'");
 }
 
 ?>

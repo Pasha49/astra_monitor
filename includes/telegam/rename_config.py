@@ -8,3 +8,4 @@
 
 USER_ID = ''
 TOKEN = ''
+URL_TO_RRD_GRAPH = 'http://127.0.0.1/astra_monitor/rrdtool/graph/'

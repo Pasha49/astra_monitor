@@ -1,0 +1,4 @@
+SET FOREIGN_KEY_CHECKS=0;
+ALTER TABLE `dvb_input` ADD COLUMN `alert_status_dvb`  enum('true','false') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'false' AFTER `lnb_sharing`;
+ALTER TABLE `dvb_input` ADD COLUMN `last_problem_dvb`  timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' AFTER `event`;
+SET FOREIGN_KEY_CHECKS=1;
