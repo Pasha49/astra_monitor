@@ -106,7 +106,7 @@ end
 ![Screenshot_channels.png](https://bitbucket.org/repo/obdkzd/images/4194765104-Screenshot_channels.png)
 ![Screenshot4.png](https://bitbucket.org/repo/obdkzd/images/4276706459-Screenshot4.png)
 ![Screenshot_player.png](https://bitbucket.org/repo/obdkzd/images/3143601968-Screenshot_player.png)
-![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)![Screenshot7.png](https://bitbucket.org/repo/obdkzd/images/3679888596-Screenshot7.png)
+![Screenshot_astras.png](https://bitbucket.org/repo/obdkzd/images/100331341-Screenshot_astras.png) ![Screenshot_pushbullet.png](https://bitbucket.org/repo/obdkzd/images/1288714135-Screenshot_pushbullet.png)![Screenshot7.png](https://bitbucket.org/repo/obdkzd/images/1548150244-Screenshot7.png)
 ![Screenshot6.png](https://bitbucket.org/repo/obdkzd/images/3249003685-Screenshot6.png)
 
 
@@ -116,5 +116,4 @@ ToDo:
 
 * Интеграция с http://scansat.info/
 * Отображение нескольких входов и выходов. Выпадающий список.
-* Уведомления для адаптеров.
 * Вести лог проблем. Отображать на главной колчество проблем за сутки.
