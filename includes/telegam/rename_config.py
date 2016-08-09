@@ -6,6 +6,7 @@
 Как установить telepot и получить token бота: http://telepot.readthedocs.io/en/latest/
 '''
 
-USER_ID = ''
+#Список id юзеров через запятую
+USER_ID = ['',]
 TOKEN = ''
 URL_TO_RRD_GRAPH = 'http://127.0.0.1/astra_monitor/rrdtool/graph/'
